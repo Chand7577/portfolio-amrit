@@ -103,7 +103,7 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
             {CENTER_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="flex items-center gap-3 p-2.5 rounded-xl border border-[#27272a] bg-[#121215]/80"
+                className="flex items-center gap-3 p-2.5 rounded-xl border border-[#27272a] bg-[#070708]"
               >
                 <div className="flex items-center justify-center w-6 h-6 rounded-full border border-[#27272a] bg-[#27272a]/60 text-[11px] text-[#eafe7c] font-mono font-bold shrink-0">
                   {item.step}
@@ -218,7 +218,7 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
               {CENTER_STEPS.map((item) => (
                 <div
                   key={item.step}
-                  className="relative flex items-center gap-3 px-3 py-2 lg:px-3.5 lg:py-2.5 rounded-xl transition-all border border-[#27272a] bg-[#121215]/80 hover:border-[#eafe7c]/50 hover:bg-[#18181b] group cursor-default"
+                  className="relative flex items-center gap-3 px-3 py-2 lg:px-3.5 lg:py-2.5 rounded-xl transition-all border border-[#27272a] bg-[#070708] hover:border-[#eafe7c]/50 hover:bg-[#18181b] group cursor-default"
                 >
                   <div className="flex items-center justify-center w-6 h-6 rounded-full border border-[#27272a] bg-[#27272a]/60 text-[11px] text-[#eafe7c] font-mono font-bold group-hover:bg-[#eafe7c] group-hover:text-[#070708] transition-colors shrink-0">
                     {item.step}
@@ -283,15 +283,15 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
             xmlns="http://www.w3.org/2000/svg"
           >
             <defs>
-              {/* Left to Center Gradient */}
-              <linearGradient id="flow-left-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+              {/* Left to Center Gradient — userSpaceOnUse so horizontal paths get colour */}
+              <linearGradient id="flow-left-beam" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0">
                 <stop offset="0%" stopColor="#36d387" stopOpacity="0" />
                 <stop offset="40%" stopColor="#ffaa40" stopOpacity="0.8" />
                 <stop offset="100%" stopColor="#eafe7c" stopOpacity="1" />
               </linearGradient>
 
-              {/* Center to Right Gradient */}
-              <linearGradient id="flow-right-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+              {/* Center to Right Gradient — userSpaceOnUse so horizontal paths get colour */}
+              <linearGradient id="flow-right-beam" gradientUnits="userSpaceOnUse" x1="360" y1="0" x2="720" y2="0">
                 <stop offset="0%" stopColor="#eafe7c" stopOpacity="1" />
                 <stop offset="60%" stopColor="#ffaa40" stopOpacity="0.8" />
                 <stop offset="100%" stopColor="#36d387" stopOpacity="0" />
@@ -324,8 +324,8 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
             </path>
 
             {/* Track 5 */}
-            <path d="M 27.41,190 Q 193.70,190 360,190" stroke="#27272a" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
-            <path d="M 27.41,190 Q 193.70,190 360,190" stroke="url(#flow-left-beam)" strokeWidth="2.5" strokeLinecap="round" pathLength="100" strokeDasharray="25 100">
+            <path d="M 27.41,190 Q 193.70,183 360,190" stroke="#27272a" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M 27.41,190 Q 193.70,183 360,190" stroke="url(#flow-left-beam)" strokeWidth="2.5" strokeLinecap="round" pathLength="100" strokeDasharray="25 100">
               <animate attributeName="stroke-dashoffset" values="125; 0" dur="6.5s" repeatCount="indefinite" begin="-5.2s" />
             </path>
 
@@ -343,8 +343,8 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
             </path>
 
             {/* Track 8 */}
-            <path d="M 653.79,190 Q 506.89,190 360,190" stroke="#27272a" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
-            <path d="M 653.79,190 Q 506.89,190 360,190" stroke="url(#flow-right-beam)" strokeWidth="2.5" strokeLinecap="round" pathLength="100" strokeDasharray="25 100">
+            <path d="M 653.79,190 Q 506.89,183 360,190" stroke="#27272a" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M 653.79,190 Q 506.89,183 360,190" stroke="url(#flow-right-beam)" strokeWidth="2.5" strokeLinecap="round" pathLength="100" strokeDasharray="25 100">
               <animate attributeName="stroke-dashoffset" values="0; -125" dur="6.5s" repeatCount="indefinite" begin="-3.2s" />
             </path>
 
