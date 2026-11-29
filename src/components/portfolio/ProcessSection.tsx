@@ -3,17 +3,17 @@ import { PROCESS_STEPS } from '@/data/portfolioData';
 
 export default function ProcessSection() {
   return (
-    <section id="process" className="py-20 sm:py-28 border-b border-[#1a1a1a]">
+    <section id="process" className="py-20 sm:py-28 border-b border-[#27272a]">
       <div className="space-y-10">
         {/* Section Header */}
         <div className="space-y-3 max-w-2xl">
-          <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
+          <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider block">
             06 &bull; Process
           </span>
-          <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#ffffff] tracking-tight">
+          <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#f4f4f5] tracking-tight">
             How We&apos;ll Work <span className="italic">Together.</span>
           </h2>
-          <p className="text-xs sm:text-sm text-[#9a9a9a] font-normal leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#d4d4d8] font-normal leading-relaxed">
             A straightforward, transparent workflow from initial idea to production launch.
           </p>
         </div>
@@ -23,17 +23,17 @@ export default function ProcessSection() {
           {PROCESS_STEPS.map((step) => (
             <div
               key={step.number}
-              className="p-6 rounded-xl bg-[#0a0a0a] border border-[#1a1a1a] hover:border-[#ffffff]/25 transition-colors space-y-3"
+              className="p-6 rounded-xl bg-[#18181b] border border-[#27272a] hover:border-[#3f3f46] transition-colors space-y-3"
             >
-              <span className="font-mono text-xs font-bold text-[#777777] tracking-wider block">
+              <span className="font-mono text-xs font-bold text-[#eafe7c] tracking-wider block">
                 {step.number}
               </span>
 
-              <h3 className="font-heading font-semibold text-lg text-[#ffffff]">
+              <h3 className="font-heading font-semibold text-lg text-[#f4f4f5]">
                 {step.title}
               </h3>
 
-              <p className="text-xs text-[#9a9a9a] leading-relaxed font-normal">
+              <p className="text-xs text-[#d4d4d8] leading-relaxed font-normal">
                 {step.description}
               </p>
             </div>

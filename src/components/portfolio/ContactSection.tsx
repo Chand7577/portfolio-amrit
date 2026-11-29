@@ -222,7 +222,7 @@ export default function ContactSection() {
     <section
       id="contact"
       data-theme="dark"
-      className="dark-island relative py-20 sm:py-28 overflow-hidden rounded-3xl border border-[#1a1a1a] bg-[#030303] my-8 sm:my-12 px-6 sm:px-10 lg:px-14 shadow-2xl text-white"
+      className="dark-island relative py-20 sm:py-28 overflow-hidden rounded-3xl border border-[#27272a] bg-[#070708] my-8 sm:my-12 px-6 sm:px-10 lg:px-14 shadow-2xl text-white"
     >
       {/* ── Interactive 3D Hyperspeed Highway Backdrop ── */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -250,15 +250,15 @@ export default function ContactSection() {
           poleColors={['#06b6d4']}
           roadColor="#060609"
           lineColor="#20202a"
-          background="#030303"
+          background="#070708"
           theme="dark"
           interactive={true}
         />
       </div>
 
       {/* Edge vignettes for smooth integration */}
-      <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#030303] to-transparent pointer-events-none z-0" />
-      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#030303] to-transparent pointer-events-none z-0" />
+      <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#070708] to-transparent pointer-events-none z-0" />
+      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#070708] to-transparent pointer-events-none z-0" />
 
       <div className="relative z-10 space-y-12">
         {/* Section Header */}
@@ -279,50 +279,50 @@ export default function ContactSection() {
           {/* Left Column: Direct Channels for Companies & Freelance */}
           <div className="lg:col-span-5 space-y-6">
             {/* For Companies & Recruiters */}
-            <div className="p-6 rounded-2xl bg-[#060606]/80 backdrop-blur-xl border border-white/10 shadow-2xl space-y-3">
-              <span className="text-xs font-mono text-[#ffffff] uppercase tracking-wider block font-semibold">
+            <div className="p-6 rounded-2xl bg-[#18181b]/90 backdrop-blur-xl border border-[#27272a] shadow-2xl space-y-3">
+              <span className="text-xs font-mono text-[#eafe7c] uppercase tracking-wider block font-semibold">
                 For Companies &amp; Recruiters
               </span>
-              <p className="text-xs text-[#9a9a9a] leading-relaxed">
+              <p className="text-xs text-[#d4d4d8] leading-relaxed">
                 Evaluating for engineering roles, technical contracting, or permanent full-stack opportunities:
               </p>
               <div className="pt-2 space-y-2.5 text-xs font-mono">
                 <div>
-                  <span className="text-[#cbd5e1] font-semibold">Email: </span>
+                  <span className="text-[#a1a1aa] font-semibold">Email: </span>
                   <a
                     href={`mailto:${CONTACT_INFO.email}`}
-                    className="text-[#ffffff] hover:underline transition-colors"
+                    className="text-[#f4f4f5] hover:text-[#eafe7c] hover:underline transition-colors"
                   >
                     {CONTACT_INFO.email}
                   </a>
                 </div>
                 <div>
-                  <span className="text-[#cbd5e1] font-semibold">LinkedIn: </span>
+                  <span className="text-[#a1a1aa] font-semibold">LinkedIn: </span>
                   <a
                     href={CONTACT_INFO.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#aaadb0] hover:text-[#ffffff] transition-colors"
+                    className="text-[#d4d4d8] hover:text-[#eafe7c] transition-colors"
                   >
                     linkedin.com/in/amrît-chand ↗
                   </a>
                 </div>
                 <div>
-                  <span className="text-[#cbd5e1] font-semibold">Phone: </span>
+                  <span className="text-[#a1a1aa] font-semibold">Phone: </span>
                   <a
                     href={`tel:${CONTACT_INFO.phone?.replace(/\s/g, '')}`}
-                    className="text-[#ffffff] hover:underline transition-colors"
+                    className="text-[#f4f4f5] hover:text-[#eafe7c] hover:underline transition-colors"
                   >
                     {CONTACT_INFO.phone}
                   </a>
                 </div>
                 <div>
-                  <span className="text-[#cbd5e1] font-semibold">Resume: </span>
+                  <span className="text-[#a1a1aa] font-semibold">Resume: </span>
                   <a
                     href={CONTACT_INFO.resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#aaadb0] hover:text-[#ffffff] transition-colors"
+                    className="text-[#d4d4d8] hover:text-[#eafe7c] transition-colors"
                   >
                     Download PDF (resume.pdf) ↓
                   </a>
@@ -331,30 +331,30 @@ export default function ContactSection() {
             </div>
 
             {/* For Freelance & Client Inquiries */}
-            <div className="p-6 rounded-2xl bg-[#060606]/80 backdrop-blur-xl border border-white/10 shadow-2xl space-y-3">
-              <span className="text-xs font-mono text-[#ffffff] uppercase tracking-wider block font-semibold">
+            <div className="p-6 rounded-2xl bg-[#18181b]/90 backdrop-blur-xl border border-[#27272a] shadow-2xl space-y-3">
+              <span className="text-xs font-mono text-[#eafe7c] uppercase tracking-wider block font-semibold">
                 For Freelance Projects
               </span>
-              <p className="text-xs text-[#9a9a9a] leading-relaxed">
+              <p className="text-xs text-[#d4d4d8] leading-relaxed">
                 Direct client discussions, new website inquiries, or e-commerce implementations:
               </p>
               <div className="pt-2 space-y-2.5 text-xs font-mono">
                 <div>
-                  <span className="text-[#cbd5e1] font-semibold">WhatsApp: </span>
+                  <span className="text-[#a1a1aa] font-semibold">WhatsApp: </span>
                   <a
                     href={CONTACT_INFO.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#ffffff] hover:underline transition-colors"
+                    className="text-[#f4f4f5] hover:text-[#eafe7c] hover:underline transition-colors"
                   >
                     Chat on WhatsApp (+91 7972198640) ↗
                   </a>
                 </div>
                 <div>
-                  <span className="text-[#cbd5e1] font-semibold">Direct Email: </span>
+                  <span className="text-[#a1a1aa] font-semibold">Direct Email: </span>
                   <a
                     href={`mailto:${CONTACT_INFO.email}?subject=Freelance%20Project%20Discussion`}
-                    className="text-[#ffffff] hover:underline transition-colors"
+                    className="text-[#f4f4f5] hover:text-[#eafe7c] hover:underline transition-colors"
                   >
                     {CONTACT_INFO.email}
                   </a>
@@ -364,7 +364,7 @@ export default function ContactSection() {
           </div>
 
           {/* Right Column: Web3Forms Contact Form with Validation */}
-          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-[#060606]/85 backdrop-blur-xl border border-white/10 shadow-2xl">
+          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-[#18181b]/95 backdrop-blur-xl border border-[#27272a] shadow-2xl">
             {status === 'success' ? (
               <div className="py-8 px-4 text-center space-y-4">
                 <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-400 text-2xl">
@@ -407,7 +407,7 @@ export default function ContactSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Name Input */}
                   <div className="space-y-1.5">
-                    <label htmlFor="name" className="flex items-center justify-between text-xs font-mono text-[#aaadb0]">
+                    <label htmlFor="name" className="flex items-center justify-between text-xs font-mono text-[#d4d4d8]">
                       <span>Your Name <span className="text-rose-400">*</span></span>
                     </label>
                     <input
@@ -417,12 +417,12 @@ export default function ContactSection() {
                       onChange={(e) => handleInputChange('name', e.target.value)}
                       onBlur={() => handleBlur('name')}
                       placeholder="e.g. Rahul Sharma"
-                      className={`w-full px-3.5 py-2.5 rounded-lg bg-[#030303] text-xs sm:text-sm text-[#ffffff] placeholder-[#555555] transition-all focus:outline-none ${
+                      className={`w-full px-3.5 py-2.5 rounded-lg bg-[#070708] text-xs sm:text-sm text-[#f4f4f5] placeholder-[#71717a] transition-all focus:outline-none ${
                         touched.name && errors.name
                           ? 'border border-rose-500/70 focus:border-rose-500 bg-rose-500/[0.03]'
                           : touched.name && !errors.name
-                          ? 'border border-emerald-500/40 focus:border-emerald-500/60'
-                          : 'border border-[#1a1a1a] focus:border-[#ffffff]/50'
+                          ? 'border border-[#36d387]/60 focus:border-[#36d387]'
+                          : 'border border-[#27272a] focus:border-[#eafe7c] focus:ring-1 focus:ring-[#eafe7c]/30'
                       }`}
                       aria-invalid={Boolean(touched.name && errors.name)}
                       aria-describedby={touched.name && errors.name ? 'name-error' : undefined}
@@ -436,7 +436,7 @@ export default function ContactSection() {
 
                   {/* Email Input */}
                   <div className="space-y-1.5">
-                    <label htmlFor="email" className="flex items-center justify-between text-xs font-mono text-[#aaadb0]">
+                    <label htmlFor="email" className="flex items-center justify-between text-xs font-mono text-[#d4d4d8]">
                       <span>Your Email <span className="text-rose-400">*</span></span>
                     </label>
                     <input
@@ -446,12 +446,12 @@ export default function ContactSection() {
                       onChange={(e) => handleInputChange('email', e.target.value)}
                       onBlur={() => handleBlur('email')}
                       placeholder="rahul@example.com"
-                      className={`w-full px-3.5 py-2.5 rounded-lg bg-[#030303] text-xs sm:text-sm text-[#ffffff] placeholder-[#555555] transition-all focus:outline-none ${
+                      className={`w-full px-3.5 py-2.5 rounded-lg bg-[#070708] text-xs sm:text-sm text-[#f4f4f5] placeholder-[#71717a] transition-all focus:outline-none ${
                         touched.email && errors.email
                           ? 'border border-rose-500/70 focus:border-rose-500 bg-rose-500/[0.03]'
                           : touched.email && !errors.email
-                          ? 'border border-emerald-500/40 focus:border-emerald-500/60'
-                          : 'border border-[#1a1a1a] focus:border-[#ffffff]/50'
+                          ? 'border border-[#36d387]/60 focus:border-[#36d387]'
+                          : 'border border-[#27272a] focus:border-[#eafe7c] focus:ring-1 focus:ring-[#eafe7c]/30'
                       }`}
                       aria-invalid={Boolean(touched.email && errors.email)}
                       aria-describedby={touched.email && errors.email ? 'email-error' : undefined}
@@ -466,14 +466,14 @@ export default function ContactSection() {
 
                 {/* Enquiry Type Selector */}
                 <div className="space-y-1.5">
-                  <label htmlFor="enquiryType" className="block text-xs font-mono text-[#aaadb0]">
+                  <label htmlFor="enquiryType" className="block text-xs font-mono text-[#d4d4d8]">
                     Enquiry Type <span className="text-rose-400">*</span>
                   </label>
                   <select
                     id="enquiryType"
                     value={formData.enquiryType}
                     onChange={(e) => handleInputChange('enquiryType', e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#030303] border border-[#1a1a1a] text-xs sm:text-sm text-[#ffffff] focus:outline-none focus:border-[#ffffff]/50 transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#070708] border border-[#27272a] text-xs sm:text-sm text-[#f4f4f5] focus:outline-none focus:border-[#eafe7c] focus:ring-1 focus:ring-[#eafe7c]/30 transition-colors"
                   >
                     <option value="Freelance Project">Freelance Project (Website, App, E-commerce)</option>
                     <option value="Job Opportunity">Job Opportunity (Full-Time / Engineering Role)</option>
@@ -485,12 +485,12 @@ export default function ContactSection() {
                 {/* Message Input */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <label htmlFor="message" className="text-[#aaadb0]">
+                    <label htmlFor="message" className="text-[#d4d4d8]">
                       Message <span className="text-rose-400">*</span>
                     </label>
                     <span
                       className={`text-[11px] font-mono transition-colors ${
-                        messageLength >= 20 ? 'text-emerald-400/80' : 'text-[#777777]'
+                        messageLength >= 20 ? 'text-[#36d387]' : 'text-[#71717a]'
                       }`}
                     >
                       {messageLength}/20 min chars
@@ -503,12 +503,12 @@ export default function ContactSection() {
                     onChange={(e) => handleInputChange('message', e.target.value)}
                     onBlur={() => handleBlur('message')}
                     placeholder="Tell me a bit about your project goals, timelines, or engineering role..."
-                    className={`w-full px-3.5 py-2.5 rounded-lg bg-[#030303] text-xs sm:text-sm text-[#ffffff] placeholder-[#555555] transition-all focus:outline-none resize-none ${
+                    className={`w-full px-3.5 py-2.5 rounded-lg bg-[#070708] text-xs sm:text-sm text-[#f4f4f5] placeholder-[#71717a] transition-all focus:outline-none resize-none ${
                       touched.message && errors.message
                         ? 'border border-rose-500/70 focus:border-rose-500 bg-rose-500/[0.03]'
                         : touched.message && !errors.message
-                        ? 'border border-emerald-500/40 focus:border-emerald-500/60'
-                        : 'border border-[#1a1a1a] focus:border-[#ffffff]/50'
+                        ? 'border border-[#36d387]/60 focus:border-[#36d387]'
+                        : 'border border-[#27272a] focus:border-[#eafe7c] focus:ring-1 focus:ring-[#eafe7c]/30'
                     }`}
                     aria-invalid={Boolean(touched.message && errors.message)}
                     aria-describedby={touched.message && errors.message ? 'message-error' : undefined}
@@ -532,11 +532,11 @@ export default function ContactSection() {
                 <button
                   type="submit"
                   disabled={status === 'loading'}
-                  className="w-full py-3 rounded-lg bg-[#ffffff] text-[#030303] font-semibold text-xs sm:text-sm hover:bg-[#fdfdfd] hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all disabled:opacity-50 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed"
+                  className="w-full py-3 rounded-lg bg-[#eafe7c] text-[#070708] font-bold text-xs sm:text-sm hover:bg-[#e4fe71] hover:shadow-[0_0_20px_rgba(234,254,124,0.35)] transition-all disabled:opacity-50 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed shadow-[0_0_15px_rgba(234,254,124,0.2)]"
                 >
                   {status === 'loading' ? (
                     <>
-                      <svg className="animate-spin h-4 w-4 text-[#030303]" viewBox="0 0 24 24" fill="none">
+                      <svg className="animate-spin h-4 w-4 text-[#070708]" viewBox="0 0 24 24" fill="none">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                         <path
                           className="opacity-75"

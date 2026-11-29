@@ -401,7 +401,7 @@ export default function ParticleSelf({
 
       {/* Loading Indicator */}
       {!isLoaded && (
-        <div className="absolute inset-0 flex items-center justify-center bg-[#030303] z-50 pointer-events-none">
+        <div className="absolute inset-0 flex items-center justify-center bg-[#070708] z-50 pointer-events-none">
           <div className="flex flex-col items-center gap-3">
             <div className="w-6 h-6 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
             <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest">

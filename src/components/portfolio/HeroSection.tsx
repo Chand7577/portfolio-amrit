@@ -122,7 +122,7 @@ export default function HeroSection() {
         .orv-portrait-backing {
           position: absolute;
           inset: 0;
-          background: radial-gradient(ellipse 42% 48% at 50% 40%, #030303 55%, transparent 78%);
+          background: radial-gradient(ellipse 42% 48% at 50% 40%, #070708 55%, transparent 78%);
           z-index: 0;
           pointer-events: none;
         }
@@ -130,7 +130,7 @@ export default function HeroSection() {
         /* Bottom vignette to blend into hero base */
         .orv-portrait-bottom {
           position: absolute; inset: 0;
-          background: linear-gradient(to top, #030303 0%, transparent 50%);
+          background: linear-gradient(to top, #070708 0%, transparent 50%);
           z-index: 3; pointer-events: none;
         }
 
@@ -185,7 +185,7 @@ export default function HeroSection() {
           }
 
           .orv-portrait-bottom {
-            background: linear-gradient(to top, #030303 0%, rgba(3, 3, 3, 0.5) 20%, transparent 48%) !important;
+            background: linear-gradient(to top, #070708 0%, rgba(7, 7, 8, 0.5) 20%, transparent 48%) !important;
           }
 
           /* Velocity text passes right behind the hood on mobile */
@@ -228,7 +228,7 @@ export default function HeroSection() {
       ════════════════════════════════════════════════════════════════════ */}
       <section
         id="home"
-        className="relative w-full overflow-hidden sticky top-0 z-10 bg-[#030303] h-[100svh] min-h-[640px]"
+        className="relative w-full overflow-hidden sticky top-0 z-10 bg-[#070708] h-[100svh] min-h-[640px]"
         aria-label="Hero"
       >
 
@@ -419,9 +419,9 @@ export default function HeroSection() {
               border: '1px solid rgba(255,255,255,0.1)',
             }}
           >
-            <span className="w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0">
+            <span className="w-5 h-5 rounded-full bg-[#36d387] flex items-center justify-center flex-shrink-0">
               <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                <path d="M2 5.2L4 7.2L8 3.2" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M2 5.2L4 7.2L8 3.2" stroke="#070708" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
             <span className="text-[11px] font-semibold text-white">Open to Work</span>
@@ -437,10 +437,10 @@ export default function HeroSection() {
             className="rounded-2xl overflow-hidden"
             style={{
               width: 'clamp(190px, 15vw, 224px)',
-              background: 'rgba(255,255,255,0.05)',
-              backdropFilter: 'blur(14px)',
-              WebkitBackdropFilter: 'blur(14px)',
-              border: '1px solid rgba(255,255,255,0.08)',
+              background: 'rgba(24, 24, 27, 0.75)',
+              backdropFilter: 'blur(16px)',
+              WebkitBackdropFilter: 'blur(16px)',
+              border: '1px solid #27272a',
             }}
           >
             {/* Counters */}
@@ -448,13 +448,13 @@ export default function HeroSection() {
               <div className="flex items-end gap-5 mb-1">
                 <div>
                   <span className="orv-display text-2xl font-black text-white">{count2}+</span>
-                  <span className="block text-[9px] font-semibold text-[#666] uppercase tracking-widest mt-0.5">
+                  <span className="block text-[9px] font-semibold text-[#a1a1aa] uppercase tracking-widest mt-0.5">
                     Years exp
                   </span>
                 </div>
                 <div>
                   <span className="orv-display text-2xl font-black text-white">{countProjects}+</span>
-                  <span className="block text-[9px] font-semibold text-[#666] uppercase tracking-widest mt-0.5">
+                  <span className="block text-[9px] font-semibold text-[#a1a1aa] uppercase tracking-widest mt-0.5">
                     Projects
                   </span>
                 </div>
@@ -463,7 +463,7 @@ export default function HeroSection() {
               {/* Tech tags */}
               <div className="flex flex-wrap gap-x-2 gap-y-1 mt-3 mb-3">
                 {['React', 'Next.js', 'Node', 'MongoDB', 'TS', 'SQL'].map((t) => (
-                  <span key={t} className="text-[9px] font-semibold text-[#555] uppercase tracking-wide">
+                  <span key={t} className="text-[9px] font-semibold text-[#a1a1aa] uppercase tracking-wide">
                     {t}
                   </span>
                 ))}
@@ -471,7 +471,7 @@ export default function HeroSection() {
 
               <a
                 href="#contact"
-                className="orv-btn inline-flex items-center gap-1.5 bg-white text-[#111] text-[10px] font-bold px-3 py-1.5 rounded-full"
+                className="orv-btn inline-flex items-center gap-1.5 bg-[#eafe7c] text-[#070708] hover:bg-[#e4fe71] text-[10px] font-bold px-3.5 py-1.5 rounded-full transition-all shadow-[0_0_12px_rgba(234,254,124,0.25)]"
               >
                 <span>Book a Call</span>
                 <span className="orv-arrow text-[9px]">↗</span>
@@ -479,12 +479,12 @@ export default function HeroSection() {
             </div>
 
             {/* Divider */}
-            <div className="h-[1px] bg-white/10" />
+            <div className="h-[1px] bg-[#27272a]" />
 
             {/* Availability row */}
             <div className="px-4 py-3 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
-              <span className="text-[11px] text-[#9a9a9a] font-medium">Available for opportunities</span>
+              <span className="w-2 h-2 rounded-full bg-[#36d387] shadow-[0_0_8px_#36d387] animate-pulse flex-shrink-0" />
+              <span className="text-[11px] text-[#d4d4d8] font-medium">Available for opportunities</span>
             </div>
           </div>
         </div>

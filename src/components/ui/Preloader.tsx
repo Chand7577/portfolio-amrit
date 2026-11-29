@@ -109,7 +109,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Preloader Introduction"
-      className={`fixed inset-0 z-[99999] bg-[#030303] text-white flex flex-col justify-between p-6 sm:p-12 md:p-16 select-none cursor-pointer transition-transform duration-800 ease-[cubic-bezier(0.85,0,0.15,1)] ${
+      className={`fixed inset-0 z-[99999] bg-[#070708] text-white flex flex-col justify-between p-6 sm:p-12 md:p-16 select-none cursor-pointer transition-transform duration-800 ease-[cubic-bezier(0.85,0,0.15,1)] ${
         isExiting ? '-translate-y-full' : 'translate-y-0'
       }`}
       style={{

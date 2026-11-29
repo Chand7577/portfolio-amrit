@@ -29,16 +29,16 @@ export default function StarBorder({
     >
       {/* Moving star border sheen (React Bits) */}
       <span
-        className="absolute inset-[-100%] animate-[spin_4s_linear_infinite] motion-reduce:animate-none opacity-80 group-hover:opacity-100 transition-opacity"
+        className="absolute inset-[-100%] animate-[spin_4s_linear_infinite] motion-reduce:animate-none opacity-90 group-hover:opacity-100 transition-opacity"
         style={{
           background:
-            'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 270deg, #ffffff 360deg)',
+            'conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 270deg, #eafe7c 360deg)',
           animationDuration: speed,
         }}
       />
 
       {/* Button Body / Inner Core */}
-      <span className="relative z-10 w-full h-full min-h-[42px] px-6 py-2.5 rounded-[6.5px] bg-[#ffffff] text-[#030303] font-semibold flex items-center justify-center gap-2 transition-colors group-hover:bg-[#fdfdfd] border border-black/10 dark:border-transparent shadow-sm dark:shadow-[0_0_20px_rgba(255,255,255,0.18)]">
+      <span className="relative z-10 w-full h-full min-h-[42px] px-6 py-2.5 rounded-[6.5px] bg-[#eafe7c] text-[#070708] font-bold flex items-center justify-center gap-2 transition-all group-hover:bg-[#e4fe71] shadow-sm dark:shadow-[0_0_25px_rgba(234,254,124,0.32)]">
         {children}
       </span>
     </Component>

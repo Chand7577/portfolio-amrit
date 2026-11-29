@@ -89,7 +89,7 @@ export default function Faq3({
         className="faq-tabs-scroll relative mb-8 pb-1 overflow-x-auto"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
-        <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-neutral-100 border border-neutral-200 dark:bg-[#0a0a0a] dark:border-[#1a1a1a] w-max max-w-full">
+        <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-neutral-100 border border-neutral-200 dark:bg-[#18181b] dark:border-[#27272a] w-max max-w-full">
           {availableCategories.map((category) => {
             const isActive = activeCategory === category;
             const count =
@@ -149,8 +149,8 @@ export default function Faq3({
               key={`${activeCategory}-${idx}`}
               className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
                 isOpen
-                  ? 'bg-white border-black/15 shadow-md shadow-black/5 dark:bg-[#0c0c0d] dark:border-white/[0.16] dark:shadow-lg dark:shadow-black/50'
-                  : 'bg-white/70 border-black/10 hover:border-black/20 hover:bg-white dark:bg-[#0a0a0a] dark:border-[#1a1a1a] dark:hover:border-white/[0.1]'
+                  ? 'bg-white border-black/15 shadow-md shadow-black/5 dark:bg-[#18181b] dark:border-[#3f3f46] dark:shadow-lg dark:shadow-black/50'
+                  : 'bg-white/70 border-black/10 hover:border-black/20 hover:bg-white dark:bg-[#18181b]/70 dark:border-[#27272a] dark:hover:border-[#3f3f46]'
               }`}
             >
               <button
@@ -161,7 +161,7 @@ export default function Faq3({
                 className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 select-none group"
               >
                 <div className="flex items-center gap-3.5 pr-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/70 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#36d387] shrink-0" />
                   <span className="text-sm sm:text-base font-medium text-[#0c0d0e] dark:text-white group-hover:text-black dark:group-hover:text-white/90 transition-colors">
                     {faq.question}
                   </span>
@@ -170,8 +170,8 @@ export default function Faq3({
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 border transition-all duration-300 ${
                     isOpen
-                      ? 'bg-neutral-100 border-black/15 text-[#0c0d0e] dark:bg-white/10 dark:border-white/20 dark:text-white rotate-45'
-                      : 'bg-neutral-50 border-black/10 text-neutral-500 group-hover:text-[#0c0d0e] group-hover:border-black/20 dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-[#777777] dark:group-hover:text-white dark:group-hover:border-white/20'
+                      ? 'bg-neutral-100 border-black/15 text-[#0c0d0e] dark:bg-[#eafe7c] dark:border-[#eafe7c] dark:text-[#070708] rotate-45'
+                      : 'bg-neutral-50 border-black/10 text-neutral-500 group-hover:text-[#0c0d0e] group-hover:border-black/20 dark:bg-[#27272a] dark:border-[#3f3f46] dark:text-[#a1a1aa] dark:group-hover:text-white dark:group-hover:border-white/20'
                   }`}
                   aria-hidden="true"
                 >
@@ -203,7 +203,7 @@ export default function Faq3({
                     transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[#52525b] dark:text-[#9a9a9a] leading-relaxed font-normal border-t border-black/5 dark:border-white/[0.06]">
+                    <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[#52525b] dark:text-[#d4d4d8] leading-relaxed font-normal border-t border-black/5 dark:border-[#27272a]">
                       <p>{faq.answer}</p>
                     </div>
                   </motion.div>
@@ -216,18 +216,18 @@ export default function Faq3({
 
       {/* ── Direct Contact / Support Callout ───────────────────────────── */}
       {showContactCard && (
-        <div className="mt-10 p-6 rounded-2xl bg-neutral-100 border border-neutral-200 dark:bg-gradient-to-r dark:from-[#0d0d0e] dark:to-[#0a0a0a] dark:border-[#1a1a1a] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm dark:shadow-none">
+        <div className="mt-10 p-6 rounded-2xl bg-neutral-100 border border-neutral-200 dark:bg-[#18181b] dark:border-[#27272a] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm dark:shadow-none">
           <div className="space-y-1">
             <h4 className="text-sm font-semibold text-[#0c0d0e] dark:text-white">
               Have a question that isn&apos;t covered here?
             </h4>
-            <p className="text-xs text-[#52525b] dark:text-[#888888]">
+            <p className="text-xs text-[#52525b] dark:text-[#a1a1aa]">
               Feel free to reach out directly. I respond to inquiries within 24 hours.
             </p>
           </div>
           <a
             href="#contact"
-            className="faq-contact-btn px-5 py-2.5 rounded-xl bg-[#0c0d0e] text-white hover:bg-neutral-800 dark:bg-white dark:text-[#030303] dark:hover:bg-neutral-200 text-xs font-semibold transition-colors shrink-0 shadow-sm"
+            className="faq-contact-btn px-5 py-2.5 rounded-xl bg-[#0c0d0e] text-white hover:bg-neutral-800 dark:bg-[#eafe7c] dark:text-[#070708] dark:hover:bg-[#e4fe71] text-xs font-bold transition-all shrink-0 shadow-sm dark:shadow-[0_0_15px_rgba(234,254,124,0.25)]"
           >
             Get in Touch &rarr;
           </a>

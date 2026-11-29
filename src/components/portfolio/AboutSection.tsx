@@ -477,17 +477,17 @@ export default function AboutSection() {
   }));
 
   return (
-    <section id="about" className="py-20 sm:py-28 border-b border-[#1a1a1a]">
+    <section id="about" className="py-20 sm:py-28 border-b border-[#27272a]">
       <div className="space-y-12">
         {/* Section Header */}
         <div className="space-y-3 text-center max-w-2xl mx-auto">
-          <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
+          <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider block">
             01 &bull; About Me
           </span>
-          <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#ffffff] tracking-tight">
+          <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#f4f4f5] tracking-tight">
             A Little About <span className="italic">Me.</span>
           </h2>
-          <p className="text-sm sm:text-base text-[#aaadb0] leading-relaxed font-normal">
+          <p className="text-sm sm:text-base text-[#d4d4d8] leading-relaxed font-normal">
             Open the dossier to explore my background. Click any document to view the full file.
           </p>
         </div>
@@ -495,7 +495,7 @@ export default function AboutSection() {
         {/* Centerpiece: 3D "About Me" Folder */}
         <div
           data-theme="dark"
-          className="dark-island flex flex-col items-center justify-center p-8 sm:p-14 lg:p-20 rounded-3xl bg-[#07070a] border border-[#1a1a1a] relative overflow-hidden min-h-[520px] shadow-2xl"
+          className="dark-island flex flex-col items-center justify-center p-8 sm:p-14 lg:p-20 rounded-3xl bg-[#18181b] border border-[#27272a] relative overflow-hidden min-h-[520px] shadow-2xl"
         >
           {/* Subtle ambient light glow */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-sky-500/[0.03] blur-[120px] pointer-events-none rounded-full" />

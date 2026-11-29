@@ -153,8 +153,8 @@ export default function Navbar() {
             }}
             theme={isDark ? 'dark' : 'light'}
             size="sm"
-            color={isDark ? '#ffffff' : '#0c0d0e'}
-            activeTextColor={isDark ? '#030303' : '#ffffff'}
+            color={isDark ? '#eafe7c' : '#0c0d0e'}
+            activeTextColor={isDark ? '#070708' : '#ffffff'}
             frame={true}
             particleCount={12}
             spread={42}
@@ -173,9 +173,9 @@ export default function Navbar() {
 
           <button
             onClick={() => scrollTo('#contact')}
-            className={`nav-talk-btn hidden md:inline-flex items-center justify-center px-4 py-1.5 text-xs font-semibold rounded-full transition-all active:scale-[0.98] ${
+            className={`nav-talk-btn hidden md:inline-flex items-center justify-center px-4 py-1.5 text-xs font-bold rounded-full transition-all active:scale-[0.98] ${
               isDark
-                ? 'bg-[#ffffff] text-[#030303] hover:bg-[#fdfdfd] hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]'
+                ? 'bg-[#eafe7c] text-[#070708] hover:bg-[#e4fe71] hover:shadow-[0_0_20px_rgba(234,254,124,0.35)] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]'
                 : 'bg-[#0c0d0e] text-[#ffffff] hover:bg-neutral-800 shadow-sm border border-black/10'
             }`}
           >
@@ -187,7 +187,7 @@ export default function Navbar() {
             aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
             className={`md:hidden p-2 rounded-lg transition-colors border ${
               isDark
-                ? 'text-[#aaadb0] hover:text-[#ffffff] bg-[#030303]/60 backdrop-blur-md border-[#1a1a1a]'
+                ? 'text-[#d4d4d8] hover:text-[#eafe7c] bg-[#070708]/80 backdrop-blur-md border-[#27272a]'
                 : 'text-[#374151] hover:text-[#0c0d0e] bg-white/85 backdrop-blur-md border-[#e5e7eb] shadow-sm'
             }`}
           >
@@ -209,7 +209,7 @@ export default function Navbar() {
         <div
           className={`md:hidden backdrop-blur-xl border-b px-6 py-4 space-y-2 pointer-events-auto shadow-2xl transition-colors ${
             isDark
-              ? 'bg-[#030303]/95 border-[#1a1a1a]'
+              ? 'bg-[#070708]/95 border-[#27272a]'
               : 'bg-white/95 border-[#e5e7eb]'
           }`}
         >
@@ -222,8 +222,8 @@ export default function Navbar() {
                 className={`block w-full text-left px-3 py-2 text-sm rounded-md transition-colors ${
                   isDark
                     ? isActive
-                      ? 'text-[#ffffff] bg-[#1a1a1a] font-semibold'
-                      : 'text-[#aaadb0] hover:text-[#ffffff] hover:bg-[#1a1a1a]/40'
+                      ? 'text-[#070708] bg-[#eafe7c] font-bold'
+                      : 'text-[#d4d4d8] hover:text-[#eafe7c] hover:bg-[#18181b]'
                     : isActive
                     ? 'text-[#0c0d0e] bg-neutral-100 font-semibold'
                     : 'text-[#4b5563] hover:text-[#0c0d0e] hover:bg-neutral-50'

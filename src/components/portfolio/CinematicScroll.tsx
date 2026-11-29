@@ -476,14 +476,14 @@ export default function CinematicScroll() {
     <div
       ref={containerRef}
       id="home"
-      className="relative w-full bg-[#030303] text-[#ffffff] selection:bg-white selection:text-[#030303]"
+      className="relative w-full bg-[#070708] text-[#ffffff] selection:bg-[#eafe7c] selection:text-[#070708]"
     >
       {/* ───────────────────────────────────────────────────────────── */}
       {/* THE PINNED VIEWPORT CONTAINER (Pinned for ~520vh continuously) */}
       {/* ───────────────────────────────────────────────────────────── */}
       <div
         ref={stageViewportRef}
-        className="relative w-full h-screen overflow-hidden bg-[#030303]"
+        className="relative w-full h-screen overflow-hidden bg-[#070708]"
         style={{ willChange: 'transform' }}
       >
         {/* ── 1. Full-Bleed Image & 3D Particle Layers (Stacked Absolutely) ── */}
@@ -572,15 +572,15 @@ export default function CinematicScroll() {
           {/* ── Directional Scrims (Dissolves photo into dark canvas) ── */}
           <div
             ref={leftScrimRef}
-            className="absolute inset-0 bg-gradient-to-r from-[#030303] via-[#030303]/90 to-transparent w-full md:w-[60vw]"
+            className="absolute inset-0 bg-gradient-to-r from-[#070708] via-[#070708]/90 to-transparent w-full md:w-[60vw]"
             style={{ willChange: 'opacity' }}
           />
           <div
             ref={rightScrimRef}
-            className="absolute inset-0 ml-auto bg-gradient-to-l from-[#030303] via-[#030303]/90 to-transparent w-full md:w-[60vw]"
+            className="absolute inset-0 ml-auto bg-gradient-to-l from-[#070708] via-[#070708]/90 to-transparent w-full md:w-[60vw]"
             style={{ willChange: 'opacity' }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#030303]/80 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070708]/80 via-transparent to-transparent pointer-events-none" />
         </div>
 
         {/* ── 2. Giant Background Typography (z-10) ── */}

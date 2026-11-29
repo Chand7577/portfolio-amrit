@@ -19,7 +19,7 @@ function PreviewCard({
     <div
       ref={cardRef}
       aria-hidden="true"
-      className="pointer-events-none fixed z-50 w-[280px] sm:w-[320px] rounded-2xl bg-[#0d0d0d] border border-[#1a1a1a] overflow-hidden shadow-2xl"
+      className="pointer-events-none fixed z-50 w-[280px] sm:w-[320px] rounded-2xl bg-[#18181b] border border-[#27272a] overflow-hidden shadow-2xl"
       style={{
         opacity: 0,
         top: 0,
@@ -29,7 +29,7 @@ function PreviewCard({
       }}
     >
       {/* Image preview */}
-      <div className="relative w-full aspect-[16/10] bg-[#030303]">
+      <div className="relative w-full aspect-[16/10] bg-[#070708]">
         {project && (
           <Image
             src={project.image}
@@ -39,7 +39,7 @@ function PreviewCard({
             className="object-cover object-top"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d]/80 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#18181b]/95 via-transparent to-transparent" />
       </div>
 
       {/* Meta */}
@@ -47,11 +47,11 @@ function PreviewCard({
         <div className="p-4 space-y-2">
           <div className="flex items-start justify-between gap-2">
             <span className="text-sm font-semibold text-white leading-tight">{project.title}</span>
-            <span className="text-[10px] font-mono text-[#777777] shrink-0 mt-0.5">
+            <span className="text-[10px] font-mono text-[#a1a1aa] shrink-0 mt-0.5">
               {project.year} ■ {project.category}
             </span>
           </div>
-          <p className="text-[11px] text-[#9a9a9a] leading-relaxed line-clamp-2">
+          <p className="text-[11px] text-[#d4d4d8] leading-relaxed line-clamp-2">
             {project.description}
           </p>
           {/* Tag pills */}
@@ -59,7 +59,7 @@ function PreviewCard({
             {project.tags.slice(0, 3).map((t) => (
               <span
                 key={t}
-                className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[#1a1a1a] text-[#aaadb0]"
+                className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[#27272a] text-[#eafe7c] border border-[#3f3f46]/50 font-medium"
               >
                 {t}
               </span>
@@ -100,7 +100,7 @@ function ProjectRow({
       onMouseMove={onMove}
     >
       {/* Top border (first row gets one too) */}
-      {isFirst && <div className="absolute top-0 inset-x-0 h-[1px] bg-[#1a1a1a]" />}
+      {isFirst && <div className="absolute top-0 inset-x-0 h-[1px] bg-[#27272a]" />}
 
       <div className="flex items-center justify-between py-5 sm:py-6 lg:py-7 gap-6">
         {/* Left: index dot + title */}
@@ -108,7 +108,7 @@ function ProjectRow({
           {/* Animated accent dot */}
           <span
             className={`shrink-0 w-2 h-2 rounded-full transition-all duration-300 ${
-              isActive ? 'bg-white scale-125' : 'bg-[#333333]'
+              isActive ? 'bg-[#eafe7c] shadow-[0_0_8px_#eafe7c] scale-125' : 'bg-[#3f3f46]'
             }`}
           />
 
@@ -116,7 +116,7 @@ function ProjectRow({
             className={`font-serif font-normal tracking-tight leading-none transition-colors duration-200 truncate ${
               isActive
                 ? 'text-white'
-                : 'text-[#555555] group-hover:text-white'
+                : 'text-[#71717a] group-hover:text-white'
             }`}
             style={{ fontSize: 'clamp(1.6rem, 4vw, 3.5rem)' }}
           >
@@ -132,7 +132,7 @@ function ProjectRow({
         <div className="shrink-0 flex items-center gap-4">
           <span
             className={`hidden sm:block text-xs font-mono transition-colors duration-200 whitespace-nowrap ${
-              isActive ? 'text-[#aaadb0]' : 'text-[#444444]'
+              isActive ? 'text-[#d4d4d8]' : 'text-[#71717a]'
             }`}
           >
             {project.year} ■ {project.category}
@@ -141,8 +141,8 @@ function ProjectRow({
           <span
             className={`text-lg transition-all duration-200 ${
               isActive
-                ? 'text-white translate-x-1 -translate-y-1'
-                : 'text-[#333333]'
+                ? 'text-[#eafe7c] translate-x-1 -translate-y-1'
+                : 'text-[#3f3f46]'
             }`}
           >
             ↗
@@ -151,7 +151,7 @@ function ProjectRow({
       </div>
 
       {/* Bottom border */}
-      <div className="absolute bottom-0 inset-x-0 h-[1px] bg-[#1a1a1a]" />
+      <div className="absolute bottom-0 inset-x-0 h-[1px] bg-[#27272a]" />
     </a>
   );
 }
@@ -212,11 +212,11 @@ export default function ProjectsSection() {
   }, []);
 
   return (
-    <section id="projects" className="py-20 sm:py-28 border-b border-[#1a1a1a]">
+    <section id="projects" className="py-20 sm:py-28 border-b border-[#27272a]">
       {/* ── Section header ── */}
       <div className="mb-10 sm:mb-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div className="space-y-2">
-          <span className="text-xs font-mono text-[#777777] uppercase tracking-wider">
+          <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">
             04 • Portfolio
           </span>
           <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight">
@@ -225,7 +225,7 @@ export default function ProjectsSection() {
         </div>
 
         {/* Bracket label — matching the reference UI */}
-        <span className="text-xs font-mono text-[#555555] tracking-wider whitespace-nowrap">
+        <span className="text-xs font-mono text-[#71717a] tracking-wider whitespace-nowrap">
           [ Selected work ■ 2023 – 2026 ]
         </span>
       </div>

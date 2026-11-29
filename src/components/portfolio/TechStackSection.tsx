@@ -28,19 +28,19 @@ const TECH_ITEMS = [
 
 export default function TechStackSection() {
   return (
-    <section id="tech-stack" className="py-20 sm:py-28 border-b border-[#1a1a1a] overflow-hidden">
+    <section id="tech-stack" className="py-20 sm:py-28 border-b border-[#27272a] overflow-hidden">
       <div className="flex flex-col lg:flex-row lg:items-center gap-12 lg:gap-0">
 
         {/* Left — Content */}
         <div className="lg:w-2/5 lg:pr-16 flex-shrink-0 space-y-8">
           <div className="space-y-4">
-            <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
+            <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider block">
               02 &bull; Capabilities
             </span>
-            <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#ffffff] tracking-tight leading-tight">
+            <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#f4f4f5] tracking-tight leading-tight">
               Tools I Work <span className="italic">With.</span>
             </h2>
-            <p className="text-sm text-[#9a9a9a] font-normal leading-relaxed max-w-sm">
+            <p className="text-sm text-[#d4d4d8] font-normal leading-relaxed max-w-sm">
               Core technologies and tools I utilize across full-stack production environments.
             </p>
           </div>
@@ -54,10 +54,10 @@ export default function TechStackSection() {
               { label: 'DevOps', items: 'Docker · Git · GitHub' },
             ].map(({ label, items }) => (
               <div key={label} className="flex items-start gap-3">
-                <span className="mt-0.5 text-[10px] font-mono uppercase tracking-widest text-[#555555] w-20 flex-shrink-0 pt-0.5">
+                <span className="mt-0.5 text-[10px] font-mono uppercase tracking-widest text-[#71717a] w-20 flex-shrink-0 pt-0.5">
                   {label}
                 </span>
-                <span className="text-xs text-[#aaadb0] leading-relaxed">{items}</span>
+                <span className="text-xs text-[#d4d4d8] leading-relaxed">{items}</span>
               </div>
             ))}
           </div>

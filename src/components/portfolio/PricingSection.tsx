@@ -4,17 +4,17 @@ import PixelCard from '@/components/ui/PixelCard';
 
 export default function PricingSection() {
   return (
-    <section id="pricing" className="py-20 sm:py-28 border-b border-[#1a1a1a]">
+    <section id="pricing" className="py-20 sm:py-28 border-b border-[#27272a]">
       <div className="space-y-10">
         {/* Section Header */}
         <div className="space-y-3 max-w-2xl">
-          <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
+          <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider block">
             07 &bull; Pricing
           </span>
-          <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#ffffff] tracking-tight">
+          <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#f4f4f5] tracking-tight">
             Transparent Starting <span className="italic">Prices.</span>
           </h2>
-          <p className="text-xs sm:text-sm text-[#9a9a9a] font-normal leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#d4d4d8] font-normal leading-relaxed">
             Indicative starting figures in INR for common freelance engagements. Hover over cards to interact with the pixel glow.
           </p>
         </div>
@@ -27,11 +27,11 @@ export default function PricingSection() {
               <div key={plan.title} data-theme="dark" className="dark-island w-full h-full">
                 <PixelCard
                   variant="default"
-                  glowColor={isFeatured ? '#10b981' : '#94a3b8'}
+                  glowColor={isFeatured ? '#eafe7c' : '#36d387'}
                   colors={
                     isFeatured
-                      ? ['#ffffff', '#10b981', '#34d399']
-                      : ['#ffffff', '#cbd5e1', '#64748b']
+                      ? ['#ffffff', '#eafe7c', '#e4fe71']
+                      : ['#ffffff', '#36d387', '#27272a']
                   }
                   radius={16}
                   gap={6}
@@ -45,33 +45,33 @@ export default function PricingSection() {
                   introDelay={idx * 120}
                   className={`w-full h-full min-h-[440px] transition-all duration-300 ${
                     isFeatured
-                      ? 'shadow-[0_0_30px_rgba(16,185,129,0.14)] border border-emerald-500/30'
-                      : 'border border-white/10 hover:border-white/30'
+                      ? 'shadow-[0_0_30px_rgba(234,254,124,0.18)] border border-[#eafe7c]/40'
+                      : 'border border-[#27272a] hover:border-[#3f3f46]'
                   }`}
                 >
                   <div className="p-6 flex flex-col justify-between w-full h-full select-none text-white">
                     <div className="space-y-4">
                       <div className="flex items-start justify-between">
                         <div>
-                          <h3 className="font-heading font-semibold text-base sm:text-lg text-white">
+                          <h3 className="font-heading font-semibold text-base sm:text-lg text-[#f4f4f5]">
                             {plan.title}
                           </h3>
                           <div className="mt-2 text-2xl sm:text-3xl font-heading font-bold text-white tracking-tight">
                             {plan.price}
-                            <span className="text-xs font-mono font-normal text-[#8b929a] ml-1.5">
+                            <span className="text-xs font-mono font-normal text-[#a1a1aa] ml-1.5">
                               starting
                             </span>
                           </div>
                         </div>
 
                         {isFeatured && (
-                          <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-semibold uppercase bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">
+                          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase bg-[#eafe7c]/15 text-[#eafe7c] border border-[#eafe7c]/35 shadow-[0_0_10px_rgba(234,254,124,0.2)]">
                             Popular
                           </span>
                         )}
                       </div>
 
-                      <p className="text-xs text-[#aaadb0] leading-relaxed font-normal border-b border-white/10 pb-3">
+                      <p className="text-xs text-[#d4d4d8] leading-relaxed font-normal border-b border-[#27272a] pb-3">
                         {plan.description}
                       </p>
 
@@ -80,9 +80,9 @@ export default function PricingSection() {
                         {plan.features.map((feat, fIdx) => (
                           <li
                             key={fIdx}
-                            className="flex items-start gap-2 text-xs text-[#cbd5e1] leading-normal"
+                            className="flex items-start gap-2 text-xs text-[#d4d4d8] leading-normal"
                           >
-                            <span className="text-emerald-400 text-xs font-bold">
+                            <span className="text-[#36d387] text-xs font-bold">
                               ✓
                             </span>
                             <span>{feat}</span>
@@ -97,8 +97,8 @@ export default function PricingSection() {
                         href="#contact"
                         className={`block w-full py-2.5 px-3 text-center rounded-lg text-xs font-semibold transition-all active:scale-[0.98] ${
                           isFeatured
-                            ? 'bg-white text-[#030303] hover:bg-neutral-100 font-bold shadow-[0_0_20px_rgba(255,255,255,0.22)]'
-                            : 'bg-white/10 text-white hover:bg-white hover:text-[#030303] border border-white/20 hover:border-white font-semibold'
+                            ? 'bg-[#eafe7c] text-[#070708] hover:bg-[#e4fe71] font-bold shadow-[0_0_20px_rgba(234,254,124,0.3)]'
+                            : 'bg-[#18181b] text-[#f4f4f5] hover:bg-[#27272a] hover:border-[#3f3f46] border border-[#27272a] font-semibold'
                         }`}
                       >
                         Enquire Now &rarr;
@@ -112,8 +112,8 @@ export default function PricingSection() {
         </div>
 
         {/* Scope disclaimer note */}
-        <div className="p-4 rounded-lg bg-white border border-black/10 dark:bg-[#0a0a0a] dark:border-[#1a1a1a] text-xs font-mono text-[#52525b] dark:text-[#777777] max-w-2xl shadow-sm dark:shadow-none">
-          <span className="text-[#0c0d0e] dark:text-[#ffffff] font-semibold">* Note: </span>
+        <div className="p-4 rounded-lg bg-white border border-black/10 dark:bg-[#18181b] dark:border-[#27272a] text-xs font-mono text-[#52525b] dark:text-[#a1a1aa] max-w-2xl shadow-sm dark:shadow-none">
+          <span className="text-[#0c0d0e] dark:text-[#f4f4f5] font-semibold">* Note: </span>
           <span>
             Final pricing depends on your specific project requirements, page count, and technical complexity.
           </span>

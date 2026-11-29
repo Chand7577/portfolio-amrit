@@ -2,46 +2,75 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 
+const siteUrl = "https://amritchand.in";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://amritchand.dev"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Amrit Chand – Full-Stack Developer",
+    default: "Amrit Chand – Full-Stack Developer & Software Engineer",
     template: "%s | Amrit Chand",
   },
   description:
-    "Full-stack developer specialising in the MERN stack and TypeScript. Building high-performance, production-grade web applications.",
+    "Full-stack developer specialising in Next.js, TypeScript, React, and Node.js. Building high-performance, production-grade web applications and digital experiences.",
+  applicationName: "Amrit Chand Portfolio",
+  authors: [{ name: "Amrit Chand", url: siteUrl }],
+  creator: "Amrit Chand",
+  publisher: "Amrit Chand",
   keywords: [
     "Amrit Chand",
+    "Amrit",
     "Full-Stack Developer",
-    "MERN Stack",
-    "TypeScript",
-    "React",
-    "Next.js",
-    "Node.js",
-    "MongoDB",
+    "Software Engineer",
+    "Frontend Developer",
+    "Backend Developer",
+    "Next.js Developer",
+    "React Developer",
+    "TypeScript Developer",
+    "MERN Stack Developer",
+    "Freelance Web Developer",
+    "Web Developer India",
     "Portfolio",
+    "amritchand.in",
   ],
-  authors: [{ name: "Amrit Chand", url: "https://amritchand.dev" }],
-  creator: "Amrit Chand",
+  alternates: {
+    canonical: siteUrl,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://amritchand.dev",
-    title: "Amrit Chand – Full-Stack Developer",
-    description:
-      "Full-stack developer specialising in the MERN stack and TypeScript.",
+    url: siteUrl,
     siteName: "Amrit Chand",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Amrit Chand" }],
+    title: "Amrit Chand – Full-Stack Developer & Software Engineer",
+    description:
+      "Full-stack developer specialising in Next.js, TypeScript, React, and Node.js. Building high-performance, production-grade web applications.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Amrit Chand – Full-Stack Developer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Amrit Chand – Full-Stack Developer",
+    title: "Amrit Chand – Full-Stack Developer & Software Engineer",
     description:
-      "Full-stack developer specialising in the MERN stack and TypeScript.",
-    images: ["/og-image.jpg"],
+      "Full-stack developer specialising in Next.js, TypeScript, React, and Node.js.",
+    images: ["/og-image.png"],
     creator: "@amritchand",
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -49,6 +78,59 @@ export const metadata: Metadata = {
     ],
     apple: "/apple-touch-icon.png",
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Amrit Chand",
+      alternateName: ["Amrit Deependra Chand", "Amrit"],
+      url: siteUrl,
+      image: `${siteUrl}/cinematic/hero-portrait.png`,
+      jobTitle: "Full-Stack Developer & Software Engineer",
+      description:
+        "Full-stack developer specialising in Next.js, TypeScript, React, and Node.js. Building high-performance, production-grade web applications.",
+      sameAs: [
+        "https://github.com/Chand7577",
+        "https://linkedin.com/in/amrit-chand",
+        "https://twitter.com/amritchand",
+      ],
+      knowsAbout: [
+        "Full-Stack Web Development",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "MongoDB",
+        "Tailwind CSS",
+        "REST APIs",
+        "Web Performance",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Amrit Chand – Portfolio",
+      description: "Portfolio of Amrit Chand, Full-Stack Developer & Software Engineer.",
+      publisher: {
+        "@id": `${siteUrl}/#person`,
+      },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${siteUrl}/#profilepage`,
+      url: siteUrl,
+      name: "Amrit Chand – Full-Stack Developer",
+      mainEntity: {
+        "@id": `${siteUrl}/#person`,
+      },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -71,6 +153,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             `,
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -78,7 +164,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#030303] text-[#aaadb0] antialiased font-body transition-colors duration-300">
+      <body className="bg-[#070708] text-[#d4d4d8] antialiased font-body transition-colors duration-300">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
