@@ -109,7 +109,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     overlay.style.inset = '0';
     overlay.style.zIndex = '999999';
     overlay.style.pointerEvents = 'none';
-    overlay.style.backgroundColor = nextTheme === 'light' ? '#f7f8fa' : '#070708';
+    overlay.style.backgroundColor = nextTheme === 'light' ? '#f7f8fa' : '#18181b';
     overlay.style.clipPath = `circle(0px at ${x}px ${y}px)`;
     overlay.style.transition = 'clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1)';
     document.body.appendChild(overlay);

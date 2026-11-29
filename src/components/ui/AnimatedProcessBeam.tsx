@@ -53,7 +53,7 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
             {LEFT_NODES.map((node, i) => (
               <span
                 key={i}
-                className="inline-flex items-center px-2.5 py-1 text-[11px] font-mono text-[#d4d4d8] bg-[#18181b] border border-[#27272a] rounded-lg shadow-sm"
+                className="inline-flex items-center px-2.5 py-1 text-[11px] font-mono text-[#d4d4d8] bg-[#27272a] border border-[#3f3f46] rounded-lg shadow-sm"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#36d387] mr-1.5 shrink-0" />
                 {node}
@@ -86,9 +86,9 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
         </div>
 
         {/* Center: Workflow Engine Card with Animated Border Beam */}
-        <div className="relative w-full rounded-2xl p-4 bg-[#18181b] border border-[#27272a] shadow-xl overflow-hidden">
+        <div className="relative w-full rounded-2xl p-4 bg-[#27272a] border border-[#3f3f46] shadow-xl overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-[#27272a]">
+          <div className="flex items-center justify-between pb-3 border-b border-[#3f3f46]">
             <span className="text-[10px] font-mono uppercase tracking-widest text-[#eafe7c] font-bold">
               Workflow Engine
             </span>
@@ -103,9 +103,9 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
             {CENTER_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="flex items-center gap-3 p-2.5 rounded-xl border border-[#27272a] bg-[#070708]"
+                className="flex items-center gap-3 p-2.5 rounded-xl border border-[#3f3f46] bg-[#18181b]"
               >
-                <div className="flex items-center justify-center w-6 h-6 rounded-full border border-[#27272a] bg-[#27272a]/60 text-[11px] text-[#eafe7c] font-mono font-bold shrink-0">
+                <div className="flex items-center justify-center w-6 h-6 rounded-full border border-[#3f3f46] bg-[#3f3f46]/60 text-[11px] text-[#eafe7c] font-mono font-bold shrink-0">
                   {item.step}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -167,7 +167,7 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
             {RIGHT_NODES.map((node, i) => (
               <span
                 key={i}
-                className="inline-flex items-center px-2.5 py-1 text-[11px] font-mono text-[#d4d4d8] bg-[#18181b] border border-[#27272a] rounded-lg shadow-sm"
+                className="inline-flex items-center px-2.5 py-1 text-[11px] font-mono text-[#d4d4d8] bg-[#27272a] border border-[#3f3f46] rounded-lg shadow-sm"
               >
                 <span className="text-[#eafe7c] mr-1.5 font-bold">✓</span>
                 {node}
@@ -191,9 +191,9 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
             {LEFT_NODES.map((node, i) => (
               <div
                 key={i}
-                className="relative isolate z-[1] flex items-center px-3 py-2 lg:px-3.5 lg:py-2.5 text-[11px] lg:text-xs font-mono font-medium text-[#d4d4d8] bg-[#18181b]/95 hover:text-white transition-all border border-[#27272a] hover:border-[#3f3f46] hover:bg-[#27272a]/60 rounded-xl shadow-md backdrop-blur-md"
+                className="relative isolate z-[1] flex items-center px-3 py-2 lg:px-3.5 lg:py-2.5 text-[11px] lg:text-xs font-mono font-medium text-[#d4d4d8] bg-[#27272a]/95 hover:text-white transition-all border border-[#3f3f46] hover:border-[#3f3f46] hover:bg-[#3f3f46]/60 rounded-xl shadow-md backdrop-blur-md"
               >
-                <div className="absolute inset-0 -z-[1] rounded-[inherit] bg-gradient-to-r from-[#27272a]/30 to-transparent" />
+                <div className="absolute inset-0 -z-[1] rounded-[inherit] bg-gradient-to-r from-[#3f3f46]/30 to-transparent" />
                 <span className="w-1.5 h-1.5 rounded-full bg-[#36d387] mr-2 shrink-0 shadow-[0_0_6px_#36d387]" />
                 <span className="truncate">{node}</span>
               </div>
@@ -201,9 +201,9 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
           </div>
 
           {/* Center Hub: Workflow Engine */}
-          <div className="relative z-[1] rounded-2xl p-4 lg:p-5 bg-[#18181b] border border-[#27272a] shadow-2xl backdrop-blur-xl w-[280px] lg:w-[330px]">
+          <div className="relative z-[1] rounded-2xl p-4 lg:p-5 bg-[#27272a] border border-[#3f3f46] shadow-2xl backdrop-blur-xl w-[280px] lg:w-[330px]">
             {/* Header label */}
-            <div className="flex items-center justify-between pb-2.5 border-b border-[#27272a]">
+            <div className="flex items-center justify-between pb-2.5 border-b border-[#3f3f46]">
               <span className="text-[10px] font-mono uppercase tracking-widest text-[#eafe7c] font-bold">
                 Workflow Engine
               </span>
@@ -218,9 +218,9 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
               {CENTER_STEPS.map((item) => (
                 <div
                   key={item.step}
-                  className="relative flex items-center gap-3 px-3 py-2 lg:px-3.5 lg:py-2.5 rounded-xl transition-all border border-[#27272a] bg-[#070708] hover:border-[#eafe7c]/50 hover:bg-[#18181b] group cursor-default"
+                  className="relative flex items-center gap-3 px-3 py-2 lg:px-3.5 lg:py-2.5 rounded-xl transition-all border border-[#3f3f46] bg-[#18181b] hover:border-[#eafe7c]/50 hover:bg-[#27272a] group cursor-default"
                 >
-                  <div className="flex items-center justify-center w-6 h-6 rounded-full border border-[#27272a] bg-[#27272a]/60 text-[11px] text-[#eafe7c] font-mono font-bold group-hover:bg-[#eafe7c] group-hover:text-[#070708] transition-colors shrink-0">
+                  <div className="flex items-center justify-center w-6 h-6 rounded-full border border-[#3f3f46] bg-[#3f3f46]/60 text-[11px] text-[#eafe7c] font-mono font-bold group-hover:bg-[#eafe7c] group-hover:text-[#070708] transition-colors shrink-0">
                     {item.step}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -262,9 +262,9 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
             {RIGHT_NODES.map((node, i) => (
               <div
                 key={i}
-                className="relative isolate z-[1] flex items-center px-3 py-2 lg:px-3.5 lg:py-2.5 text-[11px] lg:text-xs font-mono font-medium text-[#d4d4d8] bg-[#18181b]/95 hover:text-white transition-all border border-[#27272a] hover:border-[#3f3f46] hover:bg-[#27272a]/60 rounded-xl shadow-md backdrop-blur-md"
+                className="relative isolate z-[1] flex items-center px-3 py-2 lg:px-3.5 lg:py-2.5 text-[11px] lg:text-xs font-mono font-medium text-[#d4d4d8] bg-[#27272a]/95 hover:text-white transition-all border border-[#3f3f46] hover:border-[#3f3f46] hover:bg-[#3f3f46]/60 rounded-xl shadow-md backdrop-blur-md"
               >
-                <div className="absolute inset-0 -z-[1] rounded-[inherit] bg-gradient-to-l from-[#27272a]/30 to-transparent" />
+                <div className="absolute inset-0 -z-[1] rounded-[inherit] bg-gradient-to-l from-[#3f3f46]/30 to-transparent" />
                 <span className="text-[#eafe7c] mr-2 shrink-0 font-bold">✓</span>
                 <span className="truncate">{node}</span>
               </div>

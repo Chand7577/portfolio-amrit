@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import { NAV_LINKS } from '@/data/portfolioData';
 import GooeyNav from '@/components/ui/GooeyNav';
-import ThemeToggle from '@/components/ui/ThemeToggle';
 import { useTheme } from '@/context/ThemeContext';
 
 export default function Navbar() {
@@ -166,10 +165,8 @@ export default function Navbar() {
           />
         </div>
 
-        {/* Right: Theme Toggle, CTA & Mobile Menu */}
+        {/* Right: CTA & Mobile Menu */}
         <div className="flex-1 flex items-center justify-end gap-2.5 sm:gap-3 pointer-events-auto">
-          {/* Light / Dark Mode Ripple Toggle */}
-          <ThemeToggle size="md" />
 
           <button
             onClick={() => scrollTo('#contact')}
@@ -187,7 +184,7 @@ export default function Navbar() {
             aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
             className={`md:hidden p-2 rounded-lg transition-colors border ${
               isDark
-                ? 'text-[#d4d4d8] hover:text-[#eafe7c] bg-[#070708]/80 backdrop-blur-md border-[#27272a]'
+                ? 'text-[#d4d4d8] hover:text-[#eafe7c] bg-[#18181b]/80 backdrop-blur-md border-[#3f3f46]'
                 : 'text-[#374151] hover:text-[#0c0d0e] bg-white/85 backdrop-blur-md border-[#e5e7eb] shadow-sm'
             }`}
           >
@@ -209,7 +206,7 @@ export default function Navbar() {
         <div
           className={`md:hidden backdrop-blur-xl border-b px-6 py-4 space-y-2 pointer-events-auto shadow-2xl transition-colors ${
             isDark
-              ? 'bg-[#070708]/95 border-[#27272a]'
+              ? 'bg-[#18181b]/95 border-[#3f3f46]'
               : 'bg-white/95 border-[#e5e7eb]'
           }`}
         >
@@ -223,7 +220,7 @@ export default function Navbar() {
                   isDark
                     ? isActive
                       ? 'text-[#070708] bg-[#eafe7c] font-bold'
-                      : 'text-[#d4d4d8] hover:text-[#eafe7c] hover:bg-[#18181b]'
+                      : 'text-[#d4d4d8] hover:text-[#eafe7c] hover:bg-[#27272a]'
                     : isActive
                     ? 'text-[#0c0d0e] bg-neutral-100 font-semibold'
                     : 'text-[#4b5563] hover:text-[#0c0d0e] hover:bg-neutral-50'

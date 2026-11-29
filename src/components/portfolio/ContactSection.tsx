@@ -222,7 +222,7 @@ export default function ContactSection() {
     <section
       id="contact"
       data-theme="dark"
-      className="dark-island relative py-20 sm:py-28 overflow-hidden rounded-3xl border border-[#27272a] bg-[#070708] my-8 sm:my-12 px-6 sm:px-10 lg:px-14 shadow-2xl text-white"
+      className="dark-island relative py-20 sm:py-28 overflow-hidden rounded-3xl border border-[#3f3f46] bg-[#18181b] my-8 sm:my-12 px-6 sm:px-10 lg:px-14 shadow-2xl text-white"
     >
       {/* ── Interactive 3D Hyperspeed Highway Backdrop ── */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -250,15 +250,15 @@ export default function ContactSection() {
           poleColors={['#06b6d4']}
           roadColor="#060609"
           lineColor="#20202a"
-          background="#070708"
+          background="#18181b"
           theme="dark"
           interactive={true}
         />
       </div>
 
       {/* Edge vignettes for smooth integration */}
-      <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#070708] to-transparent pointer-events-none z-0" />
-      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#070708] to-transparent pointer-events-none z-0" />
+      <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#18181b] to-transparent pointer-events-none z-0" />
+      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#18181b] to-transparent pointer-events-none z-0" />
 
       <div className="relative z-10 space-y-12">
         {/* Section Header */}
@@ -279,7 +279,7 @@ export default function ContactSection() {
           {/* Left Column: Direct Channels for Companies & Freelance */}
           <div className="lg:col-span-5 space-y-6">
             {/* For Companies & Recruiters */}
-            <div className="p-6 rounded-2xl bg-[#18181b]/90 backdrop-blur-xl border border-[#27272a] shadow-2xl space-y-3">
+            <div className="p-6 rounded-2xl bg-[#27272a]/90 backdrop-blur-xl border border-[#3f3f46] shadow-2xl space-y-3">
               <span className="text-xs font-mono text-[#eafe7c] uppercase tracking-wider block font-semibold">
                 For Companies &amp; Recruiters
               </span>
@@ -331,7 +331,7 @@ export default function ContactSection() {
             </div>
 
             {/* For Freelance & Client Inquiries */}
-            <div className="p-6 rounded-2xl bg-[#18181b]/90 backdrop-blur-xl border border-[#27272a] shadow-2xl space-y-3">
+            <div className="p-6 rounded-2xl bg-[#27272a]/90 backdrop-blur-xl border border-[#3f3f46] shadow-2xl space-y-3">
               <span className="text-xs font-mono text-[#eafe7c] uppercase tracking-wider block font-semibold">
                 For Freelance Projects
               </span>
@@ -364,7 +364,7 @@ export default function ContactSection() {
           </div>
 
           {/* Right Column: Web3Forms Contact Form with Validation */}
-          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-[#18181b]/95 backdrop-blur-xl border border-[#27272a] shadow-2xl">
+          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-[#27272a]/95 backdrop-blur-xl border border-[#3f3f46] shadow-2xl">
             {status === 'success' ? (
               <div className="py-8 px-4 text-center space-y-4">
                 <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-400 text-2xl">
@@ -417,12 +417,12 @@ export default function ContactSection() {
                       onChange={(e) => handleInputChange('name', e.target.value)}
                       onBlur={() => handleBlur('name')}
                       placeholder="e.g. Rahul Sharma"
-                      className={`w-full px-3.5 py-2.5 rounded-lg bg-[#070708] text-xs sm:text-sm text-[#f4f4f5] placeholder-[#71717a] transition-all focus:outline-none ${
+                      className={`w-full px-3.5 py-2.5 rounded-lg bg-[#18181b] text-xs sm:text-sm text-[#f4f4f5] placeholder-[#71717a] transition-all focus:outline-none ${
                         touched.name && errors.name
                           ? 'border border-rose-500/70 focus:border-rose-500 bg-rose-500/[0.03]'
                           : touched.name && !errors.name
                           ? 'border border-[#36d387]/60 focus:border-[#36d387]'
-                          : 'border border-[#27272a] focus:border-[#eafe7c] focus:ring-1 focus:ring-[#eafe7c]/30'
+                          : 'border border-[#3f3f46] focus:border-[#eafe7c] focus:ring-1 focus:ring-[#eafe7c]/30'
                       }`}
                       aria-invalid={Boolean(touched.name && errors.name)}
                       aria-describedby={touched.name && errors.name ? 'name-error' : undefined}
@@ -446,12 +446,12 @@ export default function ContactSection() {
                       onChange={(e) => handleInputChange('email', e.target.value)}
                       onBlur={() => handleBlur('email')}
                       placeholder="rahul@example.com"
-                      className={`w-full px-3.5 py-2.5 rounded-lg bg-[#070708] text-xs sm:text-sm text-[#f4f4f5] placeholder-[#71717a] transition-all focus:outline-none ${
+                      className={`w-full px-3.5 py-2.5 rounded-lg bg-[#18181b] text-xs sm:text-sm text-[#f4f4f5] placeholder-[#71717a] transition-all focus:outline-none ${
                         touched.email && errors.email
                           ? 'border border-rose-500/70 focus:border-rose-500 bg-rose-500/[0.03]'
                           : touched.email && !errors.email
                           ? 'border border-[#36d387]/60 focus:border-[#36d387]'
-                          : 'border border-[#27272a] focus:border-[#eafe7c] focus:ring-1 focus:ring-[#eafe7c]/30'
+                          : 'border border-[#3f3f46] focus:border-[#eafe7c] focus:ring-1 focus:ring-[#eafe7c]/30'
                       }`}
                       aria-invalid={Boolean(touched.email && errors.email)}
                       aria-describedby={touched.email && errors.email ? 'email-error' : undefined}
@@ -473,7 +473,7 @@ export default function ContactSection() {
                     id="enquiryType"
                     value={formData.enquiryType}
                     onChange={(e) => handleInputChange('enquiryType', e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#070708] border border-[#27272a] text-xs sm:text-sm text-[#f4f4f5] focus:outline-none focus:border-[#eafe7c] focus:ring-1 focus:ring-[#eafe7c]/30 transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#18181b] border border-[#3f3f46] text-xs sm:text-sm text-[#f4f4f5] focus:outline-none focus:border-[#eafe7c] focus:ring-1 focus:ring-[#eafe7c]/30 transition-colors"
                   >
                     <option value="Freelance Project">Freelance Project (Website, App, E-commerce)</option>
                     <option value="Job Opportunity">Job Opportunity (Full-Time / Engineering Role)</option>
@@ -503,12 +503,12 @@ export default function ContactSection() {
                     onChange={(e) => handleInputChange('message', e.target.value)}
                     onBlur={() => handleBlur('message')}
                     placeholder="Tell me a bit about your project goals, timelines, or engineering role..."
-                    className={`w-full px-3.5 py-2.5 rounded-lg bg-[#070708] text-xs sm:text-sm text-[#f4f4f5] placeholder-[#71717a] transition-all focus:outline-none resize-none ${
+                    className={`w-full px-3.5 py-2.5 rounded-lg bg-[#18181b] text-xs sm:text-sm text-[#f4f4f5] placeholder-[#71717a] transition-all focus:outline-none resize-none ${
                       touched.message && errors.message
                         ? 'border border-rose-500/70 focus:border-rose-500 bg-rose-500/[0.03]'
                         : touched.message && !errors.message
                         ? 'border border-[#36d387]/60 focus:border-[#36d387]'
-                        : 'border border-[#27272a] focus:border-[#eafe7c] focus:ring-1 focus:ring-[#eafe7c]/30'
+                        : 'border border-[#3f3f46] focus:border-[#eafe7c] focus:ring-1 focus:ring-[#eafe7c]/30'
                     }`}
                     aria-invalid={Boolean(touched.message && errors.message)}
                     aria-describedby={touched.message && errors.message ? 'message-error' : undefined}

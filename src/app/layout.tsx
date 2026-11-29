@@ -164,7 +164,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#070708] text-[#d4d4d8] antialiased font-body transition-colors duration-300">
+      <body className="bg-[#18181b] text-[#d4d4d8] antialiased font-body transition-colors duration-300">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

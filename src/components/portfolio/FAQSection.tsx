@@ -6,7 +6,7 @@ import Faq3 from '@/components/ui/Faq3';
 
 export default function FAQSection() {
   return (
-    <section id="faq" className="py-20 sm:py-28 border-b border-[#27272a]">
+    <section id="faq" className="py-20 sm:py-28 border-b border-[#3f3f46]">
       <Faq3
         items={FAQS}
         badge="08 • FAQ"

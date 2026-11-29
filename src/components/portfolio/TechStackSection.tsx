@@ -28,7 +28,7 @@ const TECH_ITEMS = [
 
 export default function TechStackSection() {
   return (
-    <section id="tech-stack" className="py-20 sm:py-28 border-b border-[#27272a] overflow-hidden">
+    <section id="tech-stack" className="py-20 sm:py-28 border-b border-[#3f3f46] overflow-hidden">
       <div className="flex flex-col lg:flex-row lg:items-center gap-12 lg:gap-0">
 
         {/* Left — Content */}

@@ -477,7 +477,7 @@ export default function AboutSection() {
   }));
 
   return (
-    <section id="about" className="py-20 sm:py-28 border-b border-[#27272a]">
+    <section id="about" className="py-20 sm:py-28 border-b border-[#3f3f46]">
       <div className="space-y-12">
         {/* Section Header */}
         <div className="space-y-3 text-center max-w-2xl mx-auto">
@@ -495,7 +495,7 @@ export default function AboutSection() {
         {/* Centerpiece: 3D "About Me" Folder */}
         <div
           data-theme="dark"
-          className="dark-island flex flex-col items-center justify-center p-8 sm:p-14 lg:p-20 rounded-3xl bg-[#18181b] border border-[#27272a] relative overflow-hidden min-h-[520px] shadow-2xl"
+          className="dark-island flex flex-col items-center justify-center p-8 sm:p-14 lg:p-20 rounded-3xl bg-[#27272a] border border-[#3f3f46] relative overflow-hidden min-h-[520px] shadow-2xl"
         >
           {/* Subtle ambient light glow */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-sky-500/[0.03] blur-[120px] pointer-events-none rounded-full" />

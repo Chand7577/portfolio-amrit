@@ -112,7 +112,7 @@ export default function ExperienceSection() {
   };
 
   return (
-    <section id="experience" className="relative py-20 sm:py-28 border-b border-[#27272a] overflow-hidden">
+    <section id="experience" className="relative py-20 sm:py-28 border-b border-[#3f3f46] overflow-hidden">
       {/* ── Ambient Interference Ribbons Background ── */}
       <div
         className="absolute inset-0 z-0 pointer-events-none opacity-25 dark:opacity-75 transition-opacity"
@@ -250,8 +250,8 @@ export default function ExperienceSection() {
                   onClick={() => selectTab(idx)}
                   className={`group relative text-left p-4 sm:p-5 rounded-2xl transition-all duration-300 border overflow-hidden cursor-pointer backdrop-blur-md ${
                     isActive
-                      ? 'bg-white text-black border-black/15 shadow-md dark:bg-[#18181b] dark:text-white dark:border-[#eafe7c]/40 dark:shadow-xl dark:shadow-black/60 dark:ring-1 dark:ring-[#eafe7c]/30'
-                      : 'bg-white/60 text-[#0c0d0e] border-black/10 opacity-70 hover:opacity-100 hover:bg-white dark:bg-[#18181b]/50 dark:text-[#a1a1aa] dark:border-[#27272a] dark:opacity-75 dark:hover:opacity-100 dark:hover:bg-[#18181b] dark:hover:border-[#3f3f46]'
+                      ? 'bg-white text-black border-black/15 shadow-md dark:bg-[#27272a] dark:text-white dark:border-[#eafe7c]/40 dark:shadow-xl dark:shadow-black/60 dark:ring-1 dark:ring-[#eafe7c]/30'
+                      : 'bg-white/60 text-[#0c0d0e] border-black/10 opacity-70 hover:opacity-100 hover:bg-white dark:bg-[#27272a]/50 dark:text-[#a1a1aa] dark:border-[#3f3f46] dark:opacity-75 dark:hover:opacity-100 dark:hover:bg-[#27272a] dark:hover:border-[#3f3f46]'
                   }`}
                 >
                   {/* Progress Line on Active Tab */}
@@ -269,7 +269,7 @@ export default function ExperienceSection() {
                       className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-colors text-xs font-mono font-bold ${
                         isActive
                           ? 'bg-[#0c0d0e] text-white border-black dark:bg-[#eafe7c] dark:text-[#070708] dark:border-[#eafe7c]'
-                          : 'bg-neutral-100 border-black/10 text-neutral-600 group-hover:bg-[#0c0d0e] group-hover:text-white dark:bg-[#27272a] dark:border-[#3f3f46] dark:text-[#a1a1aa] dark:group-hover:text-white dark:group-hover:border-[#52525b]'
+                          : 'bg-neutral-100 border-black/10 text-neutral-600 group-hover:bg-[#0c0d0e] group-hover:text-white dark:bg-[#3f3f46] dark:border-[#3f3f46] dark:text-[#a1a1aa] dark:group-hover:text-white dark:group-hover:border-[#52525b]'
                       }`}
                     >
                       0{idx + 1}
@@ -284,7 +284,7 @@ export default function ExperienceSection() {
                           className={`px-1.5 py-0.5 rounded text-[10px] font-mono shrink-0 uppercase tracking-wider ${
                             isActive
                               ? 'bg-neutral-100 text-[#0c0d0e] border border-black/10 dark:bg-[#eafe7c]/15 dark:text-[#eafe7c] dark:border-[#eafe7c]/30'
-                              : 'bg-neutral-50 text-neutral-600 border border-black/5 dark:bg-[#27272a] dark:text-[#a1a1aa] dark:border-[#27272a]'
+                              : 'bg-neutral-50 text-neutral-600 border border-black/5 dark:bg-[#3f3f46] dark:text-[#a1a1aa] dark:border-[#3f3f46]'
                           }`}
                         >
                           {exp.type}
@@ -315,16 +315,16 @@ export default function ExperienceSection() {
           {/* ── Right Column: Active Role Detail Showcase (Animated with GSAP) ── */}
           <div
             ref={showcaseRef}
-            className="lg:col-span-7 bg-white/80 border border-black/10 dark:bg-[#18181b]/95 dark:border-[#27272a] backdrop-blur-xl rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 min-h-[480px] flex flex-col justify-between shadow-xl dark:shadow-2xl relative overflow-hidden"
+            className="lg:col-span-7 bg-white/80 border border-black/10 dark:bg-[#27272a]/95 dark:border-[#3f3f46] backdrop-blur-xl rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 min-h-[480px] flex flex-col justify-between shadow-xl dark:shadow-2xl relative overflow-hidden"
           >
             {/* Ambient subtle glow inside card */}
             <div className="absolute top-0 right-0 w-[350px] h-[200px] bg-[#eafe7c]/[0.02] blur-[100px] pointer-events-none rounded-full" />
 
             <div className="relative z-10 space-y-6">
               {/* Header: Role + Company Metadata */}
-              <div className="showcase-header border-b border-black/10 dark:border-[#27272a] pb-6 space-y-3">
+              <div className="showcase-header border-b border-black/10 dark:border-[#3f3f46] pb-6 space-y-3">
                 <div className="flex items-center justify-between gap-3 flex-wrap">
-                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-neutral-100 border border-black/10 text-xs font-mono text-[#374151] dark:bg-[#27272a] dark:border-[#3f3f46] dark:text-[#eafe7c]">
+                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-neutral-100 border border-black/10 text-xs font-mono text-[#374151] dark:bg-[#3f3f46] dark:border-[#3f3f46] dark:text-[#eafe7c]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#36d387] animate-pulse" />
                     <span>{activeExp.type}</span>
                     <span>&bull;</span>
@@ -356,7 +356,7 @@ export default function ExperienceSection() {
                   {activeExp.points.map((pt, pIdx) => (
                     <div
                       key={pIdx}
-                      className="showcase-item flex items-start gap-3 p-3.5 rounded-xl bg-neutral-50 border border-black/10 hover:border-black/20 dark:bg-[#18181b] dark:border-[#27272a] dark:hover:border-[#3f3f46] transition-colors"
+                      className="showcase-item flex items-start gap-3 p-3.5 rounded-xl bg-neutral-50 border border-black/10 hover:border-black/20 dark:bg-[#27272a] dark:border-[#3f3f46] dark:hover:border-[#3f3f46] transition-colors"
                     >
                       <div className="w-5 h-5 rounded-full bg-[#0c0d0e] text-white dark:bg-[#36d387] dark:text-[#070708] flex items-center justify-center shrink-0 mt-0.5 shadow-sm font-bold">
                         <svg
@@ -384,7 +384,7 @@ export default function ExperienceSection() {
 
             {/* Technologies Used in this Role */}
             {activeExp.technologies && activeExp.technologies.length > 0 && (
-              <div className="relative z-10 pt-6 mt-6 border-t border-black/10 dark:border-[#27272a] space-y-2.5">
+              <div className="relative z-10 pt-6 mt-6 border-t border-black/10 dark:border-[#3f3f46] space-y-2.5">
                 <span className="text-[10px] font-mono text-[#52525b] dark:text-[#a1a1aa] uppercase tracking-wider block">
                   Technologies Applied
                 </span>
@@ -392,7 +392,7 @@ export default function ExperienceSection() {
                   {activeExp.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="showcase-tag px-2.5 py-1 rounded-md text-[11px] font-mono bg-neutral-100 border border-black/10 text-[#374151] hover:text-black hover:border-black/30 dark:bg-[#27272a] dark:border-[#3f3f46] dark:text-[#eafe7c] dark:hover:bg-[#3f3f46] transition-colors"
+                      className="showcase-tag px-2.5 py-1 rounded-md text-[11px] font-mono bg-neutral-100 border border-black/10 text-[#374151] hover:text-black hover:border-black/30 dark:bg-[#3f3f46] dark:border-[#3f3f46] dark:text-[#eafe7c] dark:hover:bg-[#3f3f46] transition-colors"
                     >
                       {tech}
                     </span>

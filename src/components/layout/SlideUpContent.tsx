@@ -24,7 +24,7 @@
 export default function SlideUpContent({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className="relative z-20 bg-[var(--color-bg-page,#070708)] rounded-t-[2rem] min-h-screen border-t border-[#27272a] shadow-[0_-20px_50px_rgba(0,0,0,0.06)] dark:shadow-[0_-32px_80px_rgba(0,0,0,1)]"
+      className="relative z-20 bg-[var(--color-bg-page,#070708)] rounded-t-[2rem] min-h-screen border-t border-[#3f3f46] shadow-[0_-20px_50px_rgba(0,0,0,0.06)] dark:shadow-[0_-32px_80px_rgba(0,0,0,1)]"
     >
       {/* Drag handle */}
       <div className="flex justify-center pt-5 pb-0">

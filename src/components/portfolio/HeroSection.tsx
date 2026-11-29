@@ -122,7 +122,7 @@ export default function HeroSection() {
         .orv-portrait-backing {
           position: absolute;
           inset: 0;
-          background: radial-gradient(ellipse 42% 48% at 50% 40%, #070708 55%, transparent 78%);
+          background: radial-gradient(ellipse 42% 48% at 50% 40%, #18181b 55%, transparent 78%);
           z-index: 0;
           pointer-events: none;
         }
@@ -130,7 +130,7 @@ export default function HeroSection() {
         /* Bottom vignette to blend into hero base */
         .orv-portrait-bottom {
           position: absolute; inset: 0;
-          background: linear-gradient(to top, #070708 0%, transparent 50%);
+          background: linear-gradient(to top, #18181b 0%, transparent 50%);
           z-index: 3; pointer-events: none;
         }
 
@@ -185,7 +185,7 @@ export default function HeroSection() {
           }
 
           .orv-portrait-bottom {
-            background: linear-gradient(to top, #070708 0%, rgba(7, 7, 8, 0.5) 20%, transparent 48%) !important;
+            background: linear-gradient(to top, #18181b 0%, rgba(24, 24, 27, 0.5) 20%, transparent 48%) !important;
           }
 
           /* Velocity text passes right behind the hood on mobile */
@@ -228,7 +228,7 @@ export default function HeroSection() {
       ════════════════════════════════════════════════════════════════════ */}
       <section
         id="home"
-        className="relative w-full overflow-hidden sticky top-0 z-10 bg-[#070708] h-[100svh] min-h-[640px]"
+        className="relative w-full overflow-hidden sticky top-0 z-10 bg-[#18181b] h-[100svh] min-h-[640px]"
         aria-label="Hero"
       >
 
@@ -479,7 +479,7 @@ export default function HeroSection() {
             </div>
 
             {/* Divider */}
-            <div className="h-[1px] bg-[#27272a]" />
+            <div className="h-[1px] bg-[#3f3f46]" />
 
             {/* Availability row */}
             <div className="px-4 py-3 flex items-center gap-2">

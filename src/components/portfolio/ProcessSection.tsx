@@ -6,7 +6,7 @@ import AnimatedProcessBeam from '@/components/ui/AnimatedProcessBeam';
 
 export default function ProcessSection() {
   return (
-    <section id="process" className="py-20 sm:py-28 border-b border-[#27272a]">
+    <section id="process" className="py-20 sm:py-28 border-b border-[#3f3f46]">
       <div className="space-y-10 sm:space-y-12">
         {/* Section Header */}
         <div className="space-y-3 max-w-2xl">
@@ -29,7 +29,7 @@ export default function ProcessSection() {
           {PROCESS_STEPS.map((step) => (
             <div
               key={step.number}
-              className="p-6 rounded-2xl bg-[#18181b] border border-[#27272a] hover:border-[#3f3f46] transition-colors space-y-3 shadow-sm"
+              className="p-6 rounded-2xl bg-[#27272a] border border-[#3f3f46] hover:border-[#3f3f46] transition-colors space-y-3 shadow-sm"
             >
               <span className="font-mono text-xs font-bold text-[#eafe7c] tracking-wider block">
                 {step.number}

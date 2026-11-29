@@ -4,7 +4,7 @@ import PixelCard from '@/components/ui/PixelCard';
 
 export default function PricingSection() {
   return (
-    <section id="pricing" className="py-20 sm:py-28 border-b border-[#27272a]">
+    <section id="pricing" className="py-20 sm:py-28 border-b border-[#3f3f46]">
       <div className="space-y-10">
         {/* Section Header */}
         <div className="space-y-3 max-w-2xl">
@@ -46,7 +46,7 @@ export default function PricingSection() {
                   className={`w-full h-full min-h-[440px] transition-all duration-300 ${
                     isFeatured
                       ? 'shadow-[0_0_30px_rgba(234,254,124,0.18)] border border-[#eafe7c]/40'
-                      : 'border border-[#27272a] hover:border-[#3f3f46]'
+                      : 'border border-[#3f3f46] hover:border-[#3f3f46]'
                   }`}
                 >
                   <div className="p-6 flex flex-col justify-between w-full h-full select-none text-white">
@@ -71,7 +71,7 @@ export default function PricingSection() {
                         )}
                       </div>
 
-                      <p className="text-xs text-[#d4d4d8] leading-relaxed font-normal border-b border-[#27272a] pb-3">
+                      <p className="text-xs text-[#d4d4d8] leading-relaxed font-normal border-b border-[#3f3f46] pb-3">
                         {plan.description}
                       </p>
 
@@ -98,7 +98,7 @@ export default function PricingSection() {
                         className={`block w-full py-2.5 px-3 text-center rounded-lg text-xs font-semibold transition-all active:scale-[0.98] ${
                           isFeatured
                             ? 'bg-[#eafe7c] text-[#070708] hover:bg-[#e4fe71] font-bold shadow-[0_0_20px_rgba(234,254,124,0.3)]'
-                            : 'bg-[#18181b] text-[#f4f4f5] hover:bg-[#27272a] hover:border-[#3f3f46] border border-[#27272a] font-semibold'
+                            : 'bg-[#27272a] text-[#f4f4f5] hover:bg-[#3f3f46] hover:border-[#3f3f46] border border-[#3f3f46] font-semibold'
                         }`}
                       >
                         Enquire Now &rarr;
@@ -112,7 +112,7 @@ export default function PricingSection() {
         </div>
 
         {/* Scope disclaimer note */}
-        <div className="p-4 rounded-lg bg-white border border-black/10 dark:bg-[#18181b] dark:border-[#27272a] text-xs font-mono text-[#52525b] dark:text-[#a1a1aa] max-w-2xl shadow-sm dark:shadow-none">
+        <div className="p-4 rounded-lg bg-white border border-black/10 dark:bg-[#27272a] dark:border-[#3f3f46] text-xs font-mono text-[#52525b] dark:text-[#a1a1aa] max-w-2xl shadow-sm dark:shadow-none">
           <span className="text-[#0c0d0e] dark:text-[#f4f4f5] font-semibold">* Note: </span>
           <span>
             Final pricing depends on your specific project requirements, page count, and technical complexity.

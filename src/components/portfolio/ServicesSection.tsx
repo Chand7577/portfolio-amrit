@@ -11,12 +11,12 @@ const MagicRings = dynamic(() => import('@/components/ui/MagicRings'), {
 
 export default function ServicesSection() {
   return (
-    <section id="freelancing" className="py-20 sm:py-28 border-b border-[#27272a]">
+    <section id="freelancing" className="py-20 sm:py-28 border-b border-[#3f3f46]">
       <div className="space-y-10 sm:space-y-12">
         {/* ── Interactive "Have a Project in Mind?" Banner with MagicRings (Dark Island) ── */}
         <div
           data-theme="dark"
-          className="dark-island relative w-full rounded-2xl sm:rounded-3xl border border-[#27272a] bg-[#18181b] overflow-hidden p-8 sm:p-12 lg:p-16 shadow-2xl min-h-[360px] sm:min-h-[400px] flex flex-col justify-between"
+          className="dark-island relative w-full rounded-2xl sm:rounded-3xl border border-[#3f3f46] bg-[#27272a] overflow-hidden p-8 sm:p-12 lg:p-16 shadow-2xl min-h-[360px] sm:min-h-[400px] flex flex-col justify-between"
         >
           {/* Background WebGL MagicRings */}
           <div className="absolute inset-0 z-0">
@@ -38,8 +38,8 @@ export default function ServicesSection() {
           </div>
 
           {/* Vignette gradients to preserve text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#18181b]/95 via-[#18181b]/70 to-transparent pointer-events-none z-[1]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#18181b]/85 via-transparent to-transparent pointer-events-none z-[1]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#27272a]/95 via-[#18181b]/70 to-transparent pointer-events-none z-[1]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#27272a]/85 via-transparent to-transparent pointer-events-none z-[1]" />
 
           {/* Banner Content (Header + Subtitle) */}
           <div className="relative z-10 max-w-2xl space-y-3 pointer-events-none">
@@ -76,9 +76,9 @@ export default function ServicesSection() {
           {SERVICES.map((service) => (
             <div
               key={service.number}
-              className="p-6 sm:p-7 rounded-xl bg-white border border-black/10 dark:bg-[#18181b] dark:border-[#27272a] hover:border-black/25 dark:hover:border-[#3f3f46] shadow-sm dark:shadow-none transition-colors space-y-3"
+              className="p-6 sm:p-7 rounded-xl bg-white border border-black/10 dark:bg-[#27272a] dark:border-[#3f3f46] hover:border-black/25 dark:hover:border-[#3f3f46] shadow-sm dark:shadow-none transition-colors space-y-3"
             >
-              <div className="flex items-center justify-between border-b border-black/10 dark:border-[#27272a] pb-2.5">
+              <div className="flex items-center justify-between border-b border-black/10 dark:border-[#3f3f46] pb-2.5">
                 <h3 className="font-heading font-semibold text-lg text-[#0c0d0e] dark:text-[#f4f4f5]">
                   {service.title}
                 </h3>

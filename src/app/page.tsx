@@ -23,7 +23,7 @@ export default function Home() {
         SlideUpContent is z-20, sits in natural DOM flow right after the hero
         (at the bottom of the viewport on load), and scrolls up over the pinned hero.
       */}
-      <div className="bg-[#070708] text-[#d4d4d8] font-body selection:bg-[#eafe7c] selection:text-[#070708]">
+      <div className="bg-[#18181b] text-[#d4d4d8] font-body selection:bg-[#eafe7c] selection:text-[#070708]">
 
         {/* Cinematic Enlarged Typewriter Preloader */}
         <Preloader />

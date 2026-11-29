@@ -31,14 +31,14 @@ html.lenis body {
   }
 
   html {
-    background-color: #070708;
+    background-color: #18181b;
     color: #f4f4f5;
     /* Prevent browser overscroll rubber-band competing with Lenis */
     overscroll-behavior: none;
   }
 
   body {
-    background-color: #070708;
+    background-color: #18181b;
     color: #d4d4d8;
     /* Prevent body from rubber-banding independently */
     overscroll-behavior: none;
@@ -80,10 +80,10 @@ html.lenis body {
   width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #070708;
+  background: #18181b;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #3f3f46;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -183,10 +183,10 @@ html.dark::view-transition-new(root) {
    SEMANTIC TOKENS & LIGHT MODE ADAPTATION
 ══════════════════════════════════════════════════════════════════════════════ */
 :root {
-  --color-bg-page: #070708;
-  --color-bg-surface: #18181b;
-  --color-border-subtle: #27272a;
-  --color-border-hover: #3f3f46;
+  --color-bg-page: #18181b;
+  --color-bg-surface: #27272a;
+  --color-border-subtle: #3f3f46;
+  --color-border-hover: #52525b;
   --color-text-primary: #f4f4f5;
   --color-text-secondary: #d4d4d8;
   --color-text-muted: #a1a1aa;
@@ -355,10 +355,10 @@ html.light .btn-preserve-white * {
 ══════════════════════════════════════════════════════════════════════════════ */
 .dark-island,
 [data-theme='dark'] {
-  --color-bg-page: #070708;
-  --color-bg-surface: #18181b;
-  --color-border-subtle: #27272a;
-  --color-border-hover: #3f3f46;
+  --color-bg-page: #18181b;
+  --color-bg-surface: #27272a;
+  --color-border-subtle: #3f3f46;
+  --color-border-hover: #52525b;
   --color-text-primary: #f4f4f5;
   --color-text-secondary: #d4d4d8;
   --color-text-muted: #a1a1aa;
@@ -466,7 +466,7 @@ html.light .dark-island.bg-\[\#030303\],
 html.light [data-theme='dark'].bg-\[\#030303\],
 html.light .dark-island .bg-\[\#030303\],
 html.light [data-theme='dark'] .bg-\[\#030303\] {
-  background-color: #070708 !important;
+  background-color: #18181b !important;
 }
 
 html.light .dark-island .bg-\[\#18181b\],
@@ -477,7 +477,7 @@ html.light .dark-island .bg-\[\#0a0a0a\],
 html.light [data-theme='dark'] .bg-\[\#0a0a0a\],
 html.light .dark-island.bg-\[\#0a0a0a\],
 html.light [data-theme='dark'].bg-\[\#0a0a0a\] {
-  background-color: #18181b !important;
+  background-color: #27272a !important;
 }
 
 html.light .dark-island .border-\[\#27272a\],
@@ -488,7 +488,7 @@ html.light .dark-island .border-\[\#1a1a1a\],
 html.light [data-theme='dark'] .border-\[\#1a1a1a\],
 html.light .dark-island.border-\[\#1a1a1a\],
 html.light [data-theme='dark'].border-\[\#1a1a1a\] {
-  border-color: #27272a !important;
+  border-color: #3f3f46 !important;
 }
 
 html.light .dark-island .border-white\/10,

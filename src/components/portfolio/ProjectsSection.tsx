@@ -19,7 +19,7 @@ function PreviewCard({
     <div
       ref={cardRef}
       aria-hidden="true"
-      className="pointer-events-none fixed z-50 w-[280px] sm:w-[320px] rounded-2xl bg-[#18181b] border border-[#27272a] overflow-hidden shadow-2xl"
+      className="pointer-events-none fixed z-50 w-[280px] sm:w-[320px] rounded-2xl bg-[#27272a] border border-[#3f3f46] overflow-hidden shadow-2xl"
       style={{
         opacity: 0,
         top: 0,
@@ -29,7 +29,7 @@ function PreviewCard({
       }}
     >
       {/* Image preview */}
-      <div className="relative w-full aspect-[16/10] bg-[#070708]">
+      <div className="relative w-full aspect-[16/10] bg-[#18181b]">
         {project && (
           <Image
             src={project.image}
@@ -39,7 +39,7 @@ function PreviewCard({
             className="object-cover object-top"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#18181b]/95 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#27272a]/95 via-transparent to-transparent" />
       </div>
 
       {/* Meta */}
@@ -59,7 +59,7 @@ function PreviewCard({
             {project.tags.slice(0, 3).map((t) => (
               <span
                 key={t}
-                className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[#27272a] text-[#eafe7c] border border-[#3f3f46]/50 font-medium"
+                className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[#3f3f46] text-[#eafe7c] border border-[#3f3f46]/50 font-medium"
               >
                 {t}
               </span>
@@ -100,7 +100,7 @@ function ProjectRow({
       onMouseMove={onMove}
     >
       {/* Top border (first row gets one too) */}
-      {isFirst && <div className="absolute top-0 inset-x-0 h-[1px] bg-[#27272a]" />}
+      {isFirst && <div className="absolute top-0 inset-x-0 h-[1px] bg-[#3f3f46]" />}
 
       <div className="flex items-center justify-between py-5 sm:py-6 lg:py-7 gap-6">
         {/* Left: index dot + title */}
@@ -151,7 +151,7 @@ function ProjectRow({
       </div>
 
       {/* Bottom border */}
-      <div className="absolute bottom-0 inset-x-0 h-[1px] bg-[#27272a]" />
+      <div className="absolute bottom-0 inset-x-0 h-[1px] bg-[#3f3f46]" />
     </a>
   );
 }
@@ -212,7 +212,7 @@ export default function ProjectsSection() {
   }, []);
 
   return (
-    <section id="projects" className="py-20 sm:py-28 border-b border-[#27272a]">
+    <section id="projects" className="py-20 sm:py-28 border-b border-[#3f3f46]">
       {/* ── Section header ── */}
       <div className="mb-10 sm:mb-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div className="space-y-2">
