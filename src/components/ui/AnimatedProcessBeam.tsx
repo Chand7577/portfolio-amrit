@@ -191,7 +191,7 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
             {LEFT_NODES.map((node, i) => (
               <div
                 key={i}
-                className="relative isolate z-[1] flex items-center px-3 py-2 lg:px-3.5 lg:py-2.5 text-[11px] lg:text-xs font-mono font-medium text-[#d4d4d8] bg-[#27272a]/95 hover:text-white transition-all border border-[#3f3f46] hover:border-[#3f3f46] hover:bg-[#3f3f46]/60 rounded-xl shadow-md backdrop-blur-md"
+                className="relative isolate z-[1] flex items-center px-3 py-2 lg:px-3.5 lg:py-2.5 text-[11px] lg:text-xs font-mono font-medium text-[#d4d4d8] bg-[#27272a] hover:text-white transition-colors border border-[#3f3f46] hover:border-[#3f3f46] hover:bg-[#3f3f46]/60 rounded-xl shadow-md"
               >
                 <div className="absolute inset-0 -z-[1] rounded-[inherit] bg-gradient-to-r from-[#3f3f46]/30 to-transparent" />
                 <span className="w-1.5 h-1.5 rounded-full bg-[#36d387] mr-2 shrink-0 shadow-[0_0_6px_#36d387]" />
@@ -201,7 +201,7 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
           </div>
 
           {/* Center Hub: Workflow Engine */}
-          <div className="relative z-[1] rounded-2xl p-4 lg:p-5 bg-[#27272a] border border-[#3f3f46] shadow-2xl backdrop-blur-xl w-[280px] lg:w-[330px]">
+          <div className="relative z-[1] rounded-2xl p-4 lg:p-5 bg-[#27272a] border border-[#3f3f46] shadow-2xl w-[280px] lg:w-[330px]">
             {/* Header label */}
             <div className="flex items-center justify-between pb-2.5 border-b border-[#3f3f46]">
               <span className="text-[10px] font-mono uppercase tracking-widest text-[#eafe7c] font-bold">
@@ -262,7 +262,7 @@ export default function AnimatedProcessBeam({ className = '' }: AnimatedProcessB
             {RIGHT_NODES.map((node, i) => (
               <div
                 key={i}
-                className="relative isolate z-[1] flex items-center px-3 py-2 lg:px-3.5 lg:py-2.5 text-[11px] lg:text-xs font-mono font-medium text-[#d4d4d8] bg-[#27272a]/95 hover:text-white transition-all border border-[#3f3f46] hover:border-[#3f3f46] hover:bg-[#3f3f46]/60 rounded-xl shadow-md backdrop-blur-md"
+                className="relative isolate z-[1] flex items-center px-3 py-2 lg:px-3.5 lg:py-2.5 text-[11px] lg:text-xs font-mono font-medium text-[#d4d4d8] bg-[#27272a] hover:text-white transition-colors border border-[#3f3f46] hover:border-[#3f3f46] hover:bg-[#3f3f46]/60 rounded-xl shadow-md"
               >
                 <div className="absolute inset-0 -z-[1] rounded-[inherit] bg-gradient-to-l from-[#3f3f46]/30 to-transparent" />
                 <span className="text-[#eafe7c] mr-2 shrink-0 font-bold">✓</span>

@@ -18,9 +18,8 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // ── Precision Scroll-Spy with Section Mapping ──────────────────────────────
+  // ── Precision Scroll-Spy (zero layout reads during scroll) ─────────────────
   useEffect(() => {
-    // Comprehensive map of page sections to the 7 main navigation links
     const SECTION_TO_NAV: Record<string, string> = {
       home: 'home',
       about: 'about',
@@ -38,63 +37,85 @@ export default function Navbar() {
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
 
+    type CachedBounds = { id: string; top: number; bottom: number };
+    let bounds: CachedBounds[] = [];
+    let docHeight = 0;
+    let windowHeight = window.innerHeight;
+    let lastActive = 'home';
+
+    const measureSections = () => {
+      const sy = window.scrollY;
+      windowHeight = window.innerHeight;
+      docHeight = document.documentElement.scrollHeight;
+      bounds = sectionElements.map((el) => {
+        const rect = el.getBoundingClientRect();
+        return { id: el.id, top: rect.top + sy, bottom: rect.bottom + sy };
+      });
+    };
+
     let rafId: number | null = null;
 
     const computeActiveSection = () => {
+      rafId = null;
       const scrollY = window.scrollY;
-      const windowHeight = window.innerHeight;
-      const docHeight = document.documentElement.scrollHeight;
 
-      // 1. Top of page is strictly "Home"
+      let mappedNavId = 'home';
+
       if (scrollY < windowHeight * 0.45) {
-        setActiveSection('home');
-        return;
-      }
+        mappedNavId = 'home';
+      } else if (windowHeight + scrollY >= docHeight - 220) {
+        mappedNavId = 'contact';
+      } else {
+        const targetY = scrollY + windowHeight * 0.35;
+        let currentSectionId = 'home';
+        let minDistance = Infinity;
 
-      // 2. Near bottom of page (Contact / Footer) is strictly "Contact"
-      if (windowHeight + scrollY >= docHeight - 220) {
-        setActiveSection('contact');
-        return;
-      }
-
-      // 3. For all other sections: find the section closest to reading line (y ≈ 35% of viewport)
-      const targetY = windowHeight * 0.35;
-      let currentSectionId = 'home';
-      let minDistance = Infinity;
-
-      sectionElements.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        // Section must be on screen
-        if (rect.bottom > 0 && rect.top < windowHeight) {
-          // If the reading line is inside this section, it takes immediate priority
-          if (rect.top <= targetY && rect.bottom >= targetY) {
-            currentSectionId = el.id;
-            minDistance = -1;
-          } else if (minDistance !== -1) {
-            const distance = Math.abs(rect.top - targetY);
+        for (let i = 0; i < bounds.length; i++) {
+          const b = bounds[i];
+          if (b.bottom > scrollY && b.top < scrollY + windowHeight) {
+            if (b.top <= targetY && b.bottom >= targetY) {
+              currentSectionId = b.id;
+              break;
+            }
+            const distance = Math.abs(b.top - targetY);
             if (distance < minDistance) {
               minDistance = distance;
-              currentSectionId = el.id;
+              currentSectionId = b.id;
             }
           }
         }
-      });
+        mappedNavId = SECTION_TO_NAV[currentSectionId] || 'home';
+      }
 
-      const mappedNavId = SECTION_TO_NAV[currentSectionId] || 'home';
-      setActiveSection(mappedNavId);
+      if (mappedNavId !== lastActive) {
+        lastActive = mappedNavId;
+        setActiveSection(mappedNavId);
+      }
     };
 
     const handleScroll = () => {
-      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (rafId !== null) return;
       rafId = requestAnimationFrame(computeActiveSection);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    // Run once on mount to guarantee correct active link on initial load
+    const handleResize = () => {
+      measureSections();
+      computeActiveSection();
+    };
+
+    measureSections();
     computeActiveSection();
 
+    // Re-measure once after dynamic sections (WebGL/images) finish settling
+    const settleTimer = setTimeout(handleResize, 800);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
+
     return () => {
+      clearTimeout(settleTimer);
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleResize);
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, []);

@@ -12,16 +12,13 @@ export function useLenis() {
 
   useEffect(() => {
     const lenis = new Lenis({
-      // Slightly faster duration for snappier feel — 1.0 reduces the
-      // "momentum overshoot" that makes section boundaries feel jerky
-      duration: 1.0,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      // Frame-rate independent lerp prevents tween-restart jerks on trackpad/wheel
+      lerp: 0.1,
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      // Lower multiplier = less scroll distance per wheel tick = less overshoot
-      wheelMultiplier: 0.85,
-      touchMultiplier: 1.8,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.5,
     });
 
     lenisRef.current = lenis;
@@ -35,10 +32,8 @@ export function useLenis() {
     const tickerCb = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tickerCb);
 
-    // Keep lag smoothing ON (default 500ms cap) so dropped frames don't cause
-    // a sudden lurch — removing lagSmoothing(0) fixes the jerk on tab focus
-    // and when the browser resumes after a background pause
-    gsap.ticker.lagSmoothing(500, 33);
+    // Disable GSAP lagSmoothing so GSAP never warps the timestamp fed to Lenis
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
       lenis.destroy();

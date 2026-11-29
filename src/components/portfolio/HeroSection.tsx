@@ -59,8 +59,18 @@ export default function HeroSection() {
     const el = portraitRef.current;
     if (!el) return;
 
+    let wasHidden = false;
     const applyParallax = ({ scroll }: { scroll: number }) => {
-      el.style.transform = `translateY(${scroll * 0.14}px)`;
+      const limit = window.innerHeight * 1.15;
+      if (scroll > limit) {
+        if (!wasHidden) {
+          wasHidden = true;
+          el.style.transform = `translate3d(0, ${limit * 0.14}px, 0)`;
+        }
+        return;
+      }
+      wasHidden = false;
+      el.style.transform = `translate3d(0, ${scroll * 0.14}px, 0)`;
     };
 
     // Try to hook into Lenis; fall back to native scroll if Lenis isn't ready yet

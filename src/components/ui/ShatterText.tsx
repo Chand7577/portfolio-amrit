@@ -68,10 +68,10 @@ function Letter({ char, prefersReduced }: LetterProps) {
         {char}
       </span>
 
-      {/* 2. Fluid white spotlight glyph (clipped from bottom to top) */}
+      {/* 2. Fluid lime spotlight glyph (clipped from bottom to top) */}
       <span
         ref={litRef}
-        className="absolute inset-0 text-white block pointer-events-none drop-shadow-[0_0_24px_rgba(255,255,255,0.7)]"
+        className="absolute inset-0 text-[#eafe7c] block pointer-events-none drop-shadow-[0_0_24px_rgba(234,254,124,0.65)]"
         style={{
           clipPath: 'inset(100% 0% 0% 0%)',
           opacity: 0,

@@ -248,7 +248,7 @@ export default function ExperienceSection() {
                   key={idx}
                   type="button"
                   onClick={() => selectTab(idx)}
-                  className={`group relative text-left p-4 sm:p-5 rounded-2xl transition-all duration-300 border overflow-hidden cursor-pointer backdrop-blur-md ${
+                  className={`group relative text-left p-4 sm:p-5 rounded-2xl transition-all duration-300 border overflow-hidden cursor-pointer ${
                     isActive
                       ? 'bg-white text-black border-black/15 shadow-md dark:bg-[#27272a] dark:text-white dark:border-[#eafe7c]/40 dark:shadow-xl dark:shadow-black/60 dark:ring-1 dark:ring-[#eafe7c]/30'
                       : 'bg-white/60 text-[#0c0d0e] border-black/10 opacity-70 hover:opacity-100 hover:bg-white dark:bg-[#27272a]/50 dark:text-[#a1a1aa] dark:border-[#3f3f46] dark:opacity-75 dark:hover:opacity-100 dark:hover:bg-[#27272a] dark:hover:border-[#3f3f46]'
@@ -315,7 +315,7 @@ export default function ExperienceSection() {
           {/* ── Right Column: Active Role Detail Showcase (Animated with GSAP) ── */}
           <div
             ref={showcaseRef}
-            className="lg:col-span-7 bg-white/80 border border-black/10 dark:bg-[#27272a]/95 dark:border-[#3f3f46] backdrop-blur-xl rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 min-h-[480px] flex flex-col justify-between shadow-xl dark:shadow-2xl relative overflow-hidden"
+            className="lg:col-span-7 bg-white/95 border border-black/10 dark:bg-[#27272a] dark:border-[#3f3f46] rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 min-h-[480px] flex flex-col justify-between shadow-xl dark:shadow-2xl relative overflow-hidden"
           >
             {/* Ambient subtle glow inside card */}
             <div className="absolute top-0 right-0 w-[350px] h-[200px] bg-[#eafe7c]/[0.02] blur-[100px] pointer-events-none rounded-full" />
@@ -358,7 +358,7 @@ export default function ExperienceSection() {
                       key={pIdx}
                       className="showcase-item flex items-start gap-3 p-3.5 rounded-xl bg-neutral-50 border border-black/10 hover:border-black/20 dark:bg-[#27272a] dark:border-[#3f3f46] dark:hover:border-[#3f3f46] transition-colors"
                     >
-                      <div className="w-5 h-5 rounded-full bg-[#0c0d0e] text-white dark:bg-[#36d387] dark:text-[#070708] flex items-center justify-center shrink-0 mt-0.5 shadow-sm font-bold">
+                      <div className="w-5 h-5 rounded-full bg-[#0c0d0e] text-white dark:bg-[#eafe7c] dark:text-[#070708] flex items-center justify-center shrink-0 mt-0.5 shadow-sm font-bold">
                         <svg
                           className="w-3 h-3 stroke-[3]"
                           fill="none"

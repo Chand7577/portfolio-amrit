@@ -423,14 +423,14 @@ export default function AboutSection() {
     content: (
       <div
         key={file.id}
-        className="w-full h-full p-4 sm:p-4.5 flex flex-col justify-between select-none bg-gradient-to-b from-[#13141c] to-[#0c0d12] text-white border border-white/10 rounded-[6px] shadow-lg cursor-pointer hover:border-sky-400/50 transition-colors"
+        className="w-full h-full p-4 sm:p-4.5 flex flex-col justify-between select-none bg-gradient-to-b from-[#27272a] to-[#18181b] text-white border border-white/10 rounded-[6px] shadow-lg cursor-pointer hover:border-[#eafe7c]/50 transition-colors"
       >
         <div className="space-y-2">
           {/* Document Header */}
           <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
             <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
-              <span className="font-mono text-[9px] uppercase tracking-wider text-sky-400 font-bold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#eafe7c]" />
+              <span className="font-mono text-[9px] uppercase tracking-wider text-[#eafe7c] font-bold">
                 {file.id} &bull; {file.tag}
               </span>
             </div>
@@ -467,7 +467,7 @@ export default function AboutSection() {
               </span>
             ))}
           </div>
-          <div className="flex items-center justify-between text-[8px] font-mono text-sky-400/90 pt-0.5 font-semibold">
+          <div className="flex items-center justify-between text-[8px] font-mono text-[#eafe7c]/90 pt-0.5 font-semibold">
             <span>CLICK TO ENLARGE ↗</span>
             <span className="text-[#555555]">&bull;&bull;&bull;</span>
           </div>
@@ -498,7 +498,7 @@ export default function AboutSection() {
           className="dark-island flex flex-col items-center justify-center p-8 sm:p-14 lg:p-20 rounded-3xl bg-[#27272a] border border-[#3f3f46] relative overflow-hidden min-h-[520px] shadow-2xl"
         >
           {/* Subtle ambient light glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-sky-500/[0.03] blur-[120px] pointer-events-none rounded-full" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#eafe7c]/[0.03] blur-[120px] pointer-events-none rounded-full" />
 
           <div className="relative z-10 flex flex-col items-center gap-8 w-full">
             <Folder
@@ -525,7 +525,7 @@ export default function AboutSection() {
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 <span>Click folder to open</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.03] border border-white/5 text-sky-400">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.03] border border-white/5 text-[#eafe7c]">
                 <span>Click any document to enlarge &amp; read</span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.03] border border-white/5">
@@ -555,13 +555,13 @@ export default function AboutSection() {
           <div
             ref={modalCardRef}
             data-theme="dark"
-            className="dark-island relative z-10 w-full max-w-2xl h-[60vh] min-h-[460px] max-h-[62vh] rounded-2xl bg-[#0d0e15] border border-white/15 shadow-[0_20px_70px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden text-white"
+            className="dark-island relative z-10 w-full max-w-2xl h-[60vh] min-h-[460px] max-h-[62vh] rounded-2xl bg-[#18181b] border border-white/15 shadow-[0_20px_70px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden text-white"
           >
             {/* Document Header Bar */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#12131b]/90 shrink-0">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#27272a]/90 shrink-0">
               <div className="flex items-center gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
-                <span className="font-mono text-xs uppercase tracking-wider text-sky-400 font-bold">
+                <span className="w-2 h-2 rounded-full bg-[#eafe7c] animate-pulse" />
+                <span className="font-mono text-xs uppercase tracking-wider text-[#eafe7c] font-bold">
                   {activeFile.id} &bull; {activeFile.tag}
                 </span>
                 <span className="hidden sm:inline text-xs font-mono text-[#555555]">
@@ -597,7 +597,7 @@ export default function AboutSection() {
                 <h3 className="font-serif text-2xl sm:text-3xl text-white tracking-tight leading-snug">
                   {activeFile.title}
                 </h3>
-                <p className="text-xs sm:text-sm font-mono text-sky-400">
+                <p className="text-xs sm:text-sm font-mono text-[#eafe7c]">
                   {activeFile.role}
                 </p>
               </div>
@@ -620,7 +620,7 @@ export default function AboutSection() {
                       key={bIdx}
                       className="flex items-start gap-2.5 p-2.5 rounded-lg bg-white/[0.02] border border-white/5 text-xs text-[#d0d3d8]"
                     >
-                      <span className="text-sky-400 font-mono mt-0.5">&bull;</span>
+                      <span className="text-[#eafe7c] font-mono mt-0.5">&bull;</span>
                       <span>{point}</span>
                     </div>
                   ))}
@@ -646,7 +646,7 @@ export default function AboutSection() {
             </div>
 
             {/* Document Navigation Footer */}
-            <div className="flex items-center justify-between px-6 py-3.5 border-t border-white/10 bg-[#12131b]/95 shrink-0 text-xs font-mono">
+            <div className="flex items-center justify-between px-6 py-3.5 border-t border-white/10 bg-[#27272a]/95 shrink-0 text-xs font-mono">
               <button
                 type="button"
                 onClick={() => {

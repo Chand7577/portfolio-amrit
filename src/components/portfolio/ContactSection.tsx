@@ -279,7 +279,7 @@ export default function ContactSection() {
           {/* Left Column: Direct Channels for Companies & Freelance */}
           <div className="lg:col-span-5 space-y-6">
             {/* For Companies & Recruiters */}
-            <div className="p-6 rounded-2xl bg-[#27272a]/90 backdrop-blur-xl border border-[#3f3f46] shadow-2xl space-y-3">
+            <div className="p-6 rounded-2xl bg-[#27272a]/95 border border-[#3f3f46] shadow-2xl space-y-3">
               <span className="text-xs font-mono text-[#eafe7c] uppercase tracking-wider block font-semibold">
                 For Companies &amp; Recruiters
               </span>
@@ -331,7 +331,7 @@ export default function ContactSection() {
             </div>
 
             {/* For Freelance & Client Inquiries */}
-            <div className="p-6 rounded-2xl bg-[#27272a]/90 backdrop-blur-xl border border-[#3f3f46] shadow-2xl space-y-3">
+            <div className="p-6 rounded-2xl bg-[#27272a]/95 border border-[#3f3f46] shadow-2xl space-y-3">
               <span className="text-xs font-mono text-[#eafe7c] uppercase tracking-wider block font-semibold">
                 For Freelance Projects
               </span>
@@ -364,7 +364,7 @@ export default function ContactSection() {
           </div>
 
           {/* Right Column: Web3Forms Contact Form with Validation */}
-          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-[#27272a]/95 backdrop-blur-xl border border-[#3f3f46] shadow-2xl">
+          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-[#27272a] border border-[#3f3f46] shadow-2xl">
             {status === 'success' ? (
               <div className="py-8 px-4 text-center space-y-4">
                 <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-400 text-2xl">
