@@ -1,10 +1,13 @@
+'use client';
+
 import React from 'react';
 import { PROCESS_STEPS } from '@/data/portfolioData';
+import AnimatedProcessBeam from '@/components/ui/AnimatedProcessBeam';
 
 export default function ProcessSection() {
   return (
     <section id="process" className="py-20 sm:py-28 border-b border-[#27272a]">
-      <div className="space-y-10">
+      <div className="space-y-10 sm:space-y-12">
         {/* Section Header */}
         <div className="space-y-3 max-w-2xl">
           <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider block">
@@ -14,16 +17,19 @@ export default function ProcessSection() {
             How We&apos;ll Work <span className="italic">Together.</span>
           </h2>
           <p className="text-xs sm:text-sm text-[#d4d4d8] font-normal leading-relaxed">
-            A straightforward, transparent workflow from initial idea to production launch.
+            A straightforward, connected workflow from initial requirements to high-performance production launch.
           </p>
         </div>
 
-        {/* 4 Numbered Typographic Steps */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* ── Interactive Connecting Laser Beam Graph (GreatFrontEnd / MagicUI) ── */}
+        <AnimatedProcessBeam />
+
+        {/* 4 Numbered Typographic Milestone Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
           {PROCESS_STEPS.map((step) => (
             <div
               key={step.number}
-              className="p-6 rounded-xl bg-[#18181b] border border-[#27272a] hover:border-[#3f3f46] transition-colors space-y-3"
+              className="p-6 rounded-2xl bg-[#18181b] border border-[#27272a] hover:border-[#3f3f46] transition-colors space-y-3 shadow-sm"
             >
               <span className="font-mono text-xs font-bold text-[#eafe7c] tracking-wider block">
                 {step.number}

@@ -104,6 +104,27 @@ html.lenis body {
   animation: shine 4s linear infinite;
 }
 
+/* GreatFrontEnd / MagicUI Border Beam Keyframes */
+@keyframes border-beam {
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+/* Connecting Laser Beams Pulse Animation */
+@keyframes beam-pulse {
+  0% {
+    stroke-dashoffset: 400;
+  }
+  100% {
+    stroke-dashoffset: -400;
+  }
+}
+
+.animate-beam-pulse {
+  animation: beam-pulse 8s linear infinite;
+}
+
 /* ══════════════════════════════════════════════════════════════════════════════
    THEME VIEW TRANSITION & CIRCULAR RIPPLE SPREAD
 ══════════════════════════════════════════════════════════════════════════════ */
