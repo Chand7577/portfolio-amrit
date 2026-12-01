@@ -4,6 +4,7 @@ import React, { useRef, useState, useCallback, useEffect } from 'react';
 import Image from 'next/image';
 import { gsap } from 'gsap';
 import { PROJECTS, ProjectItem } from '@/data/portfolioData';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 
 // ─── Floating preview card that follows cursor ────────────────────────────────
 function PreviewCard({
@@ -214,34 +215,37 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className="py-20 sm:py-28 border-b border-[#3f3f46]">
       {/* ── Section header ── */}
-      <div className="mb-10 sm:mb-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-        <div className="space-y-2">
-          <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">
-            04 • Portfolio
-          </span>
-          <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight">
-            Selected <span className="italic">Work.</span>
-          </h2>
-        </div>
+      <ScrollReveal>
+        <div className="mb-10 sm:mb-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div className="space-y-2">
+            <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">
+              04 • Portfolio
+            </span>
+            <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight">
+              Selected <span className="italic">Work.</span>
+            </h2>
+          </div>
 
-        {/* Bracket label — matching the reference UI */}
-        <span className="text-xs font-mono text-[#71717a] tracking-wider whitespace-nowrap">
-          [ Selected work ■ 2023 – 2026 ]
-        </span>
-      </div>
+          {/* Bracket label — matching the reference UI */}
+          <span className="text-xs font-mono text-[#71717a] tracking-wider whitespace-nowrap">
+            [ Selected work ■ 2023 – 2026 ]
+          </span>
+        </div>
+      </ScrollReveal>
 
       {/* ── Editorial list ── */}
       <div>
         {PROJECTS.map((project, i) => (
-          <ProjectRow
-            key={project.id}
-            project={project}
-            index={i}
-            isActive={activeProject?.id === project.id}
-            onEnter={showCard}
-            onLeave={hideCard}
-            onMove={moveCard}
-          />
+          <ScrollReveal key={project.id} delay={i * 35} distance={12}>
+            <ProjectRow
+              project={project}
+              index={i}
+              isActive={activeProject?.id === project.id}
+              onEnter={showCard}
+              onLeave={hideCard}
+              onMove={moveCard}
+            />
+          </ScrollReveal>
         ))}
       </div>
 

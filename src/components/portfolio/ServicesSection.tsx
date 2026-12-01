@@ -3,6 +3,7 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 import { SERVICES } from '@/data/portfolioData';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 
 // Dynamically import MagicRings (WebGL2 canvas) with SSR disabled
 const MagicRings = dynamic(() => import('@/components/ui/MagicRings'), {
@@ -14,10 +15,11 @@ export default function ServicesSection() {
     <section id="freelancing" className="py-20 sm:py-28 border-b border-[#3f3f46]">
       <div className="space-y-10 sm:space-y-12">
         {/* ── Interactive "Have a Project in Mind?" Banner with MagicRings (Dark Island) ── */}
-        <div
-          data-theme="dark"
-          className="dark-island relative w-full rounded-2xl sm:rounded-3xl border border-[#3f3f46] bg-[#27272a] overflow-hidden p-8 sm:p-12 lg:p-16 shadow-2xl min-h-[360px] sm:min-h-[400px] flex flex-col justify-between"
-        >
+        <ScrollReveal>
+          <div
+            data-theme="dark"
+            className="dark-island relative w-full rounded-2xl sm:rounded-3xl border border-[#3f3f46] bg-[#27272a] overflow-hidden p-8 sm:p-12 lg:p-16 shadow-2xl min-h-[360px] sm:min-h-[400px] flex flex-col justify-between"
+          >
           {/* Background WebGL MagicRings */}
           <div className="absolute inset-0 z-0">
             <MagicRings
@@ -65,32 +67,37 @@ export default function ServicesSection() {
             </a>
 
             <div className="flex items-center gap-2 text-[11px] font-mono text-[#a1a1aa] pointer-events-none">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#eafe7c] animate-ping" />
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#eafe7c] opacity-75" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#eafe7c]" />
+              </span>
               <span>Click anywhere to burst rings &bull; Hover to expand</span>
             </div>
           </div>
         </div>
+        </ScrollReveal>
 
         {/* ── Exactly 4 Services Cards ── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {SERVICES.map((service) => (
-            <div
-              key={service.number}
-              className="p-6 sm:p-7 rounded-xl bg-white border border-black/10 dark:bg-[#27272a] dark:border-[#3f3f46] hover:border-black/25 dark:hover:border-[#3f3f46] shadow-sm dark:shadow-none transition-colors space-y-3"
-            >
-              <div className="flex items-center justify-between border-b border-black/10 dark:border-[#3f3f46] pb-2.5">
-                <h3 className="font-heading font-semibold text-lg text-[#0c0d0e] dark:text-[#f4f4f5]">
-                  {service.title}
-                </h3>
-                <span className="text-xs font-mono text-[#52525b] dark:text-[#eafe7c] font-semibold">
-                  {service.number}
-                </span>
-              </div>
+          {SERVICES.map((service, idx) => (
+            <ScrollReveal key={service.number} delay={idx * 65} distance={14}>
+              <div
+                className="h-full p-6 sm:p-7 rounded-xl bg-[#27272a] border border-[#3f3f46] hover:border-[#eafe7c]/45 transition-colors space-y-3"
+              >
+                <div className="flex items-center justify-between border-b border-[#3f3f46] pb-2.5">
+                  <h3 className="font-heading font-semibold text-lg text-[#f4f4f5]">
+                    {service.title}
+                  </h3>
+                  <span className="text-xs font-mono text-[#eafe7c] font-semibold">
+                    {service.number}
+                  </span>
+                </div>
 
-              <p className="text-xs sm:text-sm text-[#374151] dark:text-[#d4d4d8] leading-relaxed font-normal">
-                {service.description}
-              </p>
-            </div>
+                <p className="text-xs sm:text-sm text-[#d4d4d8] leading-relaxed font-normal">
+                  {service.description}
+                </p>
+              </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

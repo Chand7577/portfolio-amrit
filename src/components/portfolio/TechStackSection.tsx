@@ -2,6 +2,7 @@
 
 import React from 'react';
 import DriftWall from '@/components/ui/DriftWall';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 
 const PHPMYADMIN_ICON =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2327272a'/><text x='32' y='29' text-anchor='middle' font-family='monospace' font-weight='700' font-size='14' fill='%236c78af'>php</text><text x='32' y='45' text-anchor='middle' font-family='monospace' font-weight='700' font-size='12' fill='%23f89d10'>Admin</text></svg>";
@@ -41,17 +42,19 @@ export default function TechStackSection() {
 
         {/* Left — Content */}
         <div className="lg:w-2/5 lg:pr-16 flex-shrink-0 space-y-8">
-          <div className="space-y-4">
-            <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider block">
-              02 &bull; Capabilities
-            </span>
-            <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#f4f4f5] tracking-tight leading-tight">
-              Tools I Work <span className="italic">With.</span>
-            </h2>
-            <p className="text-sm text-[#d4d4d8] font-normal leading-relaxed max-w-sm">
-              Core technologies and tools I utilize across full-stack production environments.
-            </p>
-          </div>
+          <ScrollReveal>
+            <div className="space-y-4">
+              <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider block">
+                02 &bull; Capabilities
+              </span>
+              <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#f4f4f5] tracking-tight leading-tight">
+                Tools I Work <span className="italic">With.</span>
+              </h2>
+              <p className="text-sm text-[#d4d4d8] font-normal leading-relaxed max-w-sm">
+                Core technologies and tools I utilize across full-stack production environments.
+              </p>
+            </div>
+          </ScrollReveal>
 
           {/* Tech category tags */}
           <div className="space-y-3">
@@ -61,19 +64,22 @@ export default function TechStackSection() {
               { label: 'Backend', items: 'Node.js · Express · Django · PHP' },
               { label: 'Database', items: 'MongoDB · PostgreSQL · Supabase · phpMyAdmin' },
               { label: 'DevOps', items: 'Docker · Git · GitHub' },
-            ].map(({ label, items }) => (
-              <div key={label} className="flex items-start gap-3">
-                <span className="mt-0.5 text-[10px] font-mono uppercase tracking-widest text-[#71717a] w-20 flex-shrink-0 pt-0.5">
-                  {label}
-                </span>
-                <span className="text-xs text-[#d4d4d8] leading-relaxed">{items}</span>
-              </div>
+            ].map(({ label, items }, idx) => (
+              <ScrollReveal key={label} delay={60 + idx * 45} distance={12}>
+                <div className="flex items-start gap-3">
+                  <span className="mt-0.5 text-[10px] font-mono uppercase tracking-widest text-[#71717a] w-20 flex-shrink-0 pt-0.5">
+                    {label}
+                  </span>
+                  <span className="text-xs text-[#d4d4d8] leading-relaxed">{items}</span>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
 
         {/* Right — DriftWall */}
-        <div className="lg:w-3/5 flex-shrink-0 overflow-hidden" style={{ height: 540 }}>
+        <ScrollReveal delay={100} direction="none" className="lg:w-3/5 flex-shrink-0 overflow-hidden">
+          <div style={{ height: 540 }}>
           <DriftWall
             items={TECH_ITEMS}
             columns={4}
@@ -94,7 +100,8 @@ export default function TechStackSection() {
             dim={0.88}
             grayscale={false}
           />
-        </div>
+          </div>
+        </ScrollReveal>
 
       </div>
     </section>

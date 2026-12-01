@@ -1,30 +1,34 @@
 import React from 'react';
 import { PRICING_PLANS } from '@/data/portfolioData';
 import PixelCard from '@/components/ui/PixelCard';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 
 export default function PricingSection() {
   return (
     <section id="pricing" className="py-20 sm:py-28 border-b border-[#3f3f46]">
       <div className="space-y-10">
         {/* Section Header */}
-        <div className="space-y-3 max-w-2xl">
-          <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider block">
-            07 &bull; Pricing
-          </span>
-          <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#f4f4f5] tracking-tight">
-            Transparent Starting <span className="italic">Prices.</span>
-          </h2>
-          <p className="text-xs sm:text-sm text-[#d4d4d8] font-normal leading-relaxed">
-            Indicative starting figures in INR for common freelance engagements. Hover over cards to interact with the pixel glow.
-          </p>
-        </div>
+        <ScrollReveal>
+          <div className="space-y-3 max-w-2xl">
+            <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider block">
+              07 &bull; Pricing
+            </span>
+            <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#f4f4f5] tracking-tight">
+              Transparent Starting <span className="italic">Prices.</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-[#d4d4d8] font-normal leading-relaxed">
+              Indicative starting figures in INR for common freelance engagements. Hover over cards to interact with the pixel glow.
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* 4 Interactive Pixel Pricing Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
           {PRICING_PLANS.map((plan, idx) => {
             const isFeatured = idx === 1;
             return (
-              <div key={plan.title} data-theme="dark" className="dark-island w-full h-full">
+              <ScrollReveal key={plan.title} delay={idx * 70} distance={16} className="h-full">
+                <div data-theme="dark" className="dark-island w-full h-full">
                 <PixelCard
                   variant="default"
                   glowColor={isFeatured ? '#eafe7c' : '#36d387'}
@@ -46,7 +50,7 @@ export default function PricingSection() {
                   className={`w-full h-full min-h-[440px] transition-all duration-300 ${
                     isFeatured
                       ? 'shadow-[0_0_30px_rgba(234,254,124,0.18)] border border-[#eafe7c]/40'
-                      : 'border border-[#3f3f46] hover:border-[#3f3f46]'
+                      : 'border border-[#3f3f46] hover:border-[#36d387]/50'
                   }`}
                 >
                   <div className="p-6 flex flex-col justify-between w-full h-full select-none text-white">
@@ -107,6 +111,7 @@ export default function PricingSection() {
                   </div>
                 </PixelCard>
               </div>
+              </ScrollReveal>
             );
           })}
         </div>

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { CONTACT_INFO } from '@/data/portfolioData';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 
 const Hyperspeed = dynamic(() => import('@/components/ui/Hyperspeed'), {
   ssr: false,
@@ -262,22 +263,24 @@ export default function ContactSection() {
 
       <div className="relative z-10 space-y-12">
         {/* Section Header */}
-        <div className="space-y-3 max-w-2xl">
-          <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
-            09 &bull; Contact
-          </span>
-          <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#ffffff] tracking-tight">
-            Let&apos;s Build Something <span className="italic">Together.</span>
-          </h2>
-          <p className="text-sm sm:text-base text-[#aaadb0] font-normal leading-relaxed">
-            Whether you&apos;re looking for a developer to join your team or someone to bring your project idea to life, I&apos;d love to hear from you.
-          </p>
-        </div>
+        <ScrollReveal>
+          <div className="space-y-3 max-w-2xl">
+            <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
+              09 &bull; Contact
+            </span>
+            <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#ffffff] tracking-tight">
+              Let&apos;s Build Something <span className="italic">Together.</span>
+            </h2>
+            <p className="text-sm sm:text-base text-[#aaadb0] font-normal leading-relaxed">
+              Whether you&apos;re looking for a developer to join your team or someone to bring your project idea to life, I&apos;d love to hear from you.
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* Dual Audience Layout: Channels (Left) & Form (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Direct Channels for Companies & Freelance */}
-          <div className="lg:col-span-5 space-y-6">
+          <ScrollReveal direction="left" distance={14} className="lg:col-span-5 space-y-6">
             {/* For Companies & Recruiters */}
             <div className="p-6 rounded-2xl bg-[#27272a]/95 border border-[#3f3f46] shadow-2xl space-y-3">
               <span className="text-xs font-mono text-[#eafe7c] uppercase tracking-wider block font-semibold">
@@ -361,10 +364,15 @@ export default function ContactSection() {
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: Web3Forms Contact Form with Validation */}
-          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-[#27272a] border border-[#3f3f46] shadow-2xl">
+          <ScrollReveal
+            direction="right"
+            delay={70}
+            distance={14}
+            className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-[#27272a] border border-[#3f3f46] shadow-2xl"
+          >
             {status === 'success' ? (
               <div className="py-8 px-4 text-center space-y-4">
                 <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-400 text-2xl">
@@ -556,7 +564,7 @@ export default function ContactSection() {
                 </p>
               </form>
             )}
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>
