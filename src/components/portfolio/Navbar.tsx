@@ -54,9 +54,17 @@ export default function Navbar() {
     };
 
     let rafId: number | null = null;
+    let motorcycleNavOverride: string | null = null;
 
     const computeActiveSection = () => {
       rafId = null;
+      if (motorcycleNavOverride) {
+        if (motorcycleNavOverride !== lastActive) {
+          lastActive = motorcycleNavOverride;
+          setActiveSection(motorcycleNavOverride);
+        }
+        return;
+      }
       const scrollY = window.scrollY;
 
       let mappedNavId = 'home';
@@ -112,10 +120,23 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
 
+    const handleMotorcycleNav = (e: Event) => {
+      const detail = (e as CustomEvent<string | null>).detail;
+      motorcycleNavOverride = detail;
+      if (detail) {
+        lastActive = detail;
+        setActiveSection(detail);
+      } else {
+        computeActiveSection();
+      }
+    };
+    window.addEventListener('motorcycle-nav-highlight', handleMotorcycleNav);
+
     return () => {
       clearTimeout(settleTimer);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('motorcycle-nav-highlight', handleMotorcycleNav);
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, []);

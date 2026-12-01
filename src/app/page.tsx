@@ -4,6 +4,7 @@ import AboutSection from '@/components/portfolio/AboutSection';
 import TechStackSection from '@/components/portfolio/TechStackSection';
 import ExperienceSection from '@/components/portfolio/ExperienceSection';
 import ProjectsSection from '@/components/portfolio/ProjectsSection';
+// import MotorcycleTestSection from '@/components/portfolio/MotorcycleTestSection';
 import ServicesSection from '@/components/portfolio/ServicesSection';
 import ProcessSection from '@/components/portfolio/ProcessSection';
 import PricingSection from '@/components/portfolio/PricingSection';
@@ -36,16 +37,19 @@ export default function Home() {
 
         {/* Panel slides up over the hero on scroll, then normal scroll resumes */}
         <SlideUpContent>
-          <main id="main-content" className="max-w-[1240px] mx-auto px-6 sm:px-8 lg:px-12">
-            <AboutSection />
-            <TechStackSection />
-            <ExperienceSection />
-            <ProjectsSection />
-            <ServicesSection />
-            <ProcessSection />
-            <PricingSection />
-            <FAQSection />
-            <ContactSection />
+          <main id="main-content">
+            {/* <MotorcycleTestSection /> */}
+            <div className="max-w-[1240px] mx-auto px-6 sm:px-8 lg:px-12">
+              <AboutSection />
+              <TechStackSection />
+              <ExperienceSection />
+              <ProjectsSection />
+              <ServicesSection />
+              <ProcessSection />
+              <PricingSection />
+              <FAQSection />
+              <ContactSection />
+            </div>
           </main>
           <Footer />
         </SlideUpContent>
