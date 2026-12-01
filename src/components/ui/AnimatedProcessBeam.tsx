@@ -18,7 +18,7 @@ const RIGHT_NODES = [
   'High-Performance Next.js App',
   'Type-Safe Scalable Codebase',
   'Responsive Mobile-First UX',
-  'Core Web Vitals 95+ & SEO',
+  'Clean, Fast & Accessible UI',
   'Complete Handover & Support',
 ];
 

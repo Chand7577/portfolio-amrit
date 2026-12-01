@@ -248,7 +248,7 @@ export const SERVICES: ServiceItem[] = [
     number: '01',
     title: 'Business & Corporate Websites',
     description:
-      'Fast, modern, and SEO-optimized web presences built to establish credibility and convert visitors into clients.',
+      'Fast, modern, and responsive web presences built to establish credibility and convert visitors into clients.',
   },
   {
     number: '02',
@@ -323,7 +323,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     description: 'Complete multi-page web solution for established companies and professional services.',
     features: [
       'Custom multi-page architecture',
-      'SEO setup & search indexing',
+      'Clean UI, contact forms & deployment',
       'Content management / CMS integration',
     ],
   },
