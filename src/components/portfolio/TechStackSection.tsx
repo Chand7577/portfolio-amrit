@@ -3,9 +3,18 @@
 import React from 'react';
 import DriftWall from '@/components/ui/DriftWall';
 
+const PHPMYADMIN_ICON =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2327272a'/><text x='32' y='29' text-anchor='middle' font-family='monospace' font-weight='700' font-size='14' fill='%236c78af'>php</text><text x='32' y='45' text-anchor='middle' font-family='monospace' font-weight='700' font-size='12' fill='%23f89d10'>Admin</text></svg>";
+
 const TECH_ITEMS = [
+  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg', title: 'Python' },
   { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg', title: 'JavaScript' },
   { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg', title: 'TypeScript' },
+  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg', title: 'Java' },
+  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg', title: 'C' },
+  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg', title: 'C++' },
+  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg', title: 'PHP' },
+  { image: PHPMYADMIN_ICON, title: 'phpMyAdmin' },
   { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg', title: 'React.js' },
   { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-plain.svg', title: 'Next.js' },
   { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg', title: 'Node.js' },
@@ -14,7 +23,6 @@ const TECH_ITEMS = [
   { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg', title: 'PostgreSQL' },
   { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg', title: 'Supabase' },
   { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg', title: 'Tailwind CSS' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg', title: 'Python' },
   { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg', title: 'Django' },
   { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg', title: 'Docker' },
   { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg', title: 'Git' },
@@ -48,9 +56,10 @@ export default function TechStackSection() {
           {/* Tech category tags */}
           <div className="space-y-3">
             {[
+              { label: 'Languages', items: 'Python (Strongest) · JavaScript · Java · C · C++ · PHP' },
               { label: 'Frontend', items: 'React · Next.js · TypeScript · Tailwind' },
-              { label: 'Backend', items: 'Node.js · Express · Django · Python' },
-              { label: 'Database', items: 'MongoDB · PostgreSQL · Supabase' },
+              { label: 'Backend', items: 'Node.js · Express · Django · PHP' },
+              { label: 'Database', items: 'MongoDB · PostgreSQL · Supabase · phpMyAdmin' },
               { label: 'DevOps', items: 'Docker · Git · GitHub' },
             ].map(({ label, items }) => (
               <div key={label} className="flex items-start gap-3">
