@@ -362,7 +362,7 @@ export default function HeroSection() {
 
           {/* Tech line */}
           <p className="text-[10px] font-mono text-[#555] mt-3.5 tracking-wide">
-            React · Next.js · Node.js · MongoDB · PostgreSQL
+            Python · TypeScript · React · Next.js · Node.js · MongoDB · PostgreSQL
           </p>
         </div>
 

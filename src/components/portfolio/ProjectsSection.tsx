@@ -103,51 +103,73 @@ function ProjectRow({
       {/* Top border (first row gets one too) */}
       {isFirst && <div className="absolute top-0 inset-x-0 h-[1px] bg-[#3f3f46]" />}
 
-      <div className="flex items-center justify-between py-5 sm:py-6 lg:py-7 gap-6">
-        {/* Left: index dot + title */}
-        <div className="flex items-center gap-4 min-w-0">
-          {/* Animated accent dot */}
-          <span
-            className={`shrink-0 w-2 h-2 rounded-full transition-all duration-300 ${
-              isActive ? 'bg-[#eafe7c] shadow-[0_0_8px_#eafe7c] scale-125' : 'bg-[#3f3f46]'
-            }`}
-          />
+      <div className="py-5 sm:py-6 lg:py-7 space-y-2.5">
+        <div className="flex items-center justify-between gap-6">
+          {/* Left: index dot + title */}
+          <div className="flex items-center gap-4 min-w-0">
+            {/* Animated accent dot */}
+            <span
+              className={`shrink-0 w-2 h-2 rounded-full transition-all duration-300 ${
+                isActive ? 'bg-[#eafe7c] shadow-[0_0_8px_#eafe7c] scale-125' : 'bg-[#3f3f46]'
+              }`}
+            />
 
-          <h3
-            className={`font-serif font-normal tracking-tight leading-none transition-colors duration-200 truncate ${
-              isActive
-                ? 'text-white'
-                : 'text-[#71717a] group-hover:text-white'
-            }`}
-            style={{ fontSize: 'clamp(1.6rem, 4vw, 3.5rem)' }}
-          >
-            {/* Italic serif styling — same as hero */}
-            <span className="not-italic">{project.title.split(' ')[0]} </span>
-            <span className="italic">
-              {project.title.split(' ').slice(1).join(' ')}
+            <h3
+              className={`font-serif font-normal tracking-tight leading-none transition-colors duration-200 truncate ${
+                isActive
+                  ? 'text-white'
+                  : 'text-[#a1a1aa] group-hover:text-white'
+              }`}
+              style={{ fontSize: 'clamp(1.6rem, 4vw, 3.5rem)' }}
+            >
+              {/* Italic serif styling — same as hero */}
+              <span className="not-italic">{project.title.split(' ')[0]} </span>
+              <span className="italic">
+                {project.title.split(' ').slice(1).join(' ')}
+              </span>
+            </h3>
+          </div>
+
+          {/* Right: year ■ category + arrow */}
+          <div className="shrink-0 flex items-center gap-4">
+            <span
+              className={`hidden sm:block text-xs font-mono transition-colors duration-200 whitespace-nowrap ${
+                isActive ? 'text-[#d4d4d8]' : 'text-[#71717a]'
+              }`}
+            >
+              {project.year} ■ {project.category}
             </span>
-          </h3>
+
+            <span
+              className={`text-lg transition-all duration-200 ${
+                isActive
+                  ? 'text-[#eafe7c] translate-x-1 -translate-y-1'
+                  : 'text-[#52525b] group-hover:text-[#eafe7c]'
+              }`}
+            >
+              ↗
+            </span>
+          </div>
         </div>
 
-        {/* Right: year ■ category + arrow */}
-        <div className="shrink-0 flex items-center gap-4">
-          <span
-            className={`hidden sm:block text-xs font-mono transition-colors duration-200 whitespace-nowrap ${
-              isActive ? 'text-[#d4d4d8]' : 'text-[#71717a]'
-            }`}
-          >
+        {/* Mobile-only compact preview (since touch devices have no hover card) */}
+        <div className="sm:hidden pl-6 space-y-2">
+          <div className="text-[11px] font-mono text-[#a1a1aa]">
             {project.year} ■ {project.category}
-          </span>
-
-          <span
-            className={`text-lg transition-all duration-200 ${
-              isActive
-                ? 'text-[#eafe7c] translate-x-1 -translate-y-1'
-                : 'text-[#3f3f46]'
-            }`}
-          >
-            ↗
-          </span>
+          </div>
+          <p className="text-xs text-[#d4d4d8] leading-relaxed line-clamp-2">
+            {project.description}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {project.tags.slice(0, 3).map((tag) => (
+              <span
+                key={tag}
+                className="px-2 py-0.5 rounded bg-[#27272a] border border-[#3f3f46] text-[10px] font-mono text-[#eafe7c]"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 

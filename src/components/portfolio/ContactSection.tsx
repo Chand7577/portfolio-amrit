@@ -45,6 +45,17 @@ export default function ContactSection() {
   const [touched, setTouched] = useState<TouchedFields>({});
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_INFO.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 1800);
+    } catch {
+      // Fallback ignored if clipboard blocked
+    }
+  };
 
   // ── Validation Logic ───────────────────────────────────────────────────────
   const validateField = (field: keyof FormErrors, value: string): string | undefined => {
@@ -290,7 +301,7 @@ export default function ContactSection() {
                 Evaluating for engineering roles, technical contracting, or permanent full-stack opportunities:
               </p>
               <div className="pt-2 space-y-2.5 text-xs font-mono">
-                <div>
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[#a1a1aa] font-semibold">Email: </span>
                   <a
                     href={`mailto:${CONTACT_INFO.email}`}
@@ -298,6 +309,13 @@ export default function ContactSection() {
                   >
                     {CONTACT_INFO.email}
                   </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="px-2 py-0.5 rounded bg-[#18181b] border border-[#3f3f46] hover:border-[#eafe7c]/60 text-[10px] font-mono text-[#d4d4d8] hover:text-[#eafe7c] transition-colors cursor-pointer"
+                  >
+                    {copiedEmail ? 'Copied ✓' : 'Copy'}
+                  </button>
                 </div>
                 <div>
                   <span className="text-[#a1a1aa] font-semibold">LinkedIn: </span>
@@ -353,7 +371,7 @@ export default function ContactSection() {
                     Chat on WhatsApp (+91 7972198640) ↗
                   </a>
                 </div>
-                <div>
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[#a1a1aa] font-semibold">Direct Email: </span>
                   <a
                     href={`mailto:${CONTACT_INFO.email}?subject=Freelance%20Project%20Discussion`}
@@ -361,6 +379,13 @@ export default function ContactSection() {
                   >
                     {CONTACT_INFO.email}
                   </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="px-2 py-0.5 rounded bg-[#18181b] border border-[#3f3f46] hover:border-[#eafe7c]/60 text-[10px] font-mono text-[#d4d4d8] hover:text-[#eafe7c] transition-colors cursor-pointer"
+                  >
+                    {copiedEmail ? 'Copied ✓' : 'Copy'}
+                  </button>
                 </div>
               </div>
             </div>
