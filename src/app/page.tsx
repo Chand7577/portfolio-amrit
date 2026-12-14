@@ -13,7 +13,6 @@ import ContactSection from '@/components/portfolio/ContactSection';
 import Footer from '@/components/portfolio/Footer';
 import LenisProvider from '@/components/layout/LenisProvider';
 import SlideUpContent from '@/components/layout/SlideUpContent';
-import Preloader from '@/components/ui/Preloader';
 
 export default function Home() {
   return (
@@ -25,9 +24,6 @@ export default function Home() {
         (at the bottom of the viewport on load), and scrolls up over the pinned hero.
       */}
       <div className="bg-[#18181b] text-[#d4d4d8] font-body selection:bg-[#eafe7c] selection:text-[#070708]">
-
-        {/* Cinematic Enlarged Typewriter Preloader */}
-        <Preloader />
 
         {/* Floating Transparent Navigation */}
         <Navbar />
