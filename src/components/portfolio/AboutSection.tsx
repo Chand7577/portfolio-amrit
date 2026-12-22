@@ -32,9 +32,9 @@ const DOSSIER_FILES: FileDetail[] = [
     badge: 'India • Remote Worldwide',
     accent: '#eafe7c',
     shortSummary:
-      "I'm Amrit Chand, a Full-Stack Developer with ~2 years of hands-on experience turning product requirements into fast, scalable React, Next.js, and Node.js applications.",
+      "I'm Amrit Chand, a Full-Stack Developer with 1.5+ years of hands-on experience turning product requirements into fast, scalable React, Next.js, and Node.js applications.",
     bulletPoints: [
-      'Nearly 2 years shipping production web platforms across startups, clinics & businesses',
+      '1.5+ years shipping production web platforms across startups, clinics & businesses',
       'Strong foundation in Python, TypeScript, JavaScript, React 19 & Next.js 16',
       'Proven async remote collaboration and direct end-to-end client delivery',
     ],

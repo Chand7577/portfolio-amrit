@@ -8,19 +8,20 @@ import Magnet from '@/components/ui/Magnet';
 import ScrollVelocity from '@/components/ui/ScrollVelocity';
 
 // ─── Animated counter ─────────────────────────────────────────────────────────
-function useCounter(target: number, duration: number, started: boolean) {
-  const [count, setCount] = useState(0);
+function useCounter(target: number, duration: number, started: boolean, decimals = 0) {
+  const [count, setCount] = useState('0');
   useEffect(() => {
     if (!started) return;
     let startTs: number | null = null;
     const raf = requestAnimationFrame(function step(ts) {
       if (!startTs) startTs = ts;
       const p = Math.min((ts - startTs) / duration, 1);
-      setCount(Math.floor(p * target));
+      const val = p * target;
+      setCount(decimals > 0 ? val.toFixed(decimals) : String(Math.floor(val)));
       if (p < 1) requestAnimationFrame(step);
     });
     return () => cancelAnimationFrame(raf);
-  }, [started, target, duration]);
+  }, [started, target, duration, decimals]);
   return count;
 }
 
@@ -30,7 +31,7 @@ export default function HeroSection() {
   const [isMobile, setIsMobile]                 = useState(false);
   const portraitRef = useRef<HTMLDivElement>(null);
 
-  const count2 = useCounter(2, 1200, countersStarted);
+  const countExp = useCounter(1.5, 1200, countersStarted, 1);
   const projectTarget = Math.max(PROJECTS.length, 8);
   const countProjects = useCounter(projectTarget, 1500, countersStarted);
 
@@ -457,7 +458,7 @@ export default function HeroSection() {
             <div className="p-4">
               <div className="flex items-end gap-5 mb-1">
                 <div>
-                  <span className="orv-display text-2xl font-black text-white">{count2}+</span>
+                  <span className="orv-display text-2xl font-black text-white">{countExp}+</span>
                   <span className="block text-[9px] font-semibold text-[#a1a1aa] uppercase tracking-widest mt-0.5">
                     Years exp
                   </span>

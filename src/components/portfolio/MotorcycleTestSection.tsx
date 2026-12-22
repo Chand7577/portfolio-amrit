@@ -34,7 +34,7 @@ const STORY_CARDS: StoryCard[] = [
     num: '01',
     tag: 'ABOUT ME',
     title: 'Amrit Chand',
-    body: 'Full-Stack Developer with ~2 years shipping fast, scalable web platforms from India for global teams.',
+    body: 'Full-Stack Developer with 1.5+ years shipping fast, scalable web platforms from India for global teams.',
     pill: 'Remote Worldwide',
     side: -1,
     navId: 'about',
