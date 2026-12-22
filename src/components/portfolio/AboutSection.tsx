@@ -1,688 +1,596 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import dynamic from 'next/dynamic';
-import { gsap } from 'gsap';
-
-const Folder = dynamic(() => import('@/components/ui/Folder'), {
-  ssr: false,
-});
+import React, { useState, useCallback, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, type PanInfo } from 'motion/react';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 
 interface FileDetail {
   id: string;
   tag: string;
+  shortLabel: string;
+  captionTitle: string;
   title: string;
   role: string;
   badge: string;
+  accent: string;
   shortSummary: string;
-  fullBio: string[];
   bulletPoints: string[];
   techPills: string[];
+  metricLabel: string;
+  metricValue: string;
+  barHeights: number[];
 }
 
 const DOSSIER_FILES: FileDetail[] = [
   {
-    id: 'FILE 01',
+    id: '01',
     tag: 'IDENTITY',
-    title: 'Who I Am',
+    shortLabel: 'WHO I AM.',
+    captionTitle: 'FULL-STACK ENGINEER\nBUILT FOR PRODUCTION',
+    title: 'Amrit Chand — Full-Stack Developer',
     role: 'Full-Stack Developer',
-    badge: 'Based in India • Remote Worldwide',
+    badge: 'India • Remote Worldwide',
+    accent: '#eafe7c',
     shortSummary:
-      'Versatile Full Stack Developer with nearly 2 years of experience turning business requirements into scalable web applications and clean user experiences.',
-    fullBio: [
-      "I'm Amrit Chand, a Full Stack Developer with nearly two years of hands-on production experience building responsive user interfaces, dependable backend architectures, and production-ready web platforms.",
-      'I specialize in turning product ideas into reality — from designing modular component architectures in React and Next.js to building high-throughput APIs in Node.js and designing clean database schemas in MongoDB and PostgreSQL.',
-      'Whether collaborating with agile remote engineering teams or delivering end-to-end client applications, I bring engineering rigor, transparent async communication, and a focus on maintainable, scalable code.',
-    ],
+      "I'm Amrit Chand, a Full-Stack Developer with ~2 years of hands-on experience turning product requirements into fast, scalable React, Next.js, and Node.js applications.",
     bulletPoints: [
-      'Nearly 2 years shipping web platforms across startups, clinics & businesses',
-      'Strong foundation in full-stack JavaScript/TypeScript modern ecosystem',
-      'Experience in remote asynchronous team collaboration and client deliveries',
+      'Nearly 2 years shipping production web platforms across startups, clinics & businesses',
+      'Strong foundation in Python, TypeScript, JavaScript, React 19 & Next.js 16',
+      'Proven async remote collaboration and direct end-to-end client delivery',
     ],
-    techPills: ['Full-Stack', 'Next.js 16', 'React 19', 'TypeScript', 'Node.js'],
+    techPills: ['Next.js 16', 'React 19', 'TypeScript', 'Node.js', 'Python'],
+    metricLabel: 'Production Commits & Launches',
+    metricValue: '9+ Live Apps',
+    barHeights: [28, 40, 35, 58, 52, 74, 86, 100],
   },
   {
-    id: 'FILE 02',
+    id: '02',
     tag: 'EXPERTISE',
-    title: 'Technical Focus & Stack',
-    role: 'Frontend UI & Backend Architecture',
-    badge: 'Modern Web Engineering',
+    shortLabel: 'MY STACK.',
+    captionTitle: 'FROM PIXEL-CRISP UI\nTO RESILIENT APIS',
+    title: 'End-to-End Architecture & Stack',
+    role: 'Frontend UI & Backend Systems',
+    badge: 'MERN • Next.js • Python • PHP',
+    accent: '#36d387',
     shortSummary:
-      'End-to-end full stack architecture with TypeScript, React 19, Next.js, Node.js, Express, MongoDB, PostgreSQL, and real-time Socket.io.',
-    fullBio: [
-      'My technical core centers on the modern JavaScript/TypeScript full-stack ecosystem. On the client, I engineer performant, accessible UIs with React 19, Next.js (App Router), Tailwind CSS, Framer Motion, and GSAP.',
-      'On the server side, I design RESTful APIs and real-time WebSocket services using Node.js, Express.js, and Django, coupled with MongoDB and PostgreSQL databases managed via robust ORMs and indexing strategies.',
-      'I emphasize zero-compromise production fundamentals: secure JWT/OAuth 2.0 authentication, rate limiting, responsive viewport scaling, and optimized bundle sizes.',
-    ],
+      'I own the entire stack — from responsive Tailwind & GSAP/Motion interfaces to RESTful APIs, real-time Socket.io services, and MongoDB/PostgreSQL/MySQL schemas.',
     bulletPoints: [
-      'Frontend: React 19, Next.js 16, TypeScript, Tailwind CSS, Framer Motion, GSAP',
-      'Backend & APIs: Node.js, Express.js, Django, REST APIs, WebSockets (Socket.io)',
-      'Databases & Cloud: MongoDB, PostgreSQL, Supabase, Cloudinary, Netlify, Render',
+      'Frontend: React 19, Next.js, TypeScript, Tailwind CSS, GSAP, Framer Motion',
+      'Backend: Node.js, Express, Django, PHP REST APIs, Socket.io, JWT & OAuth 2.0',
+      'Databases: MongoDB, PostgreSQL, Supabase, MySQL & phpMyAdmin',
     ],
-    techPills: ['TypeScript', 'React 19', 'Next.js 16', 'Node.js', 'PostgreSQL', 'MongoDB', 'Supabase'],
+    techPills: ['TypeScript', 'Node.js', 'PostgreSQL', 'MongoDB', 'PHP', 'Supabase'],
+    metricLabel: 'Stack Coverage',
+    metricValue: 'UI → DB',
+    barHeights: [45, 60, 72, 68, 84, 90, 95, 100],
   },
   {
-    id: 'FILE 03',
+    id: '03',
     tag: 'TRACK RECORD',
-    title: 'Production Experience',
-    role: 'Proven Track Record',
-    badge: 'Nearly 2 Years Shipping Code',
+    shortLabel: 'SHIPPED IT.',
+    captionTitle: 'REAL CLIENT IMPACT\nACROSS INDUSTRIES',
+    title: 'AI Systems, Clinics & E-Commerce',
+    role: 'Proven Delivery',
+    badge: '8+ Client Sites Live',
+    accent: '#eafe7c',
     shortSummary:
-      'Shipped 8+ responsive client websites, an AI-powered clinical rubric analyzer with LLMs, Materia Medica digital libraries, and e-commerce checkouts.',
-    fullBio: [
-      'In client engagements, I architected and shipped a full-stack AI-Powered Rubric Analyzer for medical practitioners (drjpnauthomeopath.in), utilizing Google Gemini and Groq LLMs to extract clinical symptoms and rank remedies with confidence scoring.',
-      'Built an in-browser Materia Medica digital library with react-pdf and Tesseract OCR, enabling real-time bilingual search and page-jumping across medical texts.',
-      'Previously engineered and launched 8+ client websites with mobile-responsive layouts, built admin dashboard modules, and implemented Razorpay checkout flows for full transaction lifecycles.',
-    ],
+      'Architected an AI Rubric Analyzer with Gemini & Groq LLMs (drjpnauthomeopath.in), an in-browser OCR Materia Medica library, Razorpay checkouts, and 8+ business sites.',
     bulletPoints: [
-      'Architected AI Rubric Analyzer with Gemini & Groq LLMs (drjpnauthomeopath.in)',
-      'Engineered in-browser Materia Medica library with OCR & real-time search',
-      'Integrated Razorpay payment gateways and end-to-end transaction checkout flows',
-      'Built 8+ responsive business platforms reducing bounce rates',
+      'AI Rubric Analyzer with Google Gemini & Groq LLMs + jsPDF clinical reports',
+      'In-browser Materia Medica library using react-pdf & Tesseract.js OCR search',
+      'Razorpay payment gateways, admin dashboards & real-time Supabase inventory sync',
     ],
-    techPills: ['AI Rubric Analyzer', 'Gemini & Groq LLMs', 'OCR Engine', 'Razorpay Payments', '8+ Client Sites'],
+    techPills: ['Gemini & Groq', 'Tesseract OCR', 'Razorpay', 'Cloudinary', 'Socket.io'],
+    metricLabel: 'Client Platforms Shipped',
+    metricValue: '8+ Websites',
+    barHeights: [32, 48, 55, 70, 78, 88, 94, 100],
   },
   {
-    id: 'FILE 04',
+    id: '04',
     tag: 'PHILOSOPHY',
-    title: 'Engineering Philosophy',
-    role: 'Clean, Scalable, Human-Centric',
-    badge: 'Code Quality & User Experience',
+    shortLabel: 'CLEAN CODE.',
+    captionTitle: 'MAINTAINABLE CODE\nTHAT STAYS FAST',
+    title: 'Engineering Rigor & UX Craft',
+    role: 'Clean, Modular, Accessible',
+    badge: 'Performance First',
+    accent: '#36d387',
     shortSummary:
-      'I believe code should be as maintainable as it is fast. Prioritizing modular architectures, fast loading times, and accessible interfaces that scale.',
-    fullBio: [
-      'Code quality is not just about writing algorithms that work — it is about writing software that other developers can understand, maintain, and build upon months from now.',
-      'I prioritize semantic HTML, strict TypeScript typing, reusable component primitives, and modular folder structures. Every interface is built performance-first with minimal re-renders and optimized bundle footprints.',
-      'User experience is paramount: silky 60fps animations, accessible contrast ratios, and thoughtful tactile micro-interactions turn everyday tools into memorable digital experiences.',
-    ],
+      'Code should be as maintainable as it is fast. I prioritize strict TypeScript, modular component design, semantic HTML, and smooth 60fps interactions.',
     bulletPoints: [
-      'Clean Code: Readable, self-documenting TypeScript with modular structure',
-      'Performance-First: Fast LCP/FCP, optimized bundle sizes, and lazy evaluation',
-      'User-Centric UX: Accessible, responsive across all screen sizes from mobile to 4K',
+      'Readable, modular TypeScript architectures built for teams to extend',
+      'Bundle-conscious, responsive layouts from mobile to 4K monitors',
+      'Thoughtful micro-interactions with prefers-reduced-motion accessibility',
     ],
-    techPills: ['Clean Code', 'Performance First', 'Accessibility', 'Modular Design', 'TypeScript'],
+    techPills: ['Clean Code', 'TypeScript', 'Accessibility', '60fps Motion', 'Modular'],
+    metricLabel: 'Code Quality Standard',
+    metricValue: 'Zero Shortcuts',
+    barHeights: [50, 62, 70, 76, 82, 90, 96, 100],
   },
   {
-    id: 'FILE 05',
+    id: '05',
     tag: 'COLLABORATION',
-    title: 'Working Together',
+    shortLabel: "LET'S WORK.",
+    captionTitle: 'READY TO BUILD\nFROM DAY ONE',
+    title: 'Available for Roles & Projects',
     role: 'Full-Time & Freelance',
-    badge: 'Immediate Availability',
+    badge: 'Available Now',
+    accent: '#eafe7c',
     shortSummary:
-      'Available for full-time engineering roles, technical contracting, and MVP freelance development. Fast turnarounds, transparent communication, and pragmatic execution.',
-    fullBio: [
-      'I am currently open to full-time engineering roles, high-impact freelance projects, and technical contracting engagements.',
-      'When working with me, you get a proactive communicator who asks the right questions early, provides regular milestone demos, and delivers on agreed timelines without friction.',
-      'Whether you are building a new MVP from scratch, modernizing an existing web application, or looking for a dependable engineer to join your team, I am ready to contribute from day one.',
-    ],
+      'Open for full-time software engineering roles, technical contracting, and MVP freelance builds with fast turnarounds and transparent milestone updates.',
     bulletPoints: [
-      'Open for Full-Time Engineering Roles & Technical Contracting',
-      'Available for End-to-End MVP Builds & SaaS Development',
-      'Direct, proactive async communication with regular milestone demos',
+      'Open to Full-Time Frontend / Full-Stack Engineering roles',
+      'Available for end-to-end MVP builds, SaaS dashboards & business sites',
+      'Clear async communication, weekly staging demos & 100% repo handover',
     ],
-    techPills: ['Full-Time Roles', 'Freelance Projects', 'MVP Development', 'Remote Worldwide'],
+    techPills: ['Full-Time', 'Freelance', 'Contracting', 'Remote Worldwide'],
+    metricLabel: 'Response Time',
+    metricValue: '< 24 Hours',
+    barHeights: [40, 55, 65, 78, 85, 92, 98, 100],
   },
 ];
 
-export default function AboutSection() {
-  const [selectedFileIndex, setSelectedFileIndex] = useState<number | null>(null);
-  const [isModalMounted, setIsModalMounted] = useState<boolean>(false);
-
-  const overlayRef = useRef<HTMLDivElement | null>(null);
-  const modalCardRef = useRef<HTMLDivElement | null>(null);
-  const contentBodyRef = useRef<HTMLDivElement | null>(null);
-
-  // Open modal with seamless FLIP enlargement from the clicked document's exact rect
-  const openFileModal = useCallback((index: number) => {
-    setSelectedFileIndex(index);
-    setIsModalMounted(true);
-  }, []);
-
-  // Close modal with smooth shrink back into the exact document slot in the folder
-  const closeFileModal = useCallback(() => {
-    document.body.style.overflow = '';
-    const overlay = overlayRef.current;
-    const card = modalCardRef.current;
-    const sourceEl =
-      selectedFileIndex !== null
-        ? (document.querySelector(`[data-folder-item="${selectedFileIndex}"]`) as HTMLElement | null)
-        : null;
-
-    if (!overlay || !card) {
-      if (sourceEl) sourceEl.style.visibility = '';
-      setIsModalMounted(false);
-      setSelectedFileIndex(null);
-      return;
-    }
-
-    gsap.killTweensOf([overlay, card]);
-
-    if (sourceEl) {
-      const freshRect = sourceEl.getBoundingClientRect();
-      const targetRect = card.getBoundingClientRect();
-
-      const sourceCenterX = freshRect.left + freshRect.width / 2;
-      const sourceCenterY = freshRect.top + freshRect.height / 2;
-      const targetCenterX = targetRect.left + targetRect.width / 2;
-      const targetCenterY = targetRect.top + targetRect.height / 2;
-
-      const deltaX = sourceCenterX - targetCenterX;
-      const deltaY = sourceCenterY - targetCenterY;
-      const scaleX = freshRect.width / (targetRect.width || 1);
-      const scaleY = freshRect.height / (targetRect.height || 1);
-
-      let initialRotateZ = 0;
-      try {
-        const computed = window.getComputedStyle(sourceEl);
-        const transform = computed.transform;
-        if (transform && transform !== 'none') {
-          const parts = transform.split('(')[1].split(')')[0].split(',');
-          const a = parseFloat(parts[0]);
-          const b = parseFloat(parts[1]);
-          if (!isNaN(a) && !isNaN(b)) {
-            initialRotateZ = Math.round(Math.atan2(b, a) * (180 / Math.PI));
-          }
-        }
-      } catch {
-        initialRotateZ = 0;
-      }
-
-      const tl = gsap.timeline({
-        onComplete: () => {
-          sourceEl.style.visibility = '';
-          setIsModalMounted(false);
-          setSelectedFileIndex(null);
-        },
-      });
-
-      if (contentBodyRef.current) {
-        tl.to(
-          contentBodyRef.current,
-          {
-            opacity: 0,
-            duration: 0.15,
-            ease: 'power2.in',
-          },
-          0
-        );
-      }
-
-      tl.to(
-        card,
-        {
-          x: deltaX,
-          y: deltaY,
-          scaleX: scaleX,
-          scaleY: scaleY,
-          rotateZ: initialRotateZ,
-          borderRadius: 8,
-          duration: 0.38,
-          ease: 'power3.inOut',
-        },
-        0
-      );
-
-      tl.to(
-        overlay,
-        {
-          opacity: 0,
-          duration: 0.28,
-          ease: 'power2.in',
-        },
-        0.05
-      );
-    } else {
-      const tl = gsap.timeline({
-        onComplete: () => {
-          setIsModalMounted(false);
-          setSelectedFileIndex(null);
-        },
-      });
-      tl.to(card, { scale: 0.8, opacity: 0, duration: 0.25, ease: 'power2.in' }, 0);
-      tl.to(overlay, { opacity: 0, duration: 0.25, ease: 'power2.in' }, 0);
-    }
-  }, [selectedFileIndex]);
-
-  // Animate in whenever the modal mounts: start directly from the folder card's position & size
-  useEffect(() => {
-    if (!isModalMounted || selectedFileIndex === null) return;
-
-    const overlay = overlayRef.current;
-    const card = modalCardRef.current;
-    if (!overlay || !card) return;
-
-    document.body.style.overflow = 'hidden';
-
-    // Locate the clicked item in the folder
-    const sourceEl = document.querySelector(
-      `[data-folder-item="${selectedFileIndex}"]`
-    ) as HTMLElement | null;
-
-    gsap.killTweensOf([overlay, card]);
-
-    if (sourceEl) {
-      const sourceRect = sourceEl.getBoundingClientRect();
-      const targetRect = card.getBoundingClientRect();
-
-      // Calculate translation and scale deltas so the card starts exactly where the folder item is
-      const sourceCenterX = sourceRect.left + sourceRect.width / 2;
-      const sourceCenterY = sourceRect.top + sourceRect.height / 2;
-      const targetCenterX = targetRect.left + targetRect.width / 2;
-      const targetCenterY = targetRect.top + targetRect.height / 2;
-
-      const deltaX = sourceCenterX - targetCenterX;
-      const deltaY = sourceCenterY - targetCenterY;
-      const scaleX = sourceRect.width / (targetRect.width || 1);
-      const scaleY = sourceRect.height / (targetRect.height || 1);
-
-      let initialRotateZ = 0;
-      try {
-        const computed = window.getComputedStyle(sourceEl);
-        const transform = computed.transform;
-        if (transform && transform !== 'none') {
-          const parts = transform.split('(')[1].split(')')[0].split(',');
-          const a = parseFloat(parts[0]);
-          const b = parseFloat(parts[1]);
-          if (!isNaN(a) && !isNaN(b)) {
-            initialRotateZ = Math.round(Math.atan2(b, a) * (180 / Math.PI));
-          }
-        }
-      } catch {
-        initialRotateZ = 0;
-      }
-
-      // Hide the source card in the folder so it doesn't look like a duplicate/new card
-      sourceEl.style.visibility = 'hidden';
-
-      // Animate overlay backdrop fade-in
-      gsap.fromTo(
-        overlay,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.45, ease: 'power2.out' }
-      );
-
-      // Animate card expanding smoothly from the source card's exact position & size
-      gsap.fromTo(
-        card,
-        {
-          x: deltaX,
-          y: deltaY,
-          scaleX: scaleX,
-          scaleY: scaleY,
-          rotateZ: initialRotateZ,
-          borderRadius: 8,
-          transformOrigin: '50% 50%',
-        },
-        {
-          x: 0,
-          y: 0,
-          scaleX: 1,
-          scaleY: 1,
-          rotateZ: 0,
-          borderRadius: 16,
-          duration: 0.52,
-          ease: 'power3.out',
-        }
-      );
-
-      // Fade in the rich inner content smoothly during expansion
-      if (contentBodyRef.current) {
-        gsap.fromTo(
-          contentBodyRef.current,
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.35, delay: 0.15, ease: 'power2.out' }
-        );
-      }
-    } else {
-      // Fallback if source element not found
-      gsap.fromTo(
-        overlay,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.35, ease: 'power2.out' }
-      );
-      gsap.fromTo(
-        card,
-        { scale: 0.75, opacity: 0, y: 30 },
-        { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }
-      );
-    }
-  }, [isModalMounted, selectedFileIndex]);
-
-  // Navigate files with subtle slide transition
-  const navigateFile = useCallback((newIndex: number, direction: 'next' | 'prev') => {
-    // Restore previous folder card visibility
-    if (selectedFileIndex !== null) {
-      const prevSource = document.querySelector(
-        `[data-folder-item="${selectedFileIndex}"]`
-      ) as HTMLElement | null;
-      if (prevSource) prevSource.style.visibility = '';
-    }
-
-    // Hide target folder card so there's never a duplicate card visible underneath
-    const nextSource = document.querySelector(
-      `[data-folder-item="${newIndex}"]`
-    ) as HTMLElement | null;
-    if (nextSource) nextSource.style.visibility = 'hidden';
-
-    if (contentBodyRef.current) {
-      gsap.fromTo(
-        contentBodyRef.current,
-        {
-          x: direction === 'next' ? 24 : -24,
-          opacity: 0.3,
-        },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.28,
-          ease: 'power2.out',
-        }
-      );
-    }
-    setSelectedFileIndex(newIndex);
-  }, [selectedFileIndex]);
-
-  // Close on Escape or switch with arrow keys
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (!isModalMounted) return;
-
-      if (e.key === 'Escape') {
-        closeFileModal();
-      } else if (e.key === 'ArrowRight') {
-        const next = ((selectedFileIndex ?? 0) + 1) % DOSSIER_FILES.length;
-        navigateFile(next, 'next');
-      } else if (e.key === 'ArrowLeft') {
-        const prev =
-          (selectedFileIndex ?? 0) === 0 ? DOSSIER_FILES.length - 1 : (selectedFileIndex ?? 0) - 1;
-        navigateFile(prev, 'prev');
-      }
-    },
-    [isModalMounted, selectedFileIndex, closeFileModal, navigateFile]
+function MonitorScrew({ className = '' }: { className?: string }) {
+  return (
+    <span
+      className={`w-3.5 h-3.5 rounded-full bg-[#18181b] border border-[#09090b] flex items-center justify-center ${className}`}
+    >
+      <span className="w-2 h-[1.5px] bg-[#52525b] rotate-45 block" />
+    </span>
   );
+}
 
-  useEffect(() => {
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleKeyDown]);
+function MonitorScreen({
+  item,
+  isCenter,
+}: {
+  item: FileDetail;
+  isCenter: boolean;
+}) {
+  return (
+    <div className="rounded-xl bg-[#111115] border-2 border-[#09090b] p-3.5 sm:p-4 space-y-2.5 sm:space-y-3">
+      {/* Console Header */}
+      <div className="flex items-center justify-between gap-2 border-b border-[#27272a] pb-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <span
+            className="w-5 h-5 rounded border border-[#09090b] flex items-center justify-center text-[10px] font-mono font-black text-[#09090b] shrink-0"
+            style={{ backgroundColor: item.accent }}
+          >
+            {item.id}
+          </span>
+          <span className="text-[11px] font-mono text-[#a1a1aa] truncate">
+            # amrit-chand / {item.tag.toLowerCase()}
+          </span>
+        </div>
+        <span className="shrink-0 px-2 py-0.5 rounded-full bg-[#18181b] border border-[#3f3f46] text-[10px] font-mono text-[#d4d4d8]">
+          {item.badge}
+        </span>
+      </div>
 
-  // Safety cleanup on unmount
-  useEffect(() => {
-    return () => {
-      document.body.style.overflow = '';
-      document.querySelectorAll('[data-folder-item]').forEach((el) => {
-        (el as HTMLElement).style.visibility = '';
-      });
-    };
-  }, []);
-
-  const activeFile = selectedFileIndex !== null ? DOSSIER_FILES[selectedFileIndex] : null;
-
-  // Items passed to Folder (compact document cards)
-  const folderItems = DOSSIER_FILES.map((file) => ({
-    content: (
-      <div
-        key={file.id}
-        className="w-full h-full p-4 sm:p-4.5 flex flex-col justify-between select-none bg-gradient-to-b from-[#27272a] to-[#18181b] text-white border border-white/10 rounded-[6px] shadow-lg cursor-pointer hover:border-[#eafe7c]/50 transition-colors"
-      >
-        <div className="space-y-2">
-          {/* Document Header */}
-          <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
-            <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#eafe7c]" />
-              <span className="font-mono text-[9px] uppercase tracking-wider text-[#eafe7c] font-bold">
-                {file.id} &bull; {file.tag}
-              </span>
-            </div>
-            <span className="font-mono text-[8px] text-[#555555] tracking-tight">
-              AMRIT CHAND
+      {/* Title + Metric Bar Side-by-Side (landscape monitor proportion) */}
+      <div className="flex items-end justify-between gap-4">
+        <div className="space-y-1 min-w-0">
+          <div className="flex items-center gap-2">
+            <span
+              className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase text-[#09090b]"
+              style={{ backgroundColor: item.accent }}
+            >
+              {item.tag}
             </span>
+            <span className="text-[10px] font-mono text-[#71717a] truncate">{item.role}</span>
           </div>
-
-          {/* Title & Role */}
-          <div>
-            <h4 className="font-heading font-semibold text-sm sm:text-base text-white tracking-tight leading-snug">
-              {file.title}
-            </h4>
-            <p className="text-[10px] font-mono text-[#8b929a] mt-0.5">
-              {file.role}
-            </p>
-          </div>
-
-          {/* Descriptive Body */}
-          <p className="text-[11px] text-[#b0b4ba] leading-relaxed line-clamp-4 font-normal">
-            {file.shortSummary}
-          </p>
+          <h3 className="font-heading font-bold text-base sm:text-xl text-white tracking-tight truncate">
+            {item.title}
+          </h3>
         </div>
 
-        {/* Footer Pill Tags */}
-        <div className="pt-2 border-t border-white/5 space-y-1.5">
-          <div className="flex flex-wrap gap-1">
-            {file.techPills.slice(0, 3).map((h) => (
+        <div className="shrink-0 flex items-end gap-1 h-7">
+          {item.barHeights.map((h, i) => (
+            <span
+              key={i}
+              className="w-2 rounded-t-sm"
+              style={{
+                height: `${h}%`,
+                backgroundColor: i >= 5 ? item.accent : '#27272a',
+              }}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Compact Highlights Box */}
+      <div className="rounded-lg bg-[#18181b] border border-[#27272a] p-2.5 sm:p-3 space-y-1.5">
+        <div className="flex items-center justify-between text-[10px] font-mono">
+          <span className="uppercase tracking-wider text-[#71717a]">{item.metricLabel}</span>
+          <span className="font-bold" style={{ color: item.accent }}>
+            {item.metricValue}
+          </span>
+        </div>
+
+        <ul className="space-y-1 pt-1.5 border-t border-[#27272a]">
+          {item.bulletPoints.map((pt, idx) => (
+            <li
+              key={idx}
+              className="flex items-start gap-2 text-[11px] sm:text-xs text-[#d4d4d8] leading-snug line-clamp-1"
+            >
               <span
-                key={h}
-                className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#d0d3d8]"
+                className="mt-1 w-1.5 h-1.5 rounded-full shrink-0"
+                style={{ backgroundColor: item.accent }}
+              />
+              <span className="truncate">{pt}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Compact Footer Row */}
+      {isCenter && (
+        <div className="flex items-center justify-between gap-2 pt-0.5">
+          <div className="flex flex-wrap gap-1 overflow-hidden max-h-6">
+            {item.techPills.slice(0, 4).map((pill) => (
+              <span
+                key={pill}
+                className="px-2 py-0.5 rounded bg-[#18181b] border border-[#3f3f46] text-[10px] font-mono text-[#d4d4d8]"
               >
-                {h}
+                {pill}
               </span>
             ))}
           </div>
-          <div className="flex items-center justify-between text-[8px] font-mono text-[#eafe7c]/90 pt-0.5 font-semibold">
-            <span>CLICK TO ENLARGE ↗</span>
-            <span className="text-[#555555]">&bull;&bull;&bull;</span>
-          </div>
-        </div>
-      </div>
-    ),
-  }));
-
-  return (
-    <section id="about" className="py-20 sm:py-28 border-b border-[#3f3f46]">
-      <div className="space-y-12">
-        {/* Section Header */}
-        <div className="space-y-3 text-center max-w-2xl mx-auto">
-          <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider block">
-            01 &bull; About Me
-          </span>
-          <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#f4f4f5] tracking-tight">
-            A Little About <span className="italic">Me.</span>
-          </h2>
-          <p className="text-sm sm:text-base text-[#d4d4d8] leading-relaxed font-normal">
-            Open the dossier to explore my background. Click any document to view the full file.
-          </p>
-        </div>
-
-        {/* Centerpiece: 3D "About Me" Folder */}
-        <div
-          data-theme="dark"
-          className="dark-island flex flex-col items-center justify-center p-8 sm:p-14 lg:p-20 rounded-3xl bg-[#27272a] border border-[#3f3f46] relative overflow-hidden min-h-[520px] shadow-2xl"
-        >
-          {/* Subtle ambient light glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#eafe7c]/[0.03] blur-[120px] pointer-events-none rounded-full" />
-
-          <div className="relative z-10 flex flex-col items-center gap-8 w-full">
-            <Folder
-              label="About Me"
-              tabPosition="left"
-              mode="flap"
-              variant="solid"
-              color="#1c1e28"
-              paperColor="#0d0e14"
-              size={1.3}
-              layout="spread"
-              items={folderItems}
-              onItemClick={(_, index) => openFileModal(index)}
-              theme="dark"
-              zoomOnClick={false}
-              draggable={true}
-              peek={true}
-              tilt={0.65}
-            />
-
-            {/* Interactive hint footer */}
-            <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-[#777777]">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.03] border border-white/5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Click folder to open</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.03] border border-white/5 text-[#eafe7c]">
-                <span>Click any document to enlarge &amp; read</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.03] border border-white/5">
-                <span>Drag files to inspect</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Enlarged Document Modal Overlay (~60% Screen Height) with GSAP Animation ── */}
-      {isModalMounted && activeFile && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeFile.title}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-        >
-          {/* Dark Dimmed Backdrop Overlay (Animated with GSAP) */}
-          <div
-            ref={overlayRef}
-            onClick={closeFileModal}
-            className="fixed inset-0 bg-black/80 backdrop-blur-md cursor-pointer"
-          />
-
-          {/* Enlarged Document Sheet (~60vh height, Animated Enlargement with GSAP) */}
-          <div
-            ref={modalCardRef}
-            data-theme="dark"
-            className="dark-island relative z-10 w-full max-w-2xl h-[60vh] min-h-[460px] max-h-[62vh] rounded-2xl bg-[#18181b] border border-white/15 shadow-[0_20px_70px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden text-white"
+          <a
+            href="#contact"
+            className="shrink-0 px-2.5 py-0.5 rounded-md bg-[#27272a] hover:bg-[#eafe7c] hover:text-[#09090b] border border-[#3f3f46] text-[10px] font-mono font-bold text-white transition-colors"
           >
-            {/* Document Header Bar */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#27272a]/90 shrink-0">
-              <div className="flex items-center gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-[#eafe7c] animate-pulse" />
-                <span className="font-mono text-xs uppercase tracking-wider text-[#eafe7c] font-bold">
-                  {activeFile.id} &bull; {activeFile.tag}
-                </span>
-                <span className="hidden sm:inline text-xs font-mono text-[#555555]">
-                  &bull; {activeFile.badge}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <span className="hidden sm:inline text-[11px] font-mono text-[#666666]">
-                  Press [ESC] or click outside
-                </span>
-                <button
-                  type="button"
-                  onClick={closeFileModal}
-                  className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 hover:bg-white/15 text-white/80 hover:text-white flex items-center justify-center text-sm font-mono transition-colors focus:outline-none focus:ring-1 focus:ring-white"
-                  aria-label="Close document"
-                >
-                  ✕
-                </button>
-              </div>
-            </div>
-
-            {/* Scrollable Document Content */}
-            <div
-              ref={contentBodyRef}
-              className="flex-1 overflow-y-auto px-6 sm:px-8 py-6 space-y-6"
-            >
-              {/* Title & Role */}
-              <div className="space-y-1.5 border-b border-white/10 pb-4">
-                <span className="text-[11px] font-mono uppercase tracking-widest text-[#777777] block">
-                  Official Dossier File
-                </span>
-                <h3 className="font-serif text-2xl sm:text-3xl text-white tracking-tight leading-snug">
-                  {activeFile.title}
-                </h3>
-                <p className="text-xs sm:text-sm font-mono text-[#eafe7c]">
-                  {activeFile.role}
-                </p>
-              </div>
-
-              {/* Detailed Narrative */}
-              <div className="space-y-3 text-xs sm:text-sm text-[#aaadb0] leading-relaxed font-normal">
-                {activeFile.fullBio.map((paragraph, pIdx) => (
-                  <p key={pIdx}>{paragraph}</p>
-                ))}
-              </div>
-
-              {/* Key Deliverables & Highlights */}
-              <div className="space-y-2.5 pt-2">
-                <span className="text-[11px] font-mono text-[#777777] uppercase tracking-wider block">
-                  Key Highlights &amp; Scope
-                </span>
-                <div className="space-y-2">
-                  {activeFile.bulletPoints.map((point, bIdx) => (
-                    <div
-                      key={bIdx}
-                      className="flex items-start gap-2.5 p-2.5 rounded-lg bg-white/[0.02] border border-white/5 text-xs text-[#d0d3d8]"
-                    >
-                      <span className="text-[#eafe7c] font-mono mt-0.5">&bull;</span>
-                      <span>{point}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Technologies Applied */}
-              <div className="space-y-2 pt-2">
-                <span className="text-[10px] font-mono text-[#777777] uppercase tracking-wider block">
-                  Associated Competencies
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {activeFile.techPills.map((pill) => (
-                    <span
-                      key={pill}
-                      className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#161722] border border-white/10 text-[#d0d3d8]"
-                    >
-                      {pill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Document Navigation Footer */}
-            <div className="flex items-center justify-between px-6 py-3.5 border-t border-white/10 bg-[#27272a]/95 shrink-0 text-xs font-mono">
-              <button
-                type="button"
-                onClick={() => {
-                  const prev =
-                    (selectedFileIndex ?? 0) === 0
-                      ? DOSSIER_FILES.length - 1
-                      : (selectedFileIndex ?? 0) - 1;
-                  navigateFile(prev, 'prev');
-                }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-[#aaadb0] hover:text-white transition-colors"
-              >
-                <span>&larr;</span>
-                <span>Prev File</span>
-              </button>
-
-              <div className="text-[11px] text-[#777777]">
-                <span>
-                  {(selectedFileIndex ?? 0) + 1} of {DOSSIER_FILES.length}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  const next = ((selectedFileIndex ?? 0) + 1) % DOSSIER_FILES.length;
-                  navigateFile(next, 'next');
-                }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-[#aaadb0] hover:text-white transition-colors"
-              >
-                <span>Next File</span>
-                <span>&rarr;</span>
-              </button>
-            </div>
-          </div>
+            Connect →
+          </a>
         </div>
       )}
+    </div>
+  );
+}
+
+const SLIDE_VARIANTS = {
+  enter: (dir: number) => ({
+    x: dir > 0 ? 110 : -110,
+    opacity: 0,
+    scale: 0.95,
+    rotate: dir > 0 ? 2.5 : -2.5,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+    scale: 1,
+    rotate: 0,
+  },
+  exit: (dir: number) => ({
+    x: dir > 0 ? -110 : 110,
+    opacity: 0,
+    scale: 0.95,
+    rotate: dir > 0 ? -2.5 : 2.5,
+  }),
+};
+
+const TITLE_VARIANTS = {
+  enter: (dir: number) => ({
+    x: dir > 0 ? 80 : -80,
+    opacity: 0,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+  },
+  exit: (dir: number) => ({
+    x: dir > 0 ? -80 : 80,
+    opacity: 0,
+  }),
+};
+
+export default function AboutSection() {
+  const [[activeIdx, direction], setSlide] = useState<[number, number]>([0, 1]);
+  const current = DOSSIER_FILES[activeIdx];
+  const prevIdx = (activeIdx - 1 + DOSSIER_FILES.length) % DOSSIER_FILES.length;
+  const nextIdx = (activeIdx + 1) % DOSSIER_FILES.length;
+
+  const goTo = useCallback((next: number, dir?: number) => {
+    setSlide(([cur]) => {
+      const target = (next + DOSSIER_FILES.length) % DOSSIER_FILES.length;
+      const computedDir = dir ?? (target > cur ? 1 : -1);
+      return [target, computedDir];
+    });
+  }, []);
+
+  const goPrev = useCallback(() => {
+    setSlide(([cur]) => [(cur - 1 + DOSSIER_FILES.length) % DOSSIER_FILES.length, -1]);
+  }, []);
+
+  const goNext = useCallback(() => {
+    setSlide(([cur]) => [(cur + 1) % DOSSIER_FILES.length, 1]);
+  }, []);
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const wheelLockRef = useRef<number>(0);
+  const wheelAccumRef = useRef<number>(0);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') goPrev();
+      if (e.key === 'ArrowRight') goNext();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [goPrev, goNext]);
+
+  // Laptop trackpad / horizontal mouse wheel swipe support (with momentum debounce)
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 4) {
+        e.preventDefault();
+        const now = performance.now();
+        if (now - wheelLockRef.current < 850) {
+          wheelAccumRef.current = 0;
+          return;
+        }
+        wheelAccumRef.current += e.deltaX;
+        if (Math.abs(wheelAccumRef.current) >= 65) {
+          const dir = wheelAccumRef.current > 0 ? 1 : -1;
+          wheelAccumRef.current = 0;
+          wheelLockRef.current = now;
+          if (dir > 0) goNext();
+          else goPrev();
+        }
+      }
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [goPrev, goNext]);
+
+  const handleDragEnd = useCallback(
+    (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+      if (info.offset.x < -55 || info.velocity.x < -320) goNext();
+      else if (info.offset.x > 55 || info.velocity.x > 320) goPrev();
+    },
+    [goNext, goPrev]
+  );
+
+  return (
+    <section id="about" className="min-h-[100svh] py-10 sm:py-12 flex flex-col justify-center">
+      <div className="space-y-4 sm:space-y-5">
+        {/* Eyebrow */}
+        <ScrollReveal>
+          <div className="flex justify-center">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#27272a] border-2 border-[#09090b] shadow-[3px_3px_0_#09090b] text-[10px] font-mono font-bold uppercase tracking-wider text-[#eafe7c]">
+              <span className="w-2 h-2 rounded-full bg-[#36d387]" />
+              01 &bull; About Me
+            </span>
+          </div>
+        </ScrollReveal>
+
+        {/* Full-bleed Title Strip + 3-Monitor Stage (fits in 100vh) */}
+        <div className="w-screen relative left-1/2 -translate-x-1/2 overflow-x-clip space-y-3 sm:space-y-4">
+          {/* Oversized circular sliding title strip (glides smoothly in sync with monitors) */}
+          <div className="relative h-[68px] sm:h-[88px] md:h-[104px] flex items-center justify-center overflow-hidden select-none">
+            {DOSSIER_FILES.map((item, idx) => {
+              const total = DOSSIER_FILES.length;
+              let rel = (idx - activeIdx + total) % total;
+              if (rel > total / 2) rel -= total; // -2, -1, 0, +1, +2
+
+              const isCenter = rel === 0;
+              const isAdjacent = Math.abs(rel) === 1;
+
+              return (
+                <motion.button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    if (rel === -1) goPrev();
+                    else if (rel === 1) goNext();
+                  }}
+                  initial={false}
+                  animate={{
+                    x: `${rel * 112}%`,
+                    scale: isCenter ? 1 : 0.88,
+                    opacity: isCenter ? 1 : isAdjacent ? 1 : 0,
+                  }}
+                  transition={{
+                    duration: 0.72,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  style={{
+                    zIndex: isCenter ? 10 : 5,
+                    pointerEvents: isAdjacent ? 'auto' : 'none',
+                    fontSize: 'clamp(2.5rem, 6.8vw, 5.8rem)',
+                    lineHeight: 0.95,
+                  }}
+                  className={`absolute whitespace-nowrap font-heading font-black uppercase tracking-tight transition-colors duration-500 ${
+                    isCenter
+                      ? 'text-white'
+                      : 'text-[#303036] hover:text-[#52525b] cursor-pointer'
+                  }`}
+                >
+                  {item.shortLabel}
+                </motion.button>
+              );
+            })}
+          </div>
+
+          {/* 3-Card Curved Semicircular Sliding Monitor Carousel */}
+          <div
+            ref={stageRef}
+            className="relative h-[380px] sm:h-[400px] flex items-center justify-center px-4 sm:px-6 overflow-visible touch-pan-y"
+          >
+            {/* Floating Left Arrow (centered in the 85px gap) */}
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous slide"
+              className="absolute left-2 sm:left-6 lg:left-[calc(50%-334px)] z-30 w-10 h-10 rounded-full bg-[#f4f4f5] text-[#09090b] border-2 border-[#09090b] shadow-[3px_3px_0_#09090b] hover:bg-[#eafe7c] flex items-center justify-center text-base font-black transition-colors active:scale-95 cursor-pointer"
+            >
+              ←
+            </button>
+
+            {/* All 5 Monitors Mounted on a Curved Semicircular Arc */}
+            {DOSSIER_FILES.map((item, idx) => {
+              const total = DOSSIER_FILES.length;
+              let rel = (idx - activeIdx + total) % total;
+              if (rel > total / 2) rel -= total; // -2, -1, 0, +1, +2
+
+              const isCenter = rel === 0;
+              const isAdjacent = Math.abs(rel) === 1;
+              const xOffset = rel * 580;
+              const yArcOffset = rel * rel * 42; // semicircular arc drop
+
+              return (
+                <motion.div
+                  key={item.id}
+                  drag={isCenter ? 'x' : false}
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.18}
+                  onDragEnd={isCenter ? handleDragEnd : undefined}
+                  onClick={() => {
+                    if (rel === -1) goPrev();
+                    else if (rel === 1) goNext();
+                  }}
+                  initial={false}
+                  animate={{
+                    x: xOffset,
+                    y: yArcOffset,
+                    scale: isCenter ? 1 : isAdjacent ? 0.84 : 0.65,
+                    rotate: rel * 7.5,
+                    opacity: isCenter ? 1 : isAdjacent ? 0.78 : 0,
+                  }}
+                  transition={{
+                    duration: 0.72,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  style={{
+                    zIndex: isCenter ? 20 : isAdjacent ? 10 : 0,
+                    pointerEvents: isCenter || isAdjacent ? 'auto' : 'none',
+                  }}
+                  className={`absolute w-[calc(100%-2.5rem)] max-w-[540px] will-change-transform select-none cursor-pointer ${
+                    isAdjacent ? 'hidden md:block hover:opacity-95' : ''
+                  }`}
+                >
+                  {/* Top Hardware Cable Loop + Switch SVG (visible on active monitor) */}
+                  <div
+                    className={`transition-opacity duration-300 ${
+                      isCenter ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  >
+                    <svg
+                      viewBox="0 0 220 34"
+                      className="w-44 sm:w-52 h-8 mx-auto -mb-1 pointer-events-none"
+                      fill="none"
+                    >
+                      <path
+                        d="M22 33 C22 6, 56 6, 70 22 C84 36, 114 4, 134 22 C148 34, 162 12, 168 33"
+                        stroke="#3f3f46"
+                        strokeWidth="8"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M22 33 C22 6, 56 6, 70 22 C84 36, 114 4, 134 22 C148 34, 162 12, 168 33"
+                        stroke="#eafe7c"
+                        strokeWidth="2.5"
+                        strokeDasharray="6 6"
+                        strokeLinecap="round"
+                      />
+                      <line x1="194" y1="33" x2="202" y2="14" stroke="#71717a" strokeWidth="2.5" />
+                      <circle cx="203" cy="12" r="3.5" fill="#36d387" stroke="#09090b" strokeWidth="1.5" />
+                    </svg>
+                  </div>
+
+                  <div className="rounded-3xl bg-[#27272a] border-2 border-[#09090b] shadow-[8px_8px_0_#09090b] p-3.5 sm:p-5">
+                    {/* Top Screws */}
+                    <div className="flex items-center justify-between px-1 pb-2.5">
+                      <MonitorScrew />
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-[#71717a]">
+                        dossier-console // {item.id} of 05
+                      </span>
+                      <MonitorScrew />
+                    </div>
+
+                    {/* Inner Screen */}
+                    <MonitorScreen item={item} isCenter={isCenter} />
+
+                    {/* Bottom Vent Slots + Screw */}
+                    <div className="flex items-center justify-between px-1 pt-3">
+                      <div className="flex items-center gap-1.5">
+                        {Array.from({ length: 8 }).map((_, k) => (
+                          <span
+                            key={k}
+                            className="w-1.5 h-3.5 bg-[#18181b] border border-[#09090b] rounded-full -skew-x-12"
+                          />
+                        ))}
+                      </div>
+                      <MonitorScrew />
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+
+            {/* Floating Right Arrow (centered in the 85px gap) */}
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next slide"
+              className="absolute right-2 sm:right-6 lg:right-[calc(50%-334px)] z-30 w-10 h-10 rounded-full bg-[#f4f4f5] text-[#09090b] border-2 border-[#09090b] shadow-[3px_3px_0_#09090b] hover:bg-[#eafe7c] flex items-center justify-center text-base font-black transition-colors active:scale-95 cursor-pointer"
+            >
+              →
+            </button>
+          </div>
+        </div>
+
+        {/* 2-Column Caption Footer with 1px Vertical Hairline (exact Sentry pattern) */}
+        <div className="max-w-3xl mx-auto pt-4 sm:pt-5 overflow-hidden">
+          <AnimatePresence mode="popLayout" custom={direction} initial={false}>
+            <motion.div
+              key={activeIdx}
+              initial={{ opacity: 0, x: direction > 0 ? 30 : -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: direction > 0 ? -30 : 30 }}
+              transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-center"
+            >
+              <div className="md:col-span-5 md:text-right">
+                <h2 className="font-heading font-black uppercase text-xl sm:text-2xl text-white tracking-tight leading-[1.08] whitespace-pre-line">
+                  {current.captionTitle}
+                </h2>
+              </div>
+
+              <div className="hidden md:flex md:col-span-1 justify-center">
+                <span className="w-[1px] h-16 bg-[#3f3f46]" />
+              </div>
+
+              <div className="md:col-span-6">
+                <p className="text-sm text-[#d4d4d8] leading-relaxed line-clamp-3">
+                  {current.shortSummary}
+                </p>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Pagination Dots */}
+        <div className="flex items-center justify-center gap-2.5 pt-2">
+          {DOSSIER_FILES.map((item, idx) => {
+            const isActive = idx === activeIdx;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => goTo(idx)}
+                aria-label={`View ${item.title}`}
+                className={`h-3 rounded-full border-2 border-[#09090b] transition-all duration-200 cursor-pointer ${
+                  isActive
+                    ? 'w-7 bg-[#eafe7c] shadow-[2px_2px_0_#09090b]'
+                    : 'w-3 bg-[#27272a] hover:bg-[#52525b]'
+                }`}
+              />
+            );
+          })}
+        </div>
+      </div>
     </section>
   );
 }

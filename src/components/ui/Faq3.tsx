@@ -27,14 +27,13 @@ export default function Faq3({
   badge = '08 • FAQ',
   title = (
     <>
-      Common <span className="italic">Questions.</span>
+      Common <span className="text-[#eafe7c]">Questions.</span>
     </>
   ),
   subtitle = 'Quick answers regarding availability, pricing, technology stack, and engagements.',
   className = '',
   showContactCard = true,
 }: Faq3Props) {
-  // Extract categories dynamically if not explicitly passed
   const availableCategories = React.useMemo(() => {
     if (categories && categories.length > 0) return categories;
     const catSet = new Set<string>();
@@ -47,189 +46,140 @@ export default function Faq3({
   const [activeCategory, setActiveCategory] = useState<string>(defaultCategory);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  // Filter items by active category
   const filteredItems = React.useMemo(() => {
     if (activeCategory === 'All') return items;
     return items.filter((item) => item.category === activeCategory);
   }, [items, activeCategory]);
 
-  const toggleAccordion = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
-
   const handleCategoryChange = (cat: string) => {
     setActiveCategory(cat);
-    setOpenIndex(0); // auto-open first item in category for immediate readability
+    setOpenIndex(0);
   };
 
   return (
     <div className={`w-full max-w-4xl mx-auto ${className}`}>
-      {/* ── Header ──────────────────────────────────────────────────────── */}
-      <div className="space-y-3 mb-10">
+      {/* Header */}
+      <div className="space-y-4 mb-10">
         {badge && (
-          <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#27272a] border-2 border-[#09090b] shadow-[3px_3px_0_#09090b] text-[11px] font-mono font-bold uppercase tracking-wider text-[#eafe7c]">
             {badge}
           </span>
         )}
-        <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#ffffff] tracking-tight">
+        <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-white tracking-tight uppercase leading-[1.02]">
           {title}
         </h2>
         {subtitle && (
-          <p className="text-xs sm:text-sm text-[#9a9a9a] font-normal leading-relaxed max-w-2xl">
+          <p className="text-sm sm:text-base text-[#d4d4d8] leading-relaxed max-w-2xl">
             {subtitle}
           </p>
         )}
       </div>
 
-      {/* ── Category Tabs (React Bits Pro FAQ 3 style) ────────────────── */}
-      <style>{`
-        .faq-tabs-scroll::-webkit-scrollbar { display: none; }
-      `}</style>
-      <div
-        className="faq-tabs-scroll relative mb-8 pb-1 overflow-x-auto"
-        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-      >
-        <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-neutral-100 border border-neutral-200 dark:bg-[#27272a] dark:border-[#3f3f46] w-max max-w-full">
-          {availableCategories.map((category) => {
-            const isActive = activeCategory === category;
-            const count =
-              category === 'All'
-                ? items.length
-                : items.filter((item) => item.category === category).length;
-
-            return (
-              <button
-                key={category}
-                onClick={() => handleCategoryChange(category)}
-                className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-2 shrink-0 select-none ${
-                  isActive
-                    ? 'text-[#0c0d0e] dark:text-white'
-                    : 'text-[#6b7280] hover:text-[#0c0d0e] hover:bg-black/5 dark:text-[#888888] dark:hover:text-[#cccccc] dark:hover:bg-white/[0.03]'
-                }`}
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="faq-active-tab"
-                    className="absolute inset-0 rounded-xl bg-white border border-black/10 shadow-sm dark:bg-[#1c1c1e] dark:border-white/[0.14] dark:shadow-black/40"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10 font-medium">{category}</span>
-                <span
-                  className={`relative z-10 text-[10px] font-mono px-1.5 py-0.5 rounded-md transition-colors ${
-                    isActive
-                      ? 'bg-black/5 text-[#0c0d0e] dark:bg-white/20 dark:text-white font-semibold'
-                      : 'bg-black/[0.04] text-[#6b7280] dark:bg-white/[0.05] dark:text-[#666666]'
-                  }`}
-                >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* ── Accordion List ──────────────────────────────────────────────── */}
-      <motion.div
-        key={activeCategory}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.25, ease: 'easeOut' }}
-        className="space-y-3"
-      >
-        {filteredItems.map((faq, idx) => {
-          const isOpen = openIndex === idx;
-          const contentId = `faq-tabbed-content-${idx}`;
-          const headerId = `faq-tabbed-header-${idx}`;
+      {/* Category Filter Pills */}
+      <div className="flex flex-wrap items-center gap-2.5 mb-8">
+        {availableCategories.map((category) => {
+          const isActive = activeCategory === category;
+          const count =
+            category === 'All'
+              ? items.length
+              : items.filter((item) => item.category === category).length;
 
           return (
-            <div
-              key={`${activeCategory}-${idx}`}
-              className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
-                isOpen
-                  ? 'bg-white border-black/15 shadow-md shadow-black/5 dark:bg-[#27272a] dark:border-[#3f3f46] dark:shadow-lg dark:shadow-black/50'
-                  : 'bg-white/70 border-black/10 hover:border-black/20 hover:bg-white dark:bg-[#27272a]/70 dark:border-[#3f3f46] dark:hover:border-[#3f3f46]'
+            <button
+              key={category}
+              type="button"
+              onClick={() => handleCategoryChange(category)}
+              className={`px-4 py-2 rounded-full border-2 border-[#09090b] text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 ${
+                isActive
+                  ? 'bg-[#eafe7c] text-[#09090b] shadow-[3px_3px_0_#09090b]'
+                  : 'bg-[#27272a] text-[#d4d4d8] hover:text-white hover:bg-[#323238]'
               }`}
             >
-              <button
-                id={headerId}
-                aria-expanded={isOpen}
-                aria-controls={contentId}
-                onClick={() => toggleAccordion(idx)}
-                className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 select-none group"
+              <span>{category}</span>
+              <span
+                className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                  isActive
+                    ? 'bg-[#09090b] text-[#eafe7c]'
+                    : 'bg-[#18181b] text-[#a1a1aa]'
+                }`}
               >
-                <div className="flex items-center gap-3.5 pr-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#36d387] shrink-0" />
-                  <span className="text-sm sm:text-base font-medium text-[#0c0d0e] dark:text-white group-hover:text-black dark:group-hover:text-white/90 transition-colors">
-                    {faq.question}
+                {count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Accordion List Container */}
+      <div className="rounded-3xl bg-[#111115] border-2 border-[#09090b] shadow-[8px_8px_0_#09090b] overflow-hidden divide-y-2 divide-[#27272a]">
+        {filteredItems.map((item, idx) => {
+          const isOpen = openIndex === idx;
+          return (
+            <div key={`${activeCategory}-${idx}`}>
+              <button
+                type="button"
+                onClick={() => setOpenIndex(isOpen ? null : idx)}
+                className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-[#18181b] transition-colors cursor-pointer"
+                aria-expanded={isOpen}
+              >
+                <div className="space-y-1">
+                  {item.category && activeCategory === 'All' && (
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#36d387] block">
+                      {item.category}
+                    </span>
+                  )}
+                  <span className="font-heading font-bold text-base sm:text-lg text-white">
+                    {item.question}
                   </span>
                 </div>
-
-                <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 border transition-all duration-300 ${
+                <span
+                  className={`shrink-0 w-8 h-8 rounded-full border-2 border-[#09090b] flex items-center justify-center text-sm font-mono font-bold transition-all ${
                     isOpen
-                      ? 'bg-neutral-100 border-black/15 text-[#0c0d0e] dark:bg-[#eafe7c] dark:border-[#eafe7c] dark:text-[#070708] rotate-45'
-                      : 'bg-neutral-50 border-black/10 text-neutral-500 group-hover:text-[#0c0d0e] group-hover:border-black/20 dark:bg-[#3f3f46] dark:border-[#3f3f46] dark:text-[#a1a1aa] dark:group-hover:text-white dark:group-hover:border-white/20'
+                      ? 'bg-[#eafe7c] text-[#09090b] rotate-45 shadow-[2px_2px_0_#09090b]'
+                      : 'bg-[#27272a] text-white'
                   }`}
-                  aria-hidden="true"
                 >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <line x1="12" y1="5" x2="12" y2="19" />
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                  </svg>
-                </div>
+                  +
+                </span>
               </button>
 
               <AnimatePresence initial={false}>
                 {isOpen && (
                   <motion.div
-                    id={contentId}
-                    role="region"
-                    aria-labelledby={headerId}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.25, ease: 'easeOut' }}
                     className="overflow-hidden"
                   >
-                    <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[#52525b] dark:text-[#d4d4d8] leading-relaxed font-normal border-t border-black/5 dark:border-[#3f3f46]">
-                      <p>{faq.answer}</p>
-                    </div>
+                    <p className="px-6 pb-6 text-sm text-[#d4d4d8] leading-relaxed max-w-3xl">
+                      {item.answer}
+                    </p>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
           );
         })}
-      </motion.div>
+      </div>
 
-      {/* ── Direct Contact / Support Callout ───────────────────────────── */}
+      {/* Bottom Contact Card */}
       {showContactCard && (
-        <div className="mt-10 p-6 rounded-2xl bg-neutral-100 border border-neutral-200 dark:bg-[#27272a] dark:border-[#3f3f46] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm dark:shadow-none">
+        <div className="mt-8 rounded-2xl bg-[#27272a] border-2 border-[#09090b] shadow-[5px_5px_0_#09090b] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h4 className="text-sm font-semibold text-[#0c0d0e] dark:text-white">
+            <h3 className="font-heading font-bold text-base text-white">
               Have a question that isn&apos;t covered here?
-            </h4>
-            <p className="text-xs text-[#52525b] dark:text-[#a1a1aa]">
+            </h3>
+            <p className="text-xs sm:text-sm text-[#d4d4d8]">
               Feel free to reach out directly. I respond to inquiries within 24 hours.
             </p>
           </div>
           <a
             href="#contact"
-            className="faq-contact-btn px-5 py-2.5 rounded-xl bg-[#0c0d0e] text-white hover:bg-neutral-800 dark:bg-[#eafe7c] dark:text-[#070708] dark:hover:bg-[#e4fe71] text-xs font-bold transition-all shrink-0 shadow-sm dark:shadow-[0_0_15px_rgba(234,254,124,0.25)]"
+            className="self-start sm:self-auto shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#eafe7c] text-[#09090b] border-2 border-[#09090b] shadow-[3px_3px_0_#09090b] text-xs font-mono font-bold uppercase tracking-wider hover:translate-x-[-1px] hover:translate-y-[-1px] transition-transform"
           >
-            Get in Touch &rarr;
+            <span>Get in Touch</span>
+            <span>→</span>
           </a>
         </div>
       )}

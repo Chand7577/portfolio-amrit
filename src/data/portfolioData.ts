@@ -173,7 +173,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'Comprehensive digital healthcare platform for medical equipment distribution, diagnostic clinical solutions, institutional supply chains, and hospital partner portals.',
     tags: ['React', 'Next.js', 'Tailwind CSS', 'REST APIs', 'Responsive UI'],
-    image: '/projects/test-wait.png',
+    image: '/projects/rekem.png',
     year: '2025–26',
     category: 'Healthcare & Medical Devices',
     liveUrl: 'https://www.rekemhealthcare.com/',
@@ -230,9 +230,10 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'Unified inventory management system using Next.js with Supabase real-time subscriptions to sync stock and pricing data across 3+ partner websites, reducing manual entry errors by 40%.',
     tags: ['Next.js', 'Supabase', 'Real-time', 'TypeScript', 'Tailwind CSS'],
-    image: '/projects/ecomm.png',
+    image: '/projects/buildmypc.png',
     year: '2025',
     category: 'Real-time Sync',
+    liveUrl: 'https://buildmypc.in/',
     githubUrl: 'https://github.com/chand7577/builmypc-inventory',
   },
 ];

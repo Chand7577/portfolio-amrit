@@ -33,6 +33,7 @@ html.lenis body {
   html {
     background-color: #18181b;
     color: #f4f4f5;
+    overflow-x: clip;
     /* Prevent browser overscroll rubber-band competing with Lenis */
     overscroll-behavior: none;
   }
@@ -40,6 +41,7 @@ html.lenis body {
   body {
     background-color: #18181b;
     color: #d4d4d8;
+    overflow-x: clip;
     /* Prevent body from rubber-banding independently */
     overscroll-behavior: none;
     font-family: Graphik, -apple-system, "system-ui", "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", "Plus Jakarta Sans", sans-serif;

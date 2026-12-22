@@ -235,7 +235,7 @@ export default function ProjectsSection() {
   }, []);
 
   return (
-    <section id="projects" className="py-20 sm:py-28 border-b border-[#3f3f46]">
+    <section id="projects" className="py-20 sm:py-28">
       {/* ── Section header ── */}
       <ScrollReveal>
         <div className="mb-10 sm:mb-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">

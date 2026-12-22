@@ -1,111 +1,248 @@
 'use client';
 
-import React from 'react';
-import DriftWall from '@/components/ui/DriftWall';
+import React, { useState } from 'react';
 import ScrollReveal from '@/components/ui/ScrollReveal';
 
-const PHPMYADMIN_ICON =
-  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2327272a'/><text x='32' y='29' text-anchor='middle' font-family='monospace' font-weight='700' font-size='14' fill='%236c78af'>php</text><text x='32' y='45' text-anchor='middle' font-family='monospace' font-weight='700' font-size='12' fill='%23f89d10'>Admin</text></svg>";
+interface LangSnippet {
+  id: string;
+  label: string;
+  useCase: string;
+  command: string;
+  code: string;
+}
 
-const TECH_ITEMS = [
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg', title: 'Python' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg', title: 'JavaScript' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg', title: 'TypeScript' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg', title: 'Java' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg', title: 'C' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg', title: 'C++' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg', title: 'PHP' },
-  { image: PHPMYADMIN_ICON, title: 'phpMyAdmin' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg', title: 'React.js' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-plain.svg', title: 'Next.js' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg', title: 'Node.js' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg', title: 'Express.js' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg', title: 'MongoDB' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg', title: 'PostgreSQL' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg', title: 'Supabase' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg', title: 'Tailwind CSS' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg', title: 'Django' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg', title: 'Docker' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg', title: 'Git' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg', title: 'GitHub' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg', title: 'Redux' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg', title: 'Bootstrap' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg', title: 'HTML5' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg', title: 'CSS3' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/socketio/socketio-original.svg', title: 'Socket.io' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg', title: 'MySQL' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/netlify/netlify-original.svg', title: 'Netlify' },
-  { image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg', title: 'Postman' },
+const LANG_SNIPPETS: LangSnippet[] = [
+  {
+    id: 'python',
+    label: 'Python',
+    useCase: 'Strongest language • Backend APIs, Django & AI workflows',
+    command: 'pip install django djangorestframework google-generativeai',
+    code: `from django.http import JsonResponse
+
+def analyze_rubrics(request):
+    narrative = request.POST.get("case", "")
+    # LLM extraction + confidence scoring
+    return JsonResponse({"status": "ready", "rubrics": []})`,
+  },
+  {
+    id: 'typescript',
+    label: 'TypeScript',
+    useCase: 'Type-safe React 19, Next.js & Node.js applications',
+    command: 'npm install next react typescript tailwindcss',
+    code: `export async function GET() {
+  return Response.json({
+    developer: "Amrit Chand",
+    stack: ["Next.js", "TypeScript", "PostgreSQL"],
+    available: true,
+  });
+}`,
+  },
+  {
+    id: 'javascript',
+    label: 'JavaScript',
+    useCase: 'Full-stack web apps, real-time Socket.io & UI animations',
+    command: 'npm install express mongoose socket.io jsonwebtoken',
+    code: `app.get("/api/projects", async (req, res) => {
+  const projects = await Project.find().sort({ year: -1 });
+  res.status(200).json({ count: projects.length, projects });
+});`,
+  },
+  {
+    id: 'php',
+    label: 'PHP',
+    useCase: 'Production REST APIs, admin panels & phpMyAdmin/MySQL',
+    command: 'composer require firebase/php-jwt',
+    code: `<?php
+header("Content-Type: application/json");
+echo json_encode([
+  "school" => "jmmt.org.in",
+  "api" => "active",
+  "auth" => "JWT"
+]);`,
+  },
+  {
+    id: 'java-cpp',
+    label: 'Java / C / C++',
+    useCase: 'Core CS fundamentals, OOP, data structures & algorithms',
+    command: 'g++ -O2 -std=c++17 solution.cpp -o app',
+    code: `// Strong foundation in systems & problem solving
+#include <iostream>
+int main() {
+    std::cout << "Clean logic scales everywhere.\\n";
+    return 0;
+}`,
+  },
+];
+
+const STACK_GROUPS = [
+  {
+    title: 'Languages',
+    accent: '#eafe7c',
+    items: ['Python (Strongest)', 'JavaScript', 'TypeScript', 'Java', 'C', 'C++', 'PHP'],
+  },
+  {
+    title: 'Frontend',
+    accent: '#36d387',
+    items: ['React.js', 'Next.js', 'Tailwind CSS', 'Redux', 'Bootstrap', 'HTML5', 'CSS3'],
+  },
+  {
+    title: 'Backend & APIs',
+    accent: '#eafe7c',
+    items: ['Node.js', 'Express.js', 'Django', 'PHP REST API', 'Socket.io', 'JWT / OAuth'],
+  },
+  {
+    title: 'Database & Cloud',
+    accent: '#36d387',
+    items: ['MongoDB', 'PostgreSQL', 'Supabase', 'MySQL', 'phpMyAdmin', 'Docker', 'Netlify', 'Postman', 'Git / GitHub'],
+  },
 ];
 
 export default function TechStackSection() {
-  return (
-    <section id="tech-stack" className="py-20 sm:py-28 border-b border-[#3f3f46] overflow-hidden">
-      <div className="flex flex-col lg:flex-row lg:items-center gap-12 lg:gap-0">
+  const [selectedLang, setSelectedLang] = useState(LANG_SNIPPETS[0].id);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [copiedId, setCopiedId] = useState<'cmd' | 'code' | null>(null);
 
-        {/* Left — Content */}
-        <div className="lg:w-2/5 lg:pr-16 flex-shrink-0 space-y-8">
-          <ScrollReveal>
-            <div className="space-y-4">
-              <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider block">
-                02 &bull; Capabilities
-              </span>
-              <h2 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-[#f4f4f5] tracking-tight leading-tight">
-                Tools I Work <span className="italic">With.</span>
-              </h2>
-              <p className="text-sm text-[#d4d4d8] font-normal leading-relaxed max-w-sm">
-                Core technologies and tools I utilize across full-stack production environments.
-              </p>
+  const active = LANG_SNIPPETS.find((l) => l.id === selectedLang) ?? LANG_SNIPPETS[0];
+
+  const handleCopy = async (text: string, kind: 'cmd' | 'code') => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(kind);
+      setTimeout(() => setCopiedId(null), 1500);
+    } catch {
+      // ignore if clipboard unavailable
+    }
+  };
+
+  return (
+    <section id="tech-stack" className="py-20 sm:py-28">
+      <div className="space-y-12">
+        {/* Header */}
+        <ScrollReveal>
+          <div className="max-w-2xl space-y-4">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#27272a] border-2 border-[#09090b] shadow-[3px_3px_0_#09090b] text-[11px] font-mono font-bold uppercase tracking-wider text-[#eafe7c]">
+              02 &bull; Capabilities
+            </span>
+            <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-white tracking-tight uppercase leading-[1.02]">
+              Tools I Work <span className="text-[#eafe7c]">With.</span>
+            </h2>
+            <p className="text-sm sm:text-base text-[#d4d4d8] leading-relaxed">
+              Pick a language below to preview how I use it across real full-stack builds, or scan the full stack matrix.
+            </p>
+          </div>
+        </ScrollReveal>
+
+        {/* Sentry-inspired 2-column split: Interactive Code Switcher + Structured Stack Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left: Interactive Language Dropdown + 2 Stacked Dark Code Blocks */}
+          <ScrollReveal className="lg:col-span-6 space-y-4">
+            {/* Lime Dropdown Pill */}
+            <div className="relative inline-block">
+              <button
+                type="button"
+                onClick={() => setMenuOpen((o) => !o)}
+                className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-[#eafe7c] text-[#09090b] border-2 border-[#09090b] shadow-[4px_4px_0_#09090b] text-xs font-mono font-bold uppercase tracking-wider hover:translate-x-[-1px] hover:translate-y-[-1px] transition-transform cursor-pointer"
+              >
+                <span>{active.label}</span>
+                <span className={`transition-transform ${menuOpen ? 'rotate-180' : ''}`}>▾</span>
+              </button>
+
+              {menuOpen && (
+                <div className="absolute left-0 mt-2 w-56 rounded-2xl bg-[#18181b] border-2 border-[#09090b] shadow-[6px_6px_0_#09090b] p-1.5 z-30">
+                  {LANG_SNIPPETS.map((lang) => {
+                    const isSelected = lang.id === selectedLang;
+                    return (
+                      <button
+                        key={lang.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedLang(lang.id);
+                          setMenuOpen(false);
+                        }}
+                        className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-mono font-bold uppercase transition-colors cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#eafe7c] text-[#09090b]'
+                            : 'text-[#d4d4d8] hover:bg-[#27272a] hover:text-white'
+                        }`}
+                      >
+                        {lang.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            <p className="text-xs font-mono text-[#a1a1aa]">{active.useCase}</p>
+
+            {/* Code Block 1: Install / Command */}
+            <div className="rounded-2xl bg-[#0F0F12] border-2 border-[#09090b] shadow-[6px_6px_0_#09090b] overflow-hidden">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-[#18181b] border-b border-[#27272a]">
+                <span className="text-[11px] font-mono text-[#a1a1aa]">
+                  01 &bull; Typical Setup ({active.label})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(active.command, 'cmd')}
+                  className="text-[10px] font-mono font-bold uppercase text-[#eafe7c] hover:underline cursor-pointer"
+                >
+                  {copiedId === 'cmd' ? 'Copied ✓' : 'Copy'}
+                </button>
+              </div>
+              <pre className="p-4 text-xs font-mono text-[#36d387] overflow-x-auto leading-relaxed">
+                <code>$ {active.command}</code>
+              </pre>
+            </div>
+
+            {/* Code Block 2: Sample Code */}
+            <div className="rounded-2xl bg-[#0F0F12] border-2 border-[#09090b] shadow-[6px_6px_0_#09090b] overflow-hidden">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-[#18181b] border-b border-[#27272a]">
+                <span className="text-[11px] font-mono text-[#a1a1aa]">
+                  02 &bull; How I Write It
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(active.code, 'code')}
+                  className="text-[10px] font-mono font-bold uppercase text-[#eafe7c] hover:underline cursor-pointer"
+                >
+                  {copiedId === 'code' ? 'Copied ✓' : 'Copy'}
+                </button>
+              </div>
+              <pre className="p-4 text-xs font-mono text-[#e4e4e7] overflow-x-auto leading-relaxed">
+                <code>{active.code}</code>
+              </pre>
             </div>
           </ScrollReveal>
 
-          {/* Tech category tags */}
-          <div className="space-y-3">
-            {[
-              { label: 'Languages', items: 'Python (Strongest) · JavaScript · Java · C · C++ · PHP' },
-              { label: 'Frontend', items: 'React · Next.js · TypeScript · Tailwind' },
-              { label: 'Backend', items: 'Node.js · Express · Django · PHP' },
-              { label: 'Database', items: 'MongoDB · PostgreSQL · Supabase · phpMyAdmin' },
-              { label: 'DevOps', items: 'Docker · Git · GitHub' },
-            ].map(({ label, items }, idx) => (
-              <ScrollReveal key={label} delay={60 + idx * 45} distance={12}>
-                <div className="flex items-start gap-3">
-                  <span className="mt-0.5 text-[10px] font-mono uppercase tracking-widest text-[#71717a] w-20 flex-shrink-0 pt-0.5">
-                    {label}
-                  </span>
-                  <span className="text-xs text-[#d4d4d8] leading-relaxed">{items}</span>
+          {/* Right: Clean 2×2 Categorized Stack Cards */}
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+            {STACK_GROUPS.map((group, idx) => (
+              <ScrollReveal key={group.title} delay={idx * 55} className="h-full">
+                <div className="h-full rounded-2xl bg-[#27272a] border-2 border-[#09090b] shadow-[5px_5px_0_#09090b] p-5 flex flex-col gap-4">
+                  <div className="flex items-center justify-between border-b border-[#3f3f46] pb-3">
+                    <h3 className="font-heading font-bold text-base text-white uppercase tracking-tight">
+                      {group.title}
+                    </h3>
+                    <span
+                      className="w-3 h-3 rounded-full border border-[#09090b]"
+                      style={{ backgroundColor: group.accent }}
+                    />
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="px-2.5 py-1.5 rounded-lg bg-[#18181b] border border-[#3f3f46] text-xs font-mono text-[#e4e4e7] font-medium"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </ScrollReveal>
             ))}
           </div>
         </div>
-
-        {/* Right — DriftWall */}
-        <ScrollReveal delay={100} direction="none" className="lg:w-3/5 flex-shrink-0 overflow-hidden">
-          <div style={{ height: 540 }}>
-          <DriftWall
-            items={TECH_ITEMS}
-            columns={4}
-            tileWidth={130}
-            tileHeight={130}
-            gap={12}
-            radius={16}
-            tilt={8}
-            turn={-8}
-            perspective={1200}
-            depth={80}
-            speed={32}
-            direction="up"
-            variance={0.4}
-            parallax={0.5}
-            lift={56}
-            fade={0.4}
-            dim={0.88}
-            grayscale={false}
-          />
-          </div>
-        </ScrollReveal>
-
       </div>
     </section>
   );

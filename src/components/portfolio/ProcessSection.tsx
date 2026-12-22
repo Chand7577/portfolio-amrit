@@ -7,7 +7,7 @@ import ScrollReveal from '@/components/ui/ScrollReveal';
 
 export default function ProcessSection() {
   return (
-    <section id="process" className="py-20 sm:py-28 border-b border-[#3f3f46]">
+    <section id="process" className="py-20 sm:py-28">
       <div className="space-y-10 sm:space-y-12">
         {/* Section Header */}
         <ScrollReveal>
