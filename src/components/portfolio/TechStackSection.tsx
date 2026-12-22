@@ -74,6 +74,47 @@ int main() {
   },
 ];
 
+const PHPMYADMIN_ICON =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%2327272a'/><text x='32' y='29' text-anchor='middle' font-family='monospace' font-weight='700' font-size='15' fill='%236c78af'>php</text><text x='32' y='46' text-anchor='middle' font-family='monospace' font-weight='700' font-size='12' fill='%23f89d10'>Admin</text></svg>";
+
+const JWT_ICON =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eafe7c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>";
+
+const DEVICON = (path: string) =>
+  `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${path}.svg`;
+
+const STACK_ICONS: Record<string, { src: string; invert?: boolean }> = {
+  'Python (Strongest)': { src: DEVICON('python/python-original') },
+  JavaScript: { src: DEVICON('javascript/javascript-original') },
+  TypeScript: { src: DEVICON('typescript/typescript-original') },
+  Java: { src: DEVICON('java/java-original') },
+  C: { src: DEVICON('c/c-original') },
+  'C++': { src: DEVICON('cplusplus/cplusplus-original') },
+  PHP: { src: DEVICON('php/php-original') },
+  'React.js': { src: DEVICON('react/react-original') },
+  'Next.js': { src: DEVICON('nextjs/nextjs-plain'), invert: true },
+  'Tailwind CSS': { src: DEVICON('tailwindcss/tailwindcss-original') },
+  Redux: { src: DEVICON('redux/redux-original') },
+  Bootstrap: { src: DEVICON('bootstrap/bootstrap-original') },
+  HTML5: { src: DEVICON('html5/html5-original') },
+  CSS3: { src: DEVICON('css3/css3-original') },
+  'Node.js': { src: DEVICON('nodejs/nodejs-original') },
+  'Express.js': { src: DEVICON('express/express-original'), invert: true },
+  Django: { src: DEVICON('django/django-plain'), invert: true },
+  'PHP REST API': { src: DEVICON('php/php-original') },
+  'Socket.io': { src: DEVICON('socketio/socketio-original'), invert: true },
+  'JWT / OAuth': { src: JWT_ICON },
+  MongoDB: { src: DEVICON('mongodb/mongodb-original') },
+  PostgreSQL: { src: DEVICON('postgresql/postgresql-original') },
+  Supabase: { src: DEVICON('supabase/supabase-original') },
+  MySQL: { src: DEVICON('mysql/mysql-original') },
+  phpMyAdmin: { src: PHPMYADMIN_ICON },
+  Docker: { src: DEVICON('docker/docker-original') },
+  Netlify: { src: DEVICON('netlify/netlify-original') },
+  Postman: { src: DEVICON('postman/postman-original') },
+  'Git / GitHub': { src: DEVICON('github/github-original'), invert: true },
+};
+
 const STACK_GROUPS = [
   {
     title: 'Languages',
@@ -229,14 +270,28 @@ export default function TechStackSection() {
                     />
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <span
-                        key={item}
-                        className="px-2.5 py-1.5 rounded-lg bg-[#18181b] border border-[#3f3f46] text-xs font-mono text-[#e4e4e7] font-medium"
-                      >
-                        {item}
-                      </span>
-                    ))}
+                    {group.items.map((item) => {
+                      const icon = STACK_ICONS[item];
+                      return (
+                        <span
+                          key={item}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#18181b] border border-[#3f3f46] text-xs font-mono text-[#e4e4e7] font-medium"
+                        >
+                          {icon && (
+                            <img
+                              src={icon.src}
+                              alt=""
+                              aria-hidden="true"
+                              loading="lazy"
+                              className={`w-3.5 h-3.5 shrink-0 object-contain ${
+                                icon.invert ? 'brightness-0 invert' : ''
+                              }`}
+                            />
+                          )}
+                          <span>{item}</span>
+                        </span>
+                      );
+                    })}
                   </div>
                 </div>
               </ScrollReveal>
