@@ -113,6 +113,9 @@ const STACK_ICONS: Record<string, { src: string; invert?: boolean }> = {
   Netlify: { src: DEVICON('netlify/netlify-original') },
   Postman: { src: DEVICON('postman/postman-original') },
   'Git / GitHub': { src: DEVICON('github/github-original'), invert: true },
+  'macOS (Current)': { src: DEVICON('apple/apple-original'), invert: true },
+  Linux: { src: DEVICON('linux/linux-original') },
+  Windows: { src: DEVICON('windows8/windows8-original') },
 };
 
 const STACK_GROUPS = [
@@ -137,6 +140,12 @@ const STACK_GROUPS = [
     items: ['MongoDB', 'PostgreSQL', 'Supabase', 'MySQL', 'phpMyAdmin', 'Docker', 'Netlify', 'Postman', 'Git / GitHub'],
   },
 ];
+
+const OS_GROUP = {
+  title: 'Operating Systems',
+  accent: '#eafe7c',
+  items: ['macOS (Current)', 'Linux', 'Windows'],
+};
 
 export default function TechStackSection() {
   const [selectedLang, setSelectedLang] = useState(LANG_SNIPPETS[0].id);
@@ -252,6 +261,43 @@ export default function TechStackSection() {
               <pre className="p-4 text-xs font-mono text-[#e4e4e7] overflow-x-auto leading-relaxed">
                 <code>{active.code}</code>
               </pre>
+            </div>
+
+            {/* Operating Systems Card on Left Column */}
+            <div className="rounded-2xl bg-[#27272a] border-2 border-[#09090b] shadow-[5px_5px_0_#09090b] p-5 flex flex-col gap-4">
+              <div className="flex items-center justify-between border-b border-[#3f3f46] pb-3">
+                <h3 className="font-heading font-bold text-base text-white uppercase tracking-tight">
+                  {OS_GROUP.title}
+                </h3>
+                <span
+                  className="w-3 h-3 rounded-full border border-[#09090b]"
+                  style={{ backgroundColor: OS_GROUP.accent }}
+                />
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {OS_GROUP.items.map((item) => {
+                  const icon = STACK_ICONS[item];
+                  return (
+                    <span
+                      key={item}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#18181b] border border-[#3f3f46] text-xs font-mono text-[#e4e4e7] font-medium"
+                    >
+                      {icon && (
+                        <img
+                          src={icon.src}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          className={`w-3.5 h-3.5 shrink-0 object-contain ${
+                            icon.invert ? 'brightness-0 invert' : ''
+                          }`}
+                        />
+                      )}
+                      <span>{item}</span>
+                    </span>
+                  );
+                })}
+              </div>
             </div>
           </ScrollReveal>
 

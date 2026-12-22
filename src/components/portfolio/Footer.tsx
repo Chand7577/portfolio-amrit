@@ -8,8 +8,28 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const scrollTo = (id: string) => {
+    const lenis = (
+      window as unknown as {
+        __lenis?: {
+          scrollTo: (
+            target: number | HTMLElement,
+            options?: { offset?: number; duration?: number }
+          ) => void;
+        };
+      }
+    ).__lenis;
+
+    if (id === 'home') {
+      if (lenis) lenis.scrollTo(0, { duration: 1.15 });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (el) {
+      if (lenis) lenis.scrollTo(el, { offset: -80, duration: 1.15 });
+      else el.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (

@@ -35,7 +35,28 @@ export function useLenis() {
     // Disable GSAP lagSmoothing so GSAP never warps the timestamp fed to Lenis
     gsap.ticker.lagSmoothing(0);
 
+    // Intercept all in-page #hash anchor clicks so they smooth-scroll via Lenis
+    const handleAnchorClick = (e: MouseEvent) => {
+      const anchor = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const hash = anchor.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const id = hash.slice(1);
+      if (id === 'home') {
+        e.preventDefault();
+        lenis.scrollTo(0, { duration: 1.15 });
+        return;
+      }
+      const target = document.getElementById(id);
+      if (target) {
+        e.preventDefault();
+        lenis.scrollTo(target, { offset: -80, duration: 1.15 });
+      }
+    };
+    document.addEventListener('click', handleAnchorClick);
+
     return () => {
+      document.removeEventListener('click', handleAnchorClick);
       lenis.destroy();
       gsap.ticker.remove(tickerCb);
       delete (window as any).__lenis;
