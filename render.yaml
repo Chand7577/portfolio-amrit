@@ -13,5 +13,7 @@ services:
         value: efb7a980-f85e-4c61-be3e-33968a245c72
       - key: WEB3FORMS_ACCESS_KEY
         value: efb7a980-f85e-4c61-be3e-33968a245c72
+      - key: NEXT_PUBLIC_GA_MEASUREMENT_ID
+        sync: false
       - key: NEXTAUTH_SECRET
         generateValue: true
