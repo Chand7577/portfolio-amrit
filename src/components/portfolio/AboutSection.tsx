@@ -116,7 +116,7 @@ const DOSSIER_FILES: FileDetail[] = [
     badge: 'Available Now',
     accent: '#eafe7c',
     shortSummary:
-      'Open for full-time software engineering roles, technical contracting, and MVP freelance builds with fast turnarounds and transparent milestone updates.',
+      'Open for full-time full-stack developer roles, technical contracting, and MVP freelance builds with fast turnarounds and transparent milestone updates.',
     bulletPoints: [
       'Open to Full-Time Frontend / Full-Stack Engineering roles',
       'Available for end-to-end MVP builds, SaaS dashboards & business sites',

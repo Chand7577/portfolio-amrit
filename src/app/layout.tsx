@@ -7,7 +7,7 @@ const siteUrl = "https://amritchand.in";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Amrit Chand – Full-Stack Developer & Software Engineer",
+    default: "Amrit Chand – Full-Stack Developer",
     template: "%s | Amrit Chand",
   },
   description:
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "Amrit Chand",
     "Amrit",
     "Full-Stack Developer",
-    "Software Engineer",
+    "Web Developer",
     "Frontend Developer",
     "Backend Developer",
     "Next.js Developer",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "Amrit Chand",
-    title: "Amrit Chand – Full-Stack Developer & Software Engineer",
+    title: "Amrit Chand – Full-Stack Developer",
     description:
       "Full-stack developer specialising in Next.js, TypeScript, React, and Node.js. Building high-performance, production-grade web applications.",
     images: [
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Amrit Chand – Full-Stack Developer & Software Engineer",
+    title: "Amrit Chand – Full-Stack Developer",
     description:
       "Full-stack developer specialising in Next.js, TypeScript, React, and Node.js.",
     images: ["/og-image.png"],
@@ -93,7 +93,7 @@ const jsonLd = {
       alternateName: ["Amrit Deependra Chand", "Amrit"],
       url: siteUrl,
       image: `${siteUrl}/cinematic/hero-portrait.png`,
-      jobTitle: "Full-Stack Developer & Software Engineer",
+      jobTitle: "Full-Stack Developer",
       description:
         "Full-stack developer specialising in Next.js, TypeScript, React, and Node.js. Building high-performance, production-grade web applications.",
       address: {
@@ -132,7 +132,7 @@ const jsonLd = {
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
       name: "Amrit Chand – Portfolio",
-      description: "Portfolio of Amrit Chand, Full-Stack Developer & Software Engineer.",
+      description: "Portfolio of Amrit Chand, Full-Stack Developer.",
       publisher: {
         "@id": `${siteUrl}/#person`,
       },

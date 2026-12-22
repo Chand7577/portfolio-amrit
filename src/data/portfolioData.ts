@@ -379,7 +379,7 @@ export const FAQS: FAQItem[] = [
     category: 'General & Roles',
     question: 'Are you open to full-time roles?',
     answer:
-      'Yes, I am open to discussing full-time software engineering roles with technology companies, startups, and remote teams.',
+      'Yes, I am open to discussing full-time full-stack developer roles with technology companies, startups, and remote teams.',
   },
   {
     category: 'Process & Collaboration',
