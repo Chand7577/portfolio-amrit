@@ -80,6 +80,15 @@ const PHPMYADMIN_ICON =
 const JWT_ICON =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eafe7c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>";
 
+const CHATGPT_ICON =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2336d387' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M12 7v10M7.7 9.5l8.6 5M16.3 9.5l-8.6 5'/></svg>";
+
+const CLAUDE_ICON =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f59e0b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1L19.1 4.9'/></svg>";
+
+const ANTIGRAVITY_ICON =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eafe7c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 3 20 19 12 15 4 19 12 3'/></svg>";
+
 const DEVICON = (path: string) =>
   `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${path}.svg`;
 
@@ -116,6 +125,9 @@ const STACK_ICONS: Record<string, { src: string; invert?: boolean }> = {
   'macOS (Current)': { src: DEVICON('apple/apple-original'), invert: true },
   Linux: { src: DEVICON('linux/linux-original') },
   Windows: { src: DEVICON('windows8/windows8-original') },
+  ChatGPT: { src: CHATGPT_ICON },
+  Claude: { src: CLAUDE_ICON },
+  Antigravity: { src: ANTIGRAVITY_ICON },
 };
 
 const STACK_GROUPS = [
@@ -138,6 +150,12 @@ const STACK_GROUPS = [
     title: 'Database & Cloud',
     accent: '#36d387',
     items: ['MongoDB', 'PostgreSQL', 'Supabase', 'MySQL', 'phpMyAdmin', 'Docker', 'Netlify', 'Postman', 'Git / GitHub'],
+  },
+  {
+    title: 'AI & LLM Workflow',
+    accent: '#eafe7c',
+    fullWidth: true,
+    items: ['ChatGPT', 'Claude', 'Antigravity'],
   },
 ];
 
@@ -301,10 +319,14 @@ export default function TechStackSection() {
             </div>
           </ScrollReveal>
 
-          {/* Right: Clean 2×2 Categorized Stack Cards */}
+          {/* Right: Clean 2×2 Categorized Stack Cards + AI & LLMs */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
             {STACK_GROUPS.map((group, idx) => (
-              <ScrollReveal key={group.title} delay={idx * 55} className="h-full">
+              <ScrollReveal
+                key={group.title}
+                delay={idx * 55}
+                className={`h-full ${'fullWidth' in group && group.fullWidth ? 'sm:col-span-2' : ''}`}
+              >
                 <div className="h-full rounded-2xl bg-[#27272a] border-2 border-[#09090b] shadow-[5px_5px_0_#09090b] p-5 flex flex-col gap-4">
                   <div className="flex items-center justify-between border-b border-[#3f3f46] pb-3">
                     <h3 className="font-heading font-bold text-base text-white uppercase tracking-tight">
