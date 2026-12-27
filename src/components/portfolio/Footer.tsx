@@ -177,7 +177,6 @@ export default function Footer() {
           <span className="hover:text-white transition-colors cursor-default">
             Terms and conditions
           </span>
-          <span className="hidden sm:inline text-[#a1a1aa]/50">&bull;</span>
           <a
             href={CONTACT_INFO.resumeUrl}
             target="_blank"
