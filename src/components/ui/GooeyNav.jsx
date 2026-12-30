@@ -8,12 +8,12 @@ const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : us
 
 const THEMES = {
   dark: {
-    '--gn-frame': 'rgba(255, 255, 255, 0.04)',
-    '--gn-frame-edge': 'rgba(255, 255, 255, 0.14)',
-    '--gn-frame-highlight': 'rgba(255, 255, 255, 0.12)',
-    '--gn-frame-shadow': '0 8px 32px 0 rgba(0, 0, 0, 0.3)',
+    '--gn-frame': 'rgba(15, 15, 19, 0.80)',
+    '--gn-frame-edge': 'rgba(255, 255, 255, 0.16)',
+    '--gn-frame-highlight': 'rgba(255, 255, 255, 0.10)',
+    '--gn-frame-shadow': '0 10px 34px 0 rgba(0, 0, 0, 0.45)',
     '--gn-ink': '#ffffff',
-    '--gn-muted': 'rgba(255, 255, 255, 0.7)'
+    '--gn-muted': 'rgba(244, 244, 245, 0.78)'
   },
   light: {
     '--gn-frame': 'rgba(255, 255, 255, 0.88)',

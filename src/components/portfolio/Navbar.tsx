@@ -26,6 +26,7 @@ export default function Navbar() {
       'tech-stack': 'about',
       experience: 'experience',
       projects: 'projects',
+      'case-study': 'case-study',
       freelancing: 'freelancing',
       process: 'freelancing',
       pricing: 'pricing',
@@ -117,8 +118,28 @@ export default function Navbar() {
     // Re-measure once after dynamic sections (WebGL/images) finish settling
     const settleTimer = setTimeout(handleResize, 800);
 
+    // Re-measure whenever section heights change (e.g. Case Studies viewport/tab switches, FAQs, image loads)
+    let resizeRafId: number | null = null;
+    const scheduleMeasure = () => {
+      if (resizeRafId !== null) return;
+      resizeRafId = requestAnimationFrame(() => {
+        resizeRafId = null;
+        handleResize();
+      });
+    };
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(scheduleMeasure)
+        : null;
+    const observedTarget = document.getElementById('main-content') ?? document.body;
+    if (resizeObserver && observedTarget) {
+      resizeObserver.observe(observedTarget);
+    }
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('load', handleResize, { passive: true });
 
     const handleMotorcycleNav = (e: Event) => {
       const detail = (e as CustomEvent<string | null>).detail;
@@ -134,8 +155,11 @@ export default function Navbar() {
 
     return () => {
       clearTimeout(settleTimer);
+      if (resizeObserver) resizeObserver.disconnect();
+      if (resizeRafId !== null) cancelAnimationFrame(resizeRafId);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('load', handleResize);
       window.removeEventListener('motorcycle-nav-highlight', handleMotorcycleNav);
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
@@ -174,9 +198,13 @@ export default function Navbar() {
         <div className="flex-1 flex items-center justify-start pointer-events-auto">
           <button
             onClick={() => scrollTo('#home')}
-            className={`font-heading font-black text-xl sm:text-2xl tracking-wider transition-colors ${
+            className={`font-heading font-black text-xl sm:text-2xl tracking-wider transition-all rounded-full ${
               isDark
-                ? 'text-[#ffffff] hover:text-[#fdfdfd] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]'
+                ? scrolled
+                  ? 'px-3.5 py-1 bg-[#0f0f13]/80 backdrop-blur-md border border-white/15 text-[#ffffff] hover:text-[#eafe7c] shadow-[0_8px_24px_rgba(0,0,0,0.45)]'
+                  : 'text-[#ffffff] hover:text-[#fdfdfd] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]'
+                : scrolled
+                ? 'px-3.5 py-1 bg-white/88 backdrop-blur-md border border-black/10 text-[#0c0d0e] hover:text-black shadow-sm'
                 : 'text-[#0c0d0e] hover:text-black'
             }`}
           >
@@ -185,7 +213,7 @@ export default function Navbar() {
         </div>
 
         {/* Center: GooeyNav */}
-        <div className="hidden md:flex items-center justify-center flex-none pointer-events-auto">
+        <div className="hidden lg:flex items-center justify-center flex-none pointer-events-auto">
           <GooeyNav
             items={NAV_LINKS}
             activeIndex={currentIndex}
@@ -212,9 +240,9 @@ export default function Navbar() {
 
           <button
             onClick={() => scrollTo('#contact')}
-            className={`nav-talk-btn hidden md:inline-flex items-center justify-center px-4 py-1.5 text-xs font-bold rounded-full transition-all active:scale-[0.98] ${
+            className={`nav-talk-btn hidden lg:inline-flex items-center justify-center px-4 py-1.5 text-xs font-bold rounded-full transition-all active:scale-[0.98] ${
               isDark
-                ? 'bg-[#eafe7c] text-[#070708] hover:bg-[#e4fe71] hover:shadow-[0_0_20px_rgba(234,254,124,0.35)] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]'
+                ? 'bg-[#eafe7c] text-[#070708] border border-[#070708]/15 hover:bg-[#e4fe71] shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:shadow-[0_0_20px_rgba(234,254,124,0.35)]'
                 : 'bg-[#0c0d0e] text-[#ffffff] hover:bg-neutral-800 shadow-sm border border-black/10'
             }`}
           >
@@ -224,7 +252,7 @@ export default function Navbar() {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
-            className={`md:hidden p-2 rounded-lg transition-colors border ${
+            className={`lg:hidden p-2 rounded-lg transition-colors border ${
               isDark
                 ? 'text-[#d4d4d8] hover:text-[#eafe7c] bg-[#18181b]/80 backdrop-blur-md border-[#3f3f46]'
                 : 'text-[#374151] hover:text-[#0c0d0e] bg-white/85 backdrop-blur-md border-[#e5e7eb] shadow-sm'
@@ -246,7 +274,7 @@ export default function Navbar() {
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div
-          className={`md:hidden backdrop-blur-xl border-b px-6 py-4 space-y-2 pointer-events-auto shadow-2xl transition-colors ${
+          className={`lg:hidden backdrop-blur-xl border-b px-6 py-4 space-y-2 pointer-events-auto shadow-2xl transition-colors ${
             isDark
               ? 'bg-[#18181b]/95 border-[#3f3f46]'
               : 'bg-white/95 border-[#e5e7eb]'

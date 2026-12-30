@@ -183,7 +183,7 @@ export default function TechStackSection() {
   };
 
   return (
-    <section id="tech-stack" className="py-20 sm:py-28">
+    <section id="tech-stack" className="py-12 sm:py-16">
       <div className="space-y-12">
         {/* Header */}
         <ScrollReveal>

@@ -7,7 +7,7 @@ import ScrollReveal from '@/components/ui/ScrollReveal';
 
 export default function FAQSection() {
   return (
-    <section id="faq" className="py-20 sm:py-28">
+    <section id="faq" className="py-12 sm:py-16">
       <ScrollReveal>
         <Faq3
         items={FAQS}

@@ -8,6 +8,7 @@ export const NAV_LINKS: NavItem[] = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Case Studies', href: '#case-study' },
   { label: 'Freelancing', href: '#freelancing' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'Contact', href: '#contact' },

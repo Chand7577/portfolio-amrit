@@ -16,7 +16,7 @@ export default function ExperienceSection() {
   const badgeColor = TYPE_ACCENTS[activeExp.type] ?? '#eafe7c';
 
   return (
-    <section id="experience" className="py-20 sm:py-28">
+    <section id="experience" className="py-12 sm:py-16">
       <div className="space-y-12">
         {/* Header Row */}
         <ScrollReveal>

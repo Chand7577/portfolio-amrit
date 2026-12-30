@@ -6,7 +6,7 @@ import ScrollReveal from '@/components/ui/ScrollReveal';
 
 export default function PricingSection() {
   return (
-    <section id="pricing" className="py-20 sm:py-28">
+    <section id="pricing" className="py-12 sm:py-16">
       <div className="space-y-12">
         {/* Section Header */}
         <ScrollReveal>

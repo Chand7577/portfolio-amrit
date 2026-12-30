@@ -4,6 +4,7 @@ import AboutSection from '@/components/portfolio/AboutSection';
 import TechStackSection from '@/components/portfolio/TechStackSection';
 import ExperienceSection from '@/components/portfolio/ExperienceSection';
 import ProjectsSection from '@/components/portfolio/ProjectsSection';
+import CaseStudySection from '@/components/portfolio/CaseStudySection';
 // import MotorcycleTestSection from '@/components/portfolio/MotorcycleTestSection';
 import ServicesSection from '@/components/portfolio/ServicesSection';
 import ProcessSection from '@/components/portfolio/ProcessSection';
@@ -40,6 +41,7 @@ export default function Home() {
               <TechStackSection />
               <ExperienceSection />
               <ProjectsSection />
+              <CaseStudySection />
               <ServicesSection />
               <ProcessSection />
               <PricingSection />

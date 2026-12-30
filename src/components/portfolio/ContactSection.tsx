@@ -234,7 +234,7 @@ export default function ContactSection() {
     <section
       id="contact"
       data-theme="dark"
-      className="dark-island relative py-20 sm:py-28 overflow-hidden rounded-3xl border border-[#3f3f46] bg-[#18181b] my-8 sm:my-12 px-6 sm:px-10 lg:px-14 shadow-2xl text-white"
+      className="dark-island relative py-12 sm:py-16 overflow-hidden rounded-3xl border border-[#3f3f46] bg-[#18181b] my-6 sm:my-8 px-6 sm:px-10 lg:px-14 shadow-2xl text-white"
     >
       {/* ── Interactive 3D Hyperspeed Highway Backdrop ── */}
       <div className="absolute inset-0 z-0 pointer-events-none">

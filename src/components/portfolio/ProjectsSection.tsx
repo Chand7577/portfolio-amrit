@@ -1,244 +1,40 @@
 'use client';
 
-import React, { useRef, useState, useCallback, useEffect } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
-import { gsap } from 'gsap';
+import { motion } from 'motion/react';
 import { PROJECTS, ProjectItem } from '@/data/portfolioData';
 import ScrollReveal from '@/components/ui/ScrollReveal';
 
-// ─── Floating preview card that follows cursor ────────────────────────────────
-function PreviewCard({
-  project,
-  visible,
-  cardRef,
-}: {
-  project: ProjectItem | null;
-  visible: boolean;
-  cardRef: React.RefObject<HTMLDivElement>;
-}) {
-  return (
-    <div
-      ref={cardRef}
-      aria-hidden="true"
-      className="pointer-events-none fixed z-50 w-[280px] sm:w-[320px] rounded-2xl bg-[#27272a] border border-[#3f3f46] overflow-hidden shadow-2xl"
-      style={{
-        opacity: 0,
-        top: 0,
-        left: 0,
-        willChange: 'transform, opacity',
-        transform: 'translate(-50%, -110%) scale(0.92)',
-      }}
-    >
-      {/* Image preview */}
-      <div className="relative w-full aspect-[16/10] bg-[#18181b]">
-        {project && (
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            unoptimized
-            className="object-cover object-top"
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#27272a]/95 via-transparent to-transparent" />
-      </div>
+const SHORT_LABELS: Record<string, { name: string; category: string }> = {
+  homeoai: { name: 'HomeoAI', category: 'Clinical AI' },
+  ochnology: { name: 'Ochnology', category: 'Automation' },
+  'ctst-consultants': { name: 'CTST', category: 'Cloud SaaS' },
+  'rekem-healthcare': { name: 'Rekem', category: 'MedTech' },
+  'flatout-motors': { name: 'FlatOut', category: 'Motorsports' },
+  'school-portal': { name: 'JMMT', category: 'Education' },
+  'ecommerce-app': { name: 'STRYDE', category: 'Footwear' },
+  'porto-artisan': { name: 'Porto', category: 'Culinary' },
+  'builmypc-inventory': { name: 'BuildMyPC', category: 'Inventory' },
+};
 
-      {/* Meta */}
-      {project && (
-        <div className="p-4 space-y-2">
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-sm font-semibold text-white leading-tight">{project.title}</span>
-            <span className="text-[10px] font-mono text-[#a1a1aa] shrink-0 mt-0.5">
-              {project.year} ■ {project.category}
-            </span>
-          </div>
-          <p className="text-[11px] text-[#d4d4d8] leading-relaxed line-clamp-2">
-            {project.description}
-          </p>
-          {/* Tag pills */}
-          <div className="flex flex-wrap gap-1 pt-1">
-            {project.tags.slice(0, 3).map((t) => (
-              <span
-                key={t}
-                className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[#3f3f46] text-[#eafe7c] border border-[#3f3f46]/50 font-medium"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
+function getShortMeta(project: ProjectItem) {
+  return (
+    SHORT_LABELS[project.id] ?? {
+      name: project.title.split(' ')[0],
+      category: project.category.split('&')[0].trim(),
+    }
   );
 }
 
-// ─── Single project row ───────────────────────────────────────────────────────
-function ProjectRow({
-  project,
-  index,
-  isActive,
-  onEnter,
-  onLeave,
-  onMove,
-}: {
-  project: ProjectItem;
-  index: number;
-  isActive: boolean;
-  onEnter: (p: ProjectItem, e: React.MouseEvent) => void;
-  onLeave: () => void;
-  onMove: (e: React.MouseEvent) => void;
-}) {
-  const isFirst = index === 0;
-
-  return (
-    <a
-      href={project.liveUrl ?? project.githubUrl ?? '#'}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group block relative"
-      onMouseEnter={(e) => onEnter(project, e)}
-      onMouseLeave={onLeave}
-      onMouseMove={onMove}
-    >
-      {/* Top border (first row gets one too) */}
-      {isFirst && <div className="absolute top-0 inset-x-0 h-[1px] bg-[#3f3f46]" />}
-
-      <div className="py-5 sm:py-6 lg:py-7 space-y-2.5">
-        <div className="flex items-center justify-between gap-6">
-          {/* Left: index dot + title */}
-          <div className="flex items-center gap-4 min-w-0">
-            {/* Animated accent dot */}
-            <span
-              className={`shrink-0 w-2 h-2 rounded-full transition-all duration-300 ${
-                isActive ? 'bg-[#eafe7c] shadow-[0_0_8px_#eafe7c] scale-125' : 'bg-[#3f3f46]'
-              }`}
-            />
-
-            <h3
-              className={`font-serif font-normal tracking-tight leading-none transition-colors duration-200 truncate ${
-                isActive
-                  ? 'text-white'
-                  : 'text-[#a1a1aa] group-hover:text-white'
-              }`}
-              style={{ fontSize: 'clamp(1.6rem, 4vw, 3.5rem)' }}
-            >
-              {/* Italic serif styling — same as hero */}
-              <span className="not-italic">{project.title.split(' ')[0]} </span>
-              <span className="italic">
-                {project.title.split(' ').slice(1).join(' ')}
-              </span>
-            </h3>
-          </div>
-
-          {/* Right: year ■ category + arrow */}
-          <div className="shrink-0 flex items-center gap-4">
-            <span
-              className={`hidden sm:block text-xs font-mono transition-colors duration-200 whitespace-nowrap ${
-                isActive ? 'text-[#d4d4d8]' : 'text-[#71717a]'
-              }`}
-            >
-              {project.year} ■ {project.category}
-            </span>
-
-            <span
-              className={`text-lg transition-all duration-200 ${
-                isActive
-                  ? 'text-[#eafe7c] translate-x-1 -translate-y-1'
-                  : 'text-[#52525b] group-hover:text-[#eafe7c]'
-              }`}
-            >
-              ↗
-            </span>
-          </div>
-        </div>
-
-        {/* Mobile-only compact preview (since touch devices have no hover card) */}
-        <div className="sm:hidden pl-6 space-y-2">
-          <div className="text-[11px] font-mono text-[#a1a1aa]">
-            {project.year} ■ {project.category}
-          </div>
-          <p className="text-xs text-[#d4d4d8] leading-relaxed line-clamp-2">
-            {project.description}
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {project.tags.slice(0, 3).map((tag) => (
-              <span
-                key={tag}
-                className="px-2 py-0.5 rounded bg-[#27272a] border border-[#3f3f46] text-[10px] font-mono text-[#eafe7c]"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom border */}
-      <div className="absolute bottom-0 inset-x-0 h-[1px] bg-[#3f3f46]" />
-    </a>
-  );
-}
-
-// ─── Main section ─────────────────────────────────────────────────────────────
 export default function ProjectsSection() {
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
-  const cardRef = useRef<HTMLDivElement>(null!);
-  const xTo = useRef<((x: number) => void) | null>(null);
-  const yTo = useRef<((y: number) => void) | null>(null);
-  const prefersReduced =
-    typeof window !== 'undefined'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false;
-
-  // Initialise quickTo smoothers once
-  useEffect(() => {
-    if (!cardRef.current || prefersReduced) return;
-    xTo.current = gsap.quickTo(cardRef.current, 'x', { duration: 0.4, ease: 'power3.out' });
-    yTo.current = gsap.quickTo(cardRef.current, 'y', { duration: 0.4, ease: 'power3.out' });
-  }, [prefersReduced]);
-
-  const showCard = useCallback(
-    (project: ProjectItem, e: React.MouseEvent) => {
-      setActiveProject(project);
-      if (!cardRef.current || prefersReduced) return;
-
-      // Position card at cursor immediately (no lag on first enter)
-      gsap.set(cardRef.current, { x: e.clientX, y: e.clientY });
-
-      gsap.to(cardRef.current, {
-        opacity: 1,
-        scale: 1,
-        duration: 0.25,
-        ease: 'back.out(1.4)',
-        overwrite: true,
-      });
-    },
-    [prefersReduced]
-  );
-
-  const hideCard = useCallback(() => {
-    setActiveProject(null);
-    if (!cardRef.current || prefersReduced) return;
-    gsap.to(cardRef.current, {
-      opacity: 0,
-      scale: 0.92,
-      duration: 0.2,
-      ease: 'power2.in',
-      overwrite: true,
-    });
-  }, [prefersReduced]);
-
-  const moveCard = useCallback((e: React.MouseEvent) => {
-    if (!xTo.current || !yTo.current) return;
-    xTo.current(e.clientX);
-    yTo.current(e.clientY);
-  }, []);
+  const [activeIndex, setActiveIndex] = useState<number>(0);
 
   return (
-    <section id="projects" className="py-20 sm:py-28">
+    <section id="projects" className="py-12 sm:py-16">
       {/* ── Section header ── */}
       <ScrollReveal>
-        <div className="mb-10 sm:mb-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div className="mb-10 sm:mb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div className="space-y-2">
             <span className="text-xs font-mono text-[#a1a1aa] uppercase tracking-wider">
               04 • Portfolio
@@ -248,31 +44,203 @@ export default function ProjectsSection() {
             </h2>
           </div>
 
-          {/* Bracket label — matching the reference UI */}
-          <span className="text-xs font-mono text-[#71717a] tracking-wider whitespace-nowrap">
-            [ Selected work ■ 2023 – 2026 ]
-          </span>
+          <p className="text-sm text-[#a1a1aa] max-w-md leading-relaxed">
+            {PROJECTS.length} production builds across clinical AI, enterprise cloud, e-commerce, and institutional portals. Hover any strip to step inside.
+          </p>
         </div>
       </ScrollReveal>
 
-      {/* ── Editorial list ── */}
-      <div>
-        {PROJECTS.map((project, i) => (
-          <ScrollReveal key={project.id} delay={i * 35} distance={12}>
-            <ProjectRow
-              project={project}
-              index={i}
-              isActive={activeProject?.id === project.id}
-              onEnter={showCard}
-              onLeave={hideCard}
-              onMove={moveCard}
-            />
-          </ScrollReveal>
-        ))}
-      </div>
+      {/* ── Desktop: DoonDzn-inspired full-width expanding vertical slice gallery ── */}
+      <ScrollReveal delay={0.1}>
+        <div className="hidden md:block relative left-1/2 -translate-x-1/2 w-screen px-3 sm:px-4 lg:px-5">
+          <div className="flex items-stretch gap-2 sm:gap-2.5 h-[500px] lg:h-[580px] w-full">
+          {PROJECTS.map((project, index) => {
+            const isActive = index === activeIndex;
+            const shortMeta = getShortMeta(project);
+            const href = project.liveUrl ?? project.githubUrl ?? '#';
 
-      {/* ── Floating preview card (portal-like, fixed position) ── */}
-      <PreviewCard project={activeProject} visible={!!activeProject} cardRef={cardRef} />
+            return (
+              <motion.div
+                key={project.id}
+                layout
+                onMouseEnter={() => setActiveIndex(index)}
+                onFocus={() => setActiveIndex(index)}
+                onClick={() => {
+                  if (!isActive) {
+                    setActiveIndex(index);
+                  } else if (href !== '#') {
+                    window.open(href, '_blank', 'noopener,noreferrer');
+                  }
+                }}
+                tabIndex={0}
+                role="button"
+                aria-expanded={isActive}
+                aria-label={`${project.title} — ${project.category}`}
+                animate={{
+                  flexGrow: isActive ? 4.4 : 1,
+                }}
+                transition={{
+                  duration: 0.55,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={`group relative min-w-0 flex-1 basis-0 rounded-2xl overflow-hidden cursor-pointer border transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#eafe7c] ${
+                  isActive
+                    ? 'border-[#eafe7c]/60 shadow-[0_24px_60px_rgba(0,0,0,0.65)]'
+                    : 'border-[#3f3f46]/70 hover:border-[#71717a]'
+                }`}
+              >
+                {/* Background project screenshot */}
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  unoptimized
+                  sizes="(min-width: 1024px) 45vw, 60vw"
+                  className={`object-cover object-top transition-all duration-700 ease-out ${
+                    isActive
+                      ? 'scale-100 brightness-95 saturate-105'
+                      : 'scale-110 brightness-[0.65] saturate-75 group-hover:brightness-[0.8]'
+                  }`}
+                />
+
+                {/* Gradient scrim for readability */}
+                <div
+                  className={`absolute inset-0 transition-opacity duration-500 ${
+                    isActive
+                      ? 'bg-gradient-to-t from-[#09090b] via-[#09090b]/45 to-[#09090b]/15 opacity-100'
+                      : 'bg-gradient-to-t from-[#09090b]/95 via-[#09090b]/35 to-transparent opacity-95'
+                  }`}
+                />
+
+                {/* Top bar (visible when expanded) */}
+                <div
+                  className={`absolute top-4 inset-x-4 flex items-center justify-between gap-2 transition-all duration-300 ${
+                    isActive
+                      ? 'opacity-100 translate-y-0'
+                      : 'opacity-0 -translate-y-2 pointer-events-none'
+                  }`}
+                >
+                  <span className="px-2.5 py-1 rounded-full bg-[#111115]/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-[#eafe7c] uppercase tracking-wider">
+                    {project.year} &bull; {project.category}
+                  </span>
+
+                  {href !== '#' && (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eafe7c] text-[#070708] text-[11px] font-bold hover:bg-[#e4fe71] transition-transform hover:scale-105 shadow-lg"
+                    >
+                      <span>Visit Site</span>
+                      <span>↗</span>
+                    </a>
+                  )}
+                </div>
+
+                {/* Collapsed bottom label */}
+                <div
+                  className={`absolute inset-x-2 bottom-4 text-center transition-all duration-300 ${
+                    isActive
+                      ? 'opacity-0 translate-y-2 pointer-events-none'
+                      : 'opacity-100 translate-y-0'
+                  }`}
+                >
+                  <p className="font-serif text-base lg:text-lg text-white tracking-tight truncate">
+                    {shortMeta.name}
+                  </p>
+                  <p className="text-[10px] font-mono text-[#a1a1aa] truncate mt-0.5">
+                    {shortMeta.category}
+                  </p>
+                </div>
+
+                {/* Expanded bottom details */}
+                <div
+                  className={`absolute inset-x-5 bottom-5 space-y-3 transition-all duration-400 ${
+                    isActive
+                      ? 'opacity-100 translate-y-0 delay-100'
+                      : 'opacity-0 translate-y-4 pointer-events-none'
+                  }`}
+                >
+                  <div className="space-y-1.5">
+                    <h3 className="font-serif text-2xl lg:text-3xl text-white tracking-tight leading-tight">
+                      {project.title}
+                    </h3>
+                    <p className="text-xs lg:text-sm text-[#d4d4d8] leading-relaxed line-clamp-2 max-w-lg">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 pt-0.5">
+                    {project.tags.slice(0, 4).map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-[#18181b]/85 backdrop-blur-sm border border-[#3f3f46] text-[#eafe7c]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+          </div>
+        </div>
+      </ScrollReveal>
+
+      {/* ── Mobile / Small Tablet: Horizontal snap cards ── */}
+      <div className="md:hidden -mx-6 px-6 flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {PROJECTS.map((project) => {
+          const href = project.liveUrl ?? project.githubUrl ?? '#';
+          return (
+            <a
+              key={project.id}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="snap-center shrink-0 w-[82vw] max-w-[340px] h-[400px] relative rounded-2xl overflow-hidden border border-[#3f3f46] bg-[#111115] block"
+            >
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                unoptimized
+                className="object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/50 to-[#09090b]/15" />
+
+              <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2">
+                <span className="px-2.5 py-1 rounded-full bg-[#111115]/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-[#eafe7c]">
+                  {project.year} &bull; {project.category}
+                </span>
+                <span className="w-7 h-7 rounded-full bg-[#eafe7c] text-[#070708] flex items-center justify-center text-xs font-bold">
+                  ↗
+                </span>
+              </div>
+
+              <div className="absolute inset-x-4 bottom-4 space-y-2">
+                <h3 className="font-serif text-xl text-white leading-tight">
+                  {project.title}
+                </h3>
+                <p className="text-xs text-[#d4d4d8] leading-relaxed line-clamp-2">
+                  {project.description}
+                </p>
+                <div className="flex flex-wrap gap-1">
+                  {project.tags.slice(0, 3).map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[#18181b]/90 border border-[#3f3f46] text-[#eafe7c]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
     </section>
   );
 }
